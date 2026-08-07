@@ -132,10 +132,10 @@ export default function Home() {
 
           <a
           
-            href="https://raw.githubusercontent.com/Hack-Gamer001/Personal_page_cv/main/cv/CV_Wilbert_Cardenas_DevOps_AI.pdf"
+            href="https://raw.githubusercontent.com/Hack-Gamer001/Personal_page_cv/main/cv/CV_Wilbert_Cardenas_DevOps_AI_IT.pdf"
             target="_blank"
             rel="noopener noreferrer"
-            download="CV_Wilbert_Cardenas.pdf"
+            download="CV_Wilbert_Cardenas_DevOps_AI_IT.pdf"
             className="group relative bg-gradient-to-r from-blue-600 to-blue-500 text-white px-7 py-3 rounded-xl font-semibold hover:from-blue-500 hover:to-cyan-500 transition-all shadow-lg shadow-blue-500/25 hover:shadow-blue-500/40 hover:scale-105 inline-flex items-center gap-2"
           >
             <Download className="h-4 w-4" />
