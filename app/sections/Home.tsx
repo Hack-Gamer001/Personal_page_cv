@@ -132,7 +132,7 @@ export default function Home() {
 
           <a
           
-            href="https://raw.githubusercontent.com/Hack-Gamer001/Personal_page_cv/main/cv/main.pdf"
+            href="https://raw.githubusercontent.com/Hack-Gamer001/Personal_page_cv/main/cv/CV_Wilbert_Cardenas_DevOps_AI.pdf"
             target="_blank"
             rel="noopener noreferrer"
             download="CV_Wilbert_Cardenas.pdf"
