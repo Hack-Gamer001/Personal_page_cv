@@ -44,10 +44,10 @@ export default function Home() {
           </p>
 
           <div className="flex flex-wrap justify-center gap-4">
-            <button className="bg-blue-600 text-white px-6 py-3 rounded-xl font-semibold hover:bg-blue-700 transition-colors inline-flex items-center gap-2 shadow-lg shadow-blue-500/20">
+            <a href="https://raw.githubusercontent.com/Hack-Gamer001/Personal_page_cv/main/cv/CV_Wilbert_Cardenas_DevOps_AI_IT.pdf" target="_blank" rel="noopener noreferrer" download="CV_Wilbert_Cardenas_DevOps_AI_IT.pdf" className="bg-gradient-to-r from-blue-600 to-blue-500 text-white px-6 py-3 rounded-xl font-semibold hover:from-blue-500 hover:to-cyan-500 transition-all shadow-lg shadow-blue-500/25 hover:scale-105 inline-flex items-center gap-2">
               <Download className="h-4 w-4" />
               Descargar CV
-            </button>
+            </a>
             <a href="https://github.com/Hack-Gamer001" target="_blank" rel="noopener noreferrer"
               className="border border-gray-600 text-gray-300 px-6 py-3 rounded-xl font-semibold hover:border-gray-400 hover:text-white transition-colors inline-flex items-center gap-2">
               <Github className="h-4 w-4" />
