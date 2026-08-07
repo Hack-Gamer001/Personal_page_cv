@@ -1,0 +1,328 @@
+%-------------------------
+% CV ATS-Optimized - Wilbert Junior Cardenas Alejo
+% Version EN - DevOps & Applied AI
+%-------------------------
+
+\documentclass[letterpaper,10pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{geometry}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{paracol}
+\usepackage{microtype}
+\usepackage{fancyhdr}
+\input{glyphtounicode}
+\pdfgentounicode=1
+
+\geometry{top=0.45in,bottom=0.45in,left=0.45in,right=0.45in}
+\pagestyle{empty}
+
+\definecolor{accentblue}{RGB}{25, 95, 185}
+\definecolor{darktext}{RGB}{20, 20, 20}
+\definecolor{graytext}{RGB}{90, 90, 90}
+\definecolor{cvline}{RGB}{200, 210, 230}
+\color{darktext}
+
+\titleformat{\section}{%
+  \vspace{-4pt}\color{accentblue}\bfseries\normalsize
+}{}{0em}{}[{\color{cvline}\titlerule[0.6pt]}\vspace{-3pt}]
+
+\newcommand{\rsection}[1]{%
+  {\vspace{2pt}\color{accentblue}\bfseries\normalsize\MakeUppercase{#1}}\\[-2pt]
+  {\color{cvline}\rule{\linewidth}{0.6pt}}\\[1pt]
+}
+
+\setlength{\columnsep}{0.25in}
+\setlength{\parindent}{0pt}
+
+\newcommand{\cventry}[4]{%
+  \vspace{3pt}
+  {\small\textbf{#1}\hfill\textbf{\small#2}}\\
+  {\footnotesize\color{graytext}\textit{#3}\hfill\textit{#4}}
+  \vspace{1pt}
+}
+
+\newcommand{\cvcertfull}[4]{%
+  \vspace{2pt}
+  {\footnotesize\textbf{#1}\hfill\footnotesize\textbf{#2}}\\
+  {\scriptsize\color{graytext}\textit{#3}\hfill\scriptsize\color{graytext}\textit{#4}}
+  \vspace{0pt}
+}
+
+\newcommand{\cvproject}[3]{%
+  \vspace{3pt}
+  {\small\textbf{#1}}\hfill{\small\textbf{#2}}\\
+  {\footnotesize\color{accentblue}\textit{#3}}
+  \vspace{1pt}
+}
+
+\newcommand{\cvbullet}{
+  \begin{itemize}[leftmargin=0.15in,itemsep=-1pt,topsep=1pt]
+}
+\newcommand{\cvbulletend}{
+  \end{itemize}\vspace{2pt}
+}
+
+\newcommand{\skillrow}[2]{%
+  {\footnotesize\textbf{#1}}\\
+  {\scriptsize\color{graytext}#2}\\[3pt]
+}
+
+%-------------------------------------------
+\begin{document}
+
+%========== HEADER ==========
+\begin{center}
+  {\LARGE\bfseries\color{darktext} WILBERT JUNIOR C\'ARDENAS ALEJO}\\[3pt]
+  {\normalsize\color{accentblue}\textit{%
+    Systems Engineer $\cdot$ DevOps $\cdot$ Applied AI $\cdot$ Full Stack $\cdot$ IT}}\\[4pt]
+  {\small +51 975 604 394 \enspace\textbf{|}\enspace
+    \href{mailto:WJ918xd@hotmail.com}{WJ918xd@hotmail.com}
+    \enspace\textbf{|}\enspace Cusco, Peru}\\[2pt]
+  {\small
+    \href{https://linkedin.com/in/wilbert-j001}{linkedin.com/in/wilbert-j001}
+    \enspace\textbf{|}\enspace
+    \href{https://github.com/Hack-Gamer001}{github.com/Hack-Gamer001}
+    \enspace\textbf{|}\enspace
+    \href{https://personal-page-cv.vercel.app}{personal-page-cv.vercel.app}
+    \enspace\textbf{|}\enspace
+    \href{https://behance.net/djmixwtffa20cb}{behance.net/djmixwtffa20cb}
+  }
+\end{center}
+
+{\color{cvline}\rule{\linewidth}{0.8pt}}\vspace{2pt}
+
+{\small Systems Engineer with expertise in critical infrastructure,
+end-to-end software development, and applied artificial intelligence.
+Hands-on experience with Proxmox VE, Docker, Kubernetes, computer vision
+pipelines using YOLO, and large language models (LLMs). Profile complemented
+by graphic design, audiovisual production, and VR/AR development with Unity
+and Unreal Engine. Results-driven with technical leadership capacity in
+multidisciplinary teams.}
+
+\vspace{5pt}{\color{cvline}\rule{\linewidth}{0.8pt}}\vspace{4pt}
+
+%========== TWO COLUMNS ==========
+\columnratio{0.61}
+\begin{paracol}{2}
+
+%========== LEFT COLUMN ==========
+
+\section{Professional Experience}
+
+\cventry{IT Infrastructure \& Automation Intern}{Oct. 2025 -- Jan. 2026}
+{IT Department -- Universidad Andina del Cusco}{Cusco, Peru}
+\cvbullet
+  \item[\small\textbullet] Built automation workflows with n8n and Google
+    Apps Script, reducing manual workload by \textbf{40\%} across
+    8 recurring administrative processes
+  \item[\small\textbullet] Managed \textbf{5+ services} with Docker and
+    Nginx as reverse proxy for high-availability web application deployment
+  \item[\small\textbullet] Developed integrations across \textbf{4 systems}
+    via REST APIs and Node.js, connecting institutional platforms with MySQL
+  \item[\small\textbullet] Authored technical report with \textbf{8 technology
+    improvement proposals}, including timelines and feasibility analysis
+\cvbulletend
+
+\cventry{Independent Software Developer \& Creative Consultant}{2022 -- 2025}
+{Freelance}{Cusco, Peru}
+\cvbullet
+  \item[\small\textbullet] Designed \textbf{10+ business management and
+    e-commerce systems} using Java, Laravel, React, and PostgreSQL for
+    local clients
+  \item[\small\textbullet] Built \textbf{3+ native Android applications}
+    with Kotlin, REST APIs, and persistent SQLite storage
+  \item[\small\textbullet] Implemented MVC architectures across
+    \textbf{5+ languages} (Java, PHP, Python, C\#, JavaScript)
+    ensuring long-term maintainability
+  \item[\small\textbullet] Produced commercial audiovisual content using
+    After Effects, Premiere Pro, and Photoshop
+\cvbulletend
+
+\section{Featured Projects}
+
+\cvproject{Virtualized Enterprise Network Infrastructure}{2024--2025}
+{Proxmox VE $\cdot$ Docker $\cdot$ BIND9 $\cdot$ Postfix $\cdot$ Tailscale
+$\cdot$ TrueNAS/ZFS $\cdot$ Zabbix $\cdot$ FreePBX}
+\cvbullet
+  \item[\small\textbullet] Deployed \textbf{7 VMs} on Proxmox VE:
+    DNS/BIND9, Postfix/Dovecot mail server, Apache with SNI, VoIP FreePBX,
+    Zabbix monitoring, and Tailscale VPN as subnet router
+  \item[\small\textbullet] Configured enterprise-grade TrueNAS Scale storage
+    with ZFS RAIDZ1 for production home server
+  \item[\small\textbullet] Implemented dynamic GPU Passthrough of RTX 5080
+    to Windows 11 VM via libvirt hooks on Arch Linux
+\cvbulletend
+
+\cvproject{Vehicle Detection System -- Urban Traffic (UAC Thesis)}{2025--2026}
+{Python $\cdot$ YOLO $\cdot$ Qwen2.5-VL $\cdot$ OpenCV $\cdot$ Flask
+$\cdot$ REST API}
+\cvbullet
+  \item[\small\textbullet] Developed real-time detection system using YOLO
+    and Qwen2.5-VL for multi-class vehicle classification with operational
+    accuracy under real traffic conditions
+  \item[\small\textbullet] Built full pipeline with OpenCV generating
+    automated vehicle flow reports
+\cvbulletend
+
+\cvproject{Visual Classification Pipeline with Multimodal LLM}{2024--2025}
+{Python $\cdot$ Flask $\cdot$ Qwen2.5-VL-7B $\cdot$ pysmb $\cdot$
+TrueNAS $\cdot$ SMB}
+\cvbullet
+  \item[\small\textbullet] Classified \textbf{27,000+ images} using local
+    Qwen2.5-VL-7B over SMB storage on TrueNAS
+  \item[\small\textbullet] Designed category-level prompt engineering with
+    semi-supervised quality control
+\cvbulletend
+
+\cvproject{Generative AI Ecosystem \& Conversational Agents}{2024--2025}
+{LM Studio $\cdot$ Ollama $\cdot$ Stable Diffusion $\cdot$ ComfyUI
+$\cdot$ YOLO $\cdot$ Python}
+\cvbullet
+  \item[\small\textbullet] Built AI agents and chatbots with local LLMs
+    via LM Studio and Ollama, with no dependency on external APIs
+  \item[\small\textbullet] Implemented image and video generation pipelines
+    with Stable Diffusion and ComfyUI
+  \item[\small\textbullet] Trained custom YOLO model on proprietary dataset
+    for fruit variety identification
+\cvbulletend
+
+\cvproject{Professional Portfolio with Third-Party Integrations}{2025--2026}
+{Next.js 14 $\cdot$ TypeScript $\cdot$ Tailwind CSS $\cdot$ Vercel
+$\cdot$ GitHub API $\cdot$ Google Drive API}
+\cvbullet
+  \item[\small\textbullet] Developed portfolio with Next.js 14 and
+    TypeScript, deployed via CI/CD pipeline from GitHub to Vercel
+  \item[\small\textbullet] Integrated GitHub API, Behance embeds, and
+    dynamic certifications via Google Drive API
+\cvbulletend
+
+\cvproject{Immersive Environments for Virtual and Augmented Reality}{2023--2025}
+{Blender $\cdot$ Unity $\cdot$ Unreal Engine $\cdot$ Meta Quest 3 $\cdot$ C\#}
+\cvbullet
+  \item[\small\textbullet] Modeled 3D environments in Blender optimized
+    for Meta Quest 3 with 6 degrees of freedom
+  \item[\small\textbullet] Developed VR experiences in Unity with C\#,
+    scene management, and controller interaction systems
+\cvbulletend
+
+%========== RIGHT COLUMN ==========
+\switchcolumn
+
+\rsection{Education}
+
+\cvcertfull{B.S. in Systems Engineering}{2021--2026}
+{Universidad Andina del Cusco}{Cusco, Peru}
+\cvbullet
+  \item[\small\textbullet] Thesis: Vehicle detection with YOLO and
+    Qwen2.5-VL for urban traffic analysis
+  \item[\small\textbullet] Infrastructure: 7 VMs with Proxmox VE,
+    DNS, mail, web, VoIP, and monitoring
+\cvbulletend
+
+\vspace{2pt}
+\rsection{Technical Skills}
+
+\skillrow{Languages}{Python \textbullet\ Java \textbullet\ TypeScript
+\textbullet\ JavaScript \textbullet\ PHP \textbullet\ Kotlin \textbullet\
+C\# \textbullet\ C++ \textbullet\ Bash \textbullet\ SQL \textbullet\
+HTML5 \textbullet\ CSS3}
+
+\skillrow{Frameworks}{React \textbullet\ Next.js \textbullet\ Angular
+\textbullet\ Node.js \textbullet\ Spring Boot \textbullet\ Laravel
+\textbullet\ Flask \textbullet\ FastAPI \textbullet\ PyTorch \textbullet\
+TensorFlow \textbullet\ OpenCV}
+
+\skillrow{Infrastructure \& DevOps}{Proxmox VE \textbullet\ Docker
+\textbullet\ Kubernetes \textbullet\ Nginx \textbullet\ Linux \textbullet\
+TrueNAS/ZFS \textbullet\ BIND9 \textbullet\ Tailscale \textbullet\ n8n
+\textbullet\ Cloudflare \textbullet\ Vercel}
+
+\skillrow{Artificial Intelligence}{YOLO \textbullet\ Qwen2.5-VL
+\textbullet\ LM Studio \textbullet\ Ollama \textbullet\ Stable Diffusion
+\textbullet\ ComfyUI \textbullet\ PaddleOCR \textbullet\ LangChain
+\textbullet\ Hugging Face}
+
+\skillrow{Networking \& Cybersecurity}{Cisco Packet Tracer \textbullet\
+Inter-VLAN \textbullet\ Subnetting \textbullet\ Wireshark \textbullet\
+Kali Linux \textbullet\ Ethical Hacking \textbullet\ SSH \textbullet\
+Firewall}
+
+\skillrow{Databases}{MySQL \textbullet\ MariaDB \textbullet\ PostgreSQL
+\textbullet\ MongoDB \textbullet\ SQLite \textbullet\ Redis \textbullet\
+Firebase}
+
+\skillrow{Design \& Audiovisual}{Photoshop \textbullet\ Illustrator
+\textbullet\ Premiere Pro \textbullet\ After Effects \textbullet\ Figma
+\textbullet\ Blender \textbullet\ Unity \textbullet\ Unreal Engine}
+
+\skillrow{Tools}{Git \textbullet\ GitHub \textbullet\ VS Code \textbullet\
+IntelliJ IDEA \textbullet\ Postman \textbullet\ DBeaver \textbullet\
+Jupyter \textbullet\ Vercel}
+
+\vspace{2pt}
+\rsection{Certifications}
+
+\cvcertfull{Systems Analyst and Programmer}{Sep. 2025}
+{Universidad Andina del Cusco}{}
+
+\cvcertfull{Network Administrator}{Sep. 2025}
+{Universidad Andina del Cusco}{}
+
+\cvcertfull{Google Cybersecurity Professional}{2025--2026}
+{Coursera -- Google}{9 courses}
+\cvbullet
+  \item[\small\textbullet] {\scriptsize Foundations \textbullet\ Security
+    Risks \textbullet\ Networks \textbullet\ Linux/SQL \textbullet\
+    Threats \textbullet\ Detection \textbullet\ Python \textbullet\
+    Cybersecurity Jobs \textbullet\ AI Job Search}
+\cvbulletend
+
+\cvcertfull{NDG Linux Essentials \& Unhatched}{2023--2024}
+{Cisco Networking Academy}{}
+
+\cvcertfull{Introduction to Ethical Hacking}{2024}
+{Cisco Networking Academy}{}
+
+\cvcertfull{Generative AI Fundamentals}{2025}
+{Microsoft Learn}{4 modules}
+
+\cvcertfull{UI/UX Design Fundamentals}{2024}
+{Great Learning}{}
+
+\cvcertfull{Programming Beginner -- ONE G4}{2023}
+{Alura Latam}{}
+\cvbullet
+  \item[\small\textbullet] {\scriptsize HTML5/CSS3 \textbullet\ Programming
+    Logic \textbullet\ Git/GitHub \textbullet\ Productivity}
+\cvbulletend
+
+\cvcertfull{JavaScript \& Applied AI -- ONE G7}{2024}
+{Alura Latam}{}
+\cvbullet
+  \item[\small\textbullet] {\scriptsize JavaScript \textbullet\ APIs
+    \textbullet\ GitHub Copilot \textbullet\ ChatGPT \textbullet\
+    Advanced Git}
+\cvbulletend
+
+\cvcertfull{IT Security \& Methodology}{2025}
+{Universidad Andina del Cusco}{}
+
+\vspace{4pt}
+\rsection{Languages}
+
+{\footnotesize
+\textbf{Spanish} \hfill Native\\[2pt]
+\textbf{Portuguese} \hfill Advanced\\[2pt]
+\textbf{English} \hfill Intermediate\\[2pt]
+\textbf{German} \hfill Basic Intermediate\\[2pt]
+\textbf{Japanese} \hfill Basic
+}
+
+\end{paracol}
+\end{document}
