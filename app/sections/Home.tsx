@@ -129,8 +129,7 @@ const animationStyles = `
 export default function Home() {
   return (
     <div className="min-h-screen bg-gray-950 text-white relative overflow-hidden flex flex-col">
-      {/* Noise overlay para profundidad orgánica */}
-      <div className="fixed inset-0 z-0 pointer-events-none opacity-10" />
+      {/* Subtle noise texture via CSS */}
 
       {/* ── BACKGROUND ── */}
       <div className="absolute inset-0 z-1 pointer-events-none overflow-hidden">
@@ -141,7 +140,6 @@ export default function Home() {
         <div className="absolute bottom-[-10%] left-[20%] w-[30rem] h-[30rem] bg-cyan-500/8 rounded-full blur-[120px]"
           style={{ animation: "float3 9s ease-in-out infinite", animationDelay: "-3s" }} />
 
-        <div className="absolute inset-0 opacity-[0.03] bg-grid pointer-events-none" />
       </div>
 
       {/* ── CONTENT ── */}
@@ -154,7 +152,7 @@ export default function Home() {
         </div>
 
         {/* Avatar con halo */}
-        <div className="relative mb-8" style={{ animation: "fadeInDown 0.8s ease-out 0.1s both" }}>
+        <div className="relative mb-8" style={{ animation: "fadeInDown 0.8s cubic-bezier(0.16 1 0.3 1) 0.1s both" }}>
           <div className="absolute -inset-2 bg-gradient-to-br from-blue-500/40 to-purple-500/40 rounded-full blur-2xl opacity-60 animate-pulse" />
           <div className="relative h-32 w-32 md:h-40 md:w-40 rounded-full bg-gradient-to-br from-blue-600 to-purple-600 flex items-center justify-center shadow-[0_0_40px_-12px_rgba(59,130,246,0.6)] ring-2 ring-blue-500/30">
             <span className="text-white text-3xl md:text-4xl font-bold">WC</span>
@@ -162,7 +160,7 @@ export default function Home() {
         </div>
 
         {/* Nombre */}
-        <div style={{ animation: "fadeInUp 0.8s ease-out 0.2s both" }}>
+        <div style={{ animation: "fadeInUp 0.8s cubic-bezier(0.16 1 0.3 1) 0.2s both" }}>
           <SplitText
             text="Wilbert Junior Cárdenas Alejo"
             className="text-4xl md:text-6xl font-black text-white mb-3 text-center tracking-tight"
@@ -181,14 +179,14 @@ export default function Home() {
 
         {/* Ubicación */}
         <div className="flex items-center gap-2.5 text-slate-400 mb-10"
-          style={{ animation: "fadeInUp 0.6s ease-out 0.35s both" }}>
+          style={{ animation: "fadeInDown 0.6s cubic-bezier(0.16 1 0.3 1) 0.35s both" }}>
           <MapPin className="h-4 w-4 shrink-0" />
           <span className="text-sm">Cusco, Perú</span>
         </div>
 
         {/* Descripción */}
         <p className="text-base md:text-lg text-slate-300 max-w-2xl text-center leading-relaxed mb-14"
-          style={{ animation: "fadeInUp 0.7s ease-out 0.45s both" }}>
+          style={{ animation: "scaleIn 0.7s cubic-bezier(0.16 1 0.3 1) 0.45s both" }}>
           Ingeniero de Sistemas especializado en infraestructura Linux, virtualización,
           inteligencia artificial aplicada y desarrollo full stack. Construyo desde la
           capa de red hasta la interfaz de usuario.
@@ -196,7 +194,7 @@ export default function Home() {
 
         {/* Áreas de expertise */}
         <div className="flex flex-wrap justify-center gap-4 mb-14"
-          style={{ animation: "fadeInUp 0.7s ease-out 0.55s both" }}>
+          style={{ animation: "slideInLeft 0.7s cubic-bezier(0.16 1 0.3 1) 0.55s both" }}>
           {AREAS.map((area, i) => (
             <div key={i} className="glass-card flex items-center gap-3 px-5 py-2.5 cursor-default hover:scale-[1.02]">
               <div
@@ -215,25 +213,25 @@ export default function Home() {
 
         {/* CTAs */}
         <div className="flex flex-wrap justify-center gap-4 mb-16"
-          style={{ animation: "fadeInUp 0.7s ease-out 0.65s both" }}>
+          style={{ animation: "slideInRight 0.7s cubic-bezier(0.16 1 0.3 1) 0.65s both" }}>
           <a
             href="https://raw.githubusercontent.com/Hack-Gamer001/Personal_page_cv/main/cv/CV_Wilbert_Cardenas_DevOps_AI_IT.pdf"
             target="_blank"
             rel="noopener noreferrer"
             download="CV_Wilbert_Cardenas_DevOps_AI_IT.pdf"
-            className="btn-primary px-8 py-4 text-sm font-semibold inline-flex items-center gap-2 uppercase tracking-wider"
+            className="btn-primary px-8 py-4 text-sm font-semibold inline-flex items-center gap-2 tracking-normal"
           >
             <Download className="h-4 w-4" />
             Descargar CV
           </a>
           <a href="https://github.com/Hack-Gamer001" target="_blank" rel="noopener noreferrer"
-            className="px-8 py-4 text-sm font-semibold inline-flex items-center gap-2 uppercase tracking-wider text-white/80 bg-white/5 border border-white/10 hover:bg-white/10 hover:text-white transition-all rounded-lg"
+            className="px-8 py-4 text-sm font-semibold inline-flex items-center gap-2 tracking-normal text-white/80 bg-white/5 border border-white/10 hover:bg-white/10 hover:text-white transition-all rounded-lg"
           >
             <Github className="h-4 w-4" />
             GitHub
           </a>
           <a href="https://www.linkedin.com/in/wilbert-j001/" target="_blank" rel="noopener noreferrer"
-            className="px-8 py-4 text-sm font-semibold inline-flex items-center gap-2 uppercase tracking-wider text-blue-300 bg-blue-500/10 border border-blue-500/20 hover:bg-blue-500/20 hover:text-blue-200 transition-all rounded-lg"
+            className="px-8 py-4 text-sm font-semibold inline-flex items-center gap-2 tracking-normal text-blue-300 bg-blue-500/10 border border-blue-500/20 hover:bg-blue-500/20 hover:text-blue-200 transition-all rounded-lg"
           >
             <Linkedin className="h-4 w-4" />
             LinkedIn
@@ -242,8 +240,8 @@ export default function Home() {
 
         {/* Scroll indicator */}
         <div className="flex flex-col items-center gap-2 text-slate-600"
-          style={{ animation: "float 3s ease-in-out infinite 1.5s both" }}>
-          <span className="text-[10px] uppercase tracking-widest">Explorar más</span>
+          style={{ animation: "float 3s cubic-bezier(0.34,1.56,0.64,1) infinite 1.5s both" }}>
+          <span className="text-[10px] font-medium text-slate-500 tracking-normal">explorar</span>
           <ArrowDown className="h-4 w-4 animate-[bounce_2s_infinite]" />
         </div>
 
@@ -279,7 +277,7 @@ export default function Home() {
                   {stat.value}
                 </p>
               </div>
-              <p className="text-xs font-medium text-slate-400 uppercase tracking-wider">{stat.label}</p>
+              <p className="text-xs font-medium text-slate-400 tracking-normal">{stat.label}</p>
             </div>
           ))}
         </div>
