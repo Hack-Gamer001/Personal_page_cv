@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { Terminal, Code, Server, Database, Brain, Palette, Shield, Wrench, ChevronDown, ChevronUp, ExternalLink } from "lucide-react";
 
-const SKILLS = [
+const SKILLS: SkillGroup[] = [
   {
     category: "Lenguajes de Programación",
     icon: Terminal,
@@ -78,7 +78,7 @@ const SKILLS = [
   },
 ];
 
-const OS_LIST = [
+const OS_LIST: OSItem[] = [
   {
     name: "EndeavourOS / Arch",
     desc: "Desktop principal",
@@ -135,7 +135,33 @@ const OS_LIST = [
   },
 ];
 
-function SkillCard({ group }: { group: typeof SKILLS[0] }) {
+/**
+ * Interfaz para un grupo de habilidades
+ */
+interface SkillGroup {
+  category: string;
+  icon: React.ComponentType<{ className?: string }>;
+  gradient: string;
+  glow: string;
+  border: string;
+  bg: string;
+  items: string[];
+}
+
+/**
+ * Interfaz para un sistema operativo
+ */
+interface OSItem {
+  name: string;
+  desc: string;
+  gradient: string;
+  glow: string;
+  border: string;
+  url: string;
+  dot: string;
+}
+
+function SkillCard({ group }: { group: SkillGroup }) {
   const [expanded, setExpanded] = useState(false);
   const PREVIEW = 8;
 

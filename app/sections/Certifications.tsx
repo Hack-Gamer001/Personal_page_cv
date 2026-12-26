@@ -3,8 +3,8 @@
 import { useState, useEffect, useCallback } from "react";
 import { ChevronLeft, ChevronRight, ExternalLink, Award, Pause, Play, FolderOpen, FileText } from "lucide-react";
 
-const API_KEY = process.env.NEXT_PUBLIC_GOOGLE_API_KEY;
-const FOLDER_ID = process.env.NEXT_PUBLIC_DRIVE_FOLDER_ID;
+const API_KEY: string | undefined = process.env["NEXT_PUBLIC_GOOGLE_API_KEY"];
+const FOLDER_ID: string | undefined = process.env["NEXT_PUBLIC_DRIVE_FOLDER_ID"];
 
 interface DriveFile {
   id: string;
@@ -19,6 +19,13 @@ interface DriveFolder {
   files: DriveFile[];
 }
 
+interface GradientConfig {
+  gradient: string;
+  glow: string;
+  border: string;
+  bg: string;
+}
+
 interface Category {
   folder: DriveFolder;
   gradient: string;
@@ -27,7 +34,7 @@ interface Category {
   bg: string;
 }
 
-const GRADIENTS = [
+const GRADIENTS: GradientConfig[] = [
   { gradient: "from-blue-500 to-cyan-400",    glow: "shadow-blue-500/20",   border: "border-blue-500/20",   bg: "bg-blue-500/5"   },
   { gradient: "from-orange-500 to-amber-400", glow: "shadow-orange-500/20", border: "border-orange-500/20", bg: "bg-orange-500/5" },
   { gradient: "from-purple-500 to-violet-400",glow: "shadow-purple-500/20", border: "border-purple-500/20", bg: "bg-purple-500/5" },
@@ -41,16 +48,17 @@ const GRADIENTS = [
 async function fetchFolderContents(folderId: string): Promise<DriveFile[]> {
   const url = `https://www.googleapis.com/drive/v3/files?q='${folderId}'+in+parents+and+trashed=false&fields=files(id,name,mimeType,parents)&key=${API_KEY}&pageSize=100`;
   const res = await fetch(url);
-  const data = await res.json();
-  return data.files || [];
+  const json: unknown = await res.json();
+  const data = json as { files?: DriveFile[] };
+  return data.files ?? [];
 }
 
-function CertCarousel({ files, gradient, glow, border }: {
+interface CertCarouselProps {
   files: DriveFile[];
   gradient: string;
-  glow: string;
-  border: string;
-}) {
+}
+
+function CertCarousel({ files, gradient }: CertCarouselProps) {
   const [current, setCurrent] = useState(0);
   const [paused, setPaused] = useState(false);
 
@@ -71,6 +79,8 @@ function CertCarousel({ files, gradient, glow, border }: {
   );
 
   const file = files[current];
+  if (!file) return null;
+  
   const embedUrl = `https://drive.google.com/file/d/${file.id}/preview`;
   const viewUrl = `https://drive.google.com/file/d/${file.id}/view`;
 
@@ -78,7 +88,7 @@ function CertCarousel({ files, gradient, glow, border }: {
     <div className="flex flex-col gap-3">
       {/* iframe embed */}
       <div
-        className={`relative rounded-xl overflow-hidden border ${border} bg-gray-900`}
+        className="relative rounded-xl overflow-hidden border bg-gray-900"
         onMouseEnter={() => setPaused(true)}
         onMouseLeave={() => setPaused(false)}
       >
@@ -162,7 +172,7 @@ export default function Certifications() {
     async function loadCertifications() {
       try {
         if (!API_KEY || !FOLDER_ID) {
-          setError("Configuración de API no encontrada.");
+          setError("Configuración de API no encontrada. Revisa .env.local");
           setLoading(false);
           return;
         }
@@ -176,14 +186,18 @@ export default function Certifications() {
 
         // Subcarpetas
         for (let i = 0; i < folders.length; i++) {
-          const folder = folders[i];
+          const folder = folders[i]!;
           const files = await fetchFolderContents(folder.id);
           const pdfs = files.filter(f => f.mimeType !== "application/vnd.google-apps.folder");
           if (pdfs.length > 0) {
             total += pdfs.length;
+            const grad = GRADIENTS[i % GRADIENTS.length]!;
             cats.push({
               folder: { id: folder.id, name: folder.name, files: pdfs },
-              ...GRADIENTS[i % GRADIENTS.length],
+              gradient: grad.gradient,
+              glow: grad.glow,
+              border: grad.border,
+              bg: grad.bg,
             });
           }
         }
@@ -191,22 +205,26 @@ export default function Certifications() {
         // Archivos en raíz (sin subcarpeta)
         if (rootFiles.length > 0) {
           total += rootFiles.length;
+          const grad = GRADIENTS[cats.length % GRADIENTS.length]!;
           cats.push({
-            folder: { id: FOLDER_ID, name: "General", files: rootFiles },
-            ...GRADIENTS[cats.length % GRADIENTS.length],
+            folder: { id: FOLDER_ID ?? "", name: "General", files: rootFiles },
+            gradient: grad.gradient,
+            glow: grad.glow,
+            border: grad.border,
+            bg: grad.bg,
           });
         }
 
         setCategories(cats);
         setTotalCerts(total);
         setLoading(false);
-      } catch (err) {
+      } catch {
         setError("Error al cargar certificaciones. Verifica que la carpeta sea pública.");
         setLoading(false);
       }
     }
 
-    loadCertifications();
+    void loadCertifications();
   }, []);
 
   return (
@@ -223,14 +241,14 @@ export default function Certifications() {
             <h1 className="text-3xl md:text-4xl font-bold text-white">Certificaciones</h1>
           </div>
           <p className="text-gray-400 text-sm ml-4">
-            {loading ? "Cargando certificaciones..." : `${totalCerts} certificados en ${categories.length} categorías — desde Google Drive`}
+            {loading ? "Cargando certificaciones..." : `${totalCerts} certificado${totalCerts !== 1 ? 's' : ''} en ${categories.length} categoría${categories.length !== 1 ? 's' : ''} — desde Google Drive`}
           </p>
         </div>
 
         {/* Loading */}
         {loading && (
           <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
-            {[...Array(6)].map((_, i) => (
+            {[...Array(6) as number[]].map((_, i) => (
               <div key={i} className="bg-gray-900/80 border border-gray-800 rounded-2xl p-5 animate-pulse">
                 <div className="h-4 bg-gray-700 rounded w-2/3 mb-4" />
                 <div className="h-64 bg-gray-800 rounded-xl mb-3" />
@@ -253,7 +271,7 @@ export default function Certifications() {
           </div>
         )}
 
-        {/* Categorías */}
+        {/* Vacío */}
         {!loading && !error && categories.length === 0 && (
           <div className="flex flex-col items-center gap-4 py-16">
             <FolderOpen className="h-12 w-12 text-gray-600" />
@@ -261,9 +279,10 @@ export default function Certifications() {
           </div>
         )}
 
+        {/* Categorías */}
         {!loading && !error && categories.length > 0 && (
           <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
-            {categories.map((cat, i) => (
+            {categories.map((cat) => (
               <div key={cat.folder.id} className="relative group">
                 <div className={`absolute -inset-0.5 bg-gradient-to-r ${cat.gradient} rounded-2xl blur opacity-0 group-hover:opacity-20 transition duration-500`} />
                 <div className={`relative bg-gray-900/80 backdrop-blur-sm border ${cat.border} rounded-2xl overflow-hidden hover:shadow-xl ${cat.glow} transition-all duration-300`}>
@@ -277,7 +296,7 @@ export default function Certifications() {
                         </div>
                         <div>
                           <h3 className="text-white font-semibold text-sm">{cat.folder.name}</h3>
-                          <p className="text-gray-500 text-xs">{cat.folder.files.length} certificado{cat.folder.files.length !== 1 ? "s" : ""}</p>
+                          <p className="text-gray-500 text-xs">{cat.folder.files.length} certificado${cat.folder.files.length !== 1 ? 's' : ''}</p>
                         </div>
                       </div>
                       <a
@@ -293,8 +312,6 @@ export default function Certifications() {
                     <CertCarousel
                       files={cat.folder.files}
                       gradient={cat.gradient}
-                      glow={cat.glow}
-                      border={cat.border}
                     />
                   </div>
                 </div>

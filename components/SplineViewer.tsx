@@ -1,6 +1,7 @@
 'use client';
-import React, { useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
+import { Application } from '@splinetool/runtime';
 
 const Spline = dynamic(
   () => import('@splinetool/react-spline').catch(() => ({ default: () => null })),
@@ -14,10 +15,8 @@ const Spline = dynamic(
   )}
 );
 
-type SplineApp = { emitEvent: (eventName: string, targetName: string) => void };
-
 export default function SplineViewer() {
-  const splineRef = useRef<SplineApp | null>(null);
+  const splineRef = useRef<Application | null>(null);
   const [hasError, setHasError] = useState(false);
   const [loaded, setLoaded] = useState(false);
 
@@ -38,7 +37,7 @@ export default function SplineViewer() {
     <div className="w-full h-full relative">
       <Spline
         scene="https://prod.spline.design/eIzNmMo4w0pIT6aC/scene.splinecode"
-        onLoad={(app: any) => { splineRef.current = app; setLoaded(true); }}
+        onLoad={(app) => { splineRef.current = app; setLoaded(true); }}
         onError={() => setHasError(true)}
         className={`w-full h-full transition-opacity duration-700 ${loaded ? 'opacity-100' : 'opacity-0'}`}
       />

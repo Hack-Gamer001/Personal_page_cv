@@ -1,11 +1,6 @@
 'use client';
 
-import React from 'react';
-
-interface SplineCardProps {
-  className?: string;
-  sceneUrl: string;
-}
+import { SplineCardProps } from './types';
 
 export default function SplineTarjeta1({
   className = '',

@@ -5,7 +5,20 @@ import {
   Server, Brain, Monitor, Smartphone, Palette, Shield,
 } from "lucide-react";
 
-const SOCIAL = [
+/**
+ * Interfaz para un enlace social
+ */
+interface SocialItem {
+  label: string;
+  href: string;
+  icon: React.ComponentType<{ className?: string }> | null;
+  emoji?: string | null;
+  gradient: string;
+  glow: string;
+  desc: string;
+}
+
+const SOCIAL: ReadonlyArray<SocialItem> = [
   {
     label: "LinkedIn",
     href: "https://www.linkedin.com/in/wilbert-j001/",
@@ -50,7 +63,20 @@ const SOCIAL = [
   },
 ];
 
-const SERVICES = [
+/**
+ * Interfaz para un servicio ofrecido
+ */
+interface ServiceItem {
+  icon: React.ComponentType<{ className?: string }>;
+  gradient: string;
+  glow: string;
+  border: string;
+  bg: string;
+  title: string;
+  desc: string;
+}
+
+const SERVICES: ReadonlyArray<ServiceItem> = [
   {
     icon: Server,
     gradient: "from-orange-500 to-amber-400",

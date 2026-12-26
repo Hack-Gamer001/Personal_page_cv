@@ -3,7 +3,24 @@
 import { useState, useEffect } from "react";
 import { Github, ExternalLink, Star, GitFork, Clock, ChevronLeft, ChevronRight, Brain, Server, Globe, Cpu, Palette, Zap, Lock, Pause, Play } from "lucide-react";
 
-const FEATURED = [
+/**
+ * Interfaz para un proyecto destacado
+ */
+interface FeaturedProject {
+  title: string;
+  desc: string;
+  tech: string[];
+  icon: React.ComponentType<{ className?: string }>;
+  gradient: string;
+  glow: string;
+  border: string;
+  bg: string;
+  github: string | null;
+  live: string | null;
+  status: keyof typeof STATUS_STYLES;
+}
+
+const FEATURED: FeaturedProject[] = [
   {
     title: "Enterprise Network Infrastructure",
     desc: "7-VM enterprise environment on Proxmox VE with DNS, mail server, web services, VPN and LVM storage.",
@@ -91,7 +108,13 @@ const STATUS_STYLES: Record<string, string> = {
   "Documentado":   "bg-gray-800 text-gray-300 border-gray-700",
 };
 
-const BEHANCE_PROJECTS = [
+interface BehanceProject {
+  title: string;
+  url: string;
+  embedSrc: string;
+}
+
+const BEHANCE_PROJECTS: BehanceProject[] = [
   {
     title: "Edición — Invitación Juegos Deportivos",
     url: "https://www.behance.net/gallery/234780947/Edicion-Invitacion-Juegos-Deportivos",
@@ -277,7 +300,7 @@ function GithubRepos() {
       </div>
 
       <div className="flex flex-col gap-2">
-        {loading && [...Array(6)].map((_, i) => (
+        {loading && [...Array(6) as number[]].map((_, i) => (
           <div key={i} className="bg-gray-800/50 rounded-xl p-4 animate-pulse">
             <div className="h-3 bg-gray-700 rounded w-2/3 mb-2" />
             <div className="h-2 bg-gray-700 rounded w-full mb-2" />
@@ -397,7 +420,7 @@ function BehanceCarousel() {
       >
         <iframe
           key={current}
-          src={BEHANCE_PROJECTS[current].embedSrc}
+          src={BEHANCE_PROJECTS[current]?.embedSrc ?? ""}
           height="316"
           width="100%"
           allowFullScreen
@@ -432,7 +455,7 @@ function BehanceCarousel() {
 
       {/* Título */}
       <p className="text-white text-sm font-semibold text-center mb-3 px-2 truncate">
-        {BEHANCE_PROJECTS[current].title}
+        {BEHANCE_PROJECTS[current]?.title ?? ""}
       </p>
 
       {/* Dots */}
@@ -455,7 +478,7 @@ function BehanceCarousel() {
       <div className="flex items-center justify-between">
         <span className="text-gray-500 text-xs">{current + 1} / {BEHANCE_PROJECTS.length}</span>
         <a
-          href={BEHANCE_PROJECTS[current].url}
+          href={BEHANCE_PROJECTS[current]?.url ?? ""}
           target="_blank"
           rel="noopener noreferrer"
           className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-600/20 border border-indigo-500/30 text-indigo-400 hover:bg-indigo-600/30 hover:text-indigo-300 text-xs font-medium transition-all"

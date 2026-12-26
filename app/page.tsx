@@ -14,7 +14,25 @@ import ProjectsPage       from "./sections/Projects";
 import ContactPage        from "./sections/Contact";
 import CertificationsPage from "./sections/Certifications";
 
-const NAV_TABS = [
+/**
+ * Interfaz para una pestaña de navegación
+ */
+interface NavTab {
+  id: string;
+  label: string;
+  icon: React.ComponentType<{ className?: string }>;
+}
+
+/**
+ * Interfaz para una categoría del sidebar
+ */
+interface SidebarCategory {
+  label: string;
+  icon: React.ComponentType<{ className?: string }>;
+  description: string;
+}
+
+const NAV_TABS: NavTab[] = [
   { id: "home",     label: "Inicio",          icon: Home      },
   { id: "about",    label: "Acerca de",       icon: User      },
   { id: "skills",   label: "Habilidades",     icon: Code      },
@@ -23,7 +41,7 @@ const NAV_TABS = [
   { id: "contact",  label: "Contacto",        icon: Mail      },
 ];
 
-const SIDEBAR_CATEGORIES = [
+const SIDEBAR_CATEGORIES: SidebarCategory[] = [
   { label: "Aplicativos móviles", icon: Smartphone, description: "Apps nativas y híbridas" },
   { label: "Páginas web",         icon: Monitor,    description: "Sitios web modernos"     },
   { label: "Infraestructura",     icon: Server,     description: "Servidores y redes"      },

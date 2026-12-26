@@ -3,14 +3,23 @@
 import { useState } from "react";
 import { MapPin, Server, Brain, Globe, Palette, GraduationCap, Briefcase, Monitor, Rocket, ChevronDown, ChevronUp } from "lucide-react";
 
-const STATS = [
+/**
+ * Interfaz para una estadística
+ */
+interface StatItem {
+  value: string;
+  label: string;
+  gradient: string;
+}
+
+const STATS: StatItem[] = [
   { value: "4+",  label: "Años experiencia",       gradient: "from-blue-500 to-cyan-400"     },
   { value: "30+", label: "Proyectos completados",   gradient: "from-purple-500 to-pink-400"   },
   { value: "50+", label: "Tecnologías dominadas",   gradient: "from-orange-500 to-amber-400"  },
   { value: "15+", label: "Servicios desplegados",   gradient: "from-green-500 to-emerald-400" },
 ];
 
-const AREAS = [
+const AREAS: AreaItem[] = [
   {
     icon: Server,
     gradient: "from-orange-500 to-amber-400",
@@ -84,7 +93,18 @@ const AREAS = [
   },
 ];
 
-const TIMELINE = [
+const TIMELINE: Array<{
+  year: string;
+  icon: React.ComponentType<{ className?: string }>;
+  gradient: string;
+  glow: string;
+  border: string;
+  bg: string;
+  title: string;
+  place: string;
+  desc: string;
+  tools: string[];
+}> = [
   {
     year: "2026",
     icon: GraduationCap,
@@ -159,7 +179,22 @@ const TIMELINE = [
   },
 ];
 
-function AreaCard({ area }: { area: typeof AREAS[0] }) {
+/**
+ * Interfaz para el tipo de un área de expertise
+ */
+interface AreaItem {
+  icon: React.ComponentType<{ className?: string }>;
+  gradient: string;
+  glow: string;
+  border: string;
+  bg: string;
+  title: string;
+  summary: string;
+  tools: string[];
+  highlights: string[];
+}
+
+function AreaCard({ area }: { area: AreaItem }) {
   const [expanded, setExpanded] = useState(false);
 
   return (
