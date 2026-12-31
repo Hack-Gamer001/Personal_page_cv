@@ -1,0 +1,110 @@
+{
+  "nav": {
+    "inicio": "首页",
+    "perfil": "简介",
+    "habilidades": "技能",
+    "proyectos": "项目",
+    "certificaciones": "认证",
+    "contacto": "联系"
+  },
+  "hero": {
+    "role": "系统工程师",
+    "location": "库斯科，秘鲁",
+    "summary": "拥有 6+ 年经验的高级系统工程师，专注于设计和实施关键基础设施、生成式 AI 管道和可扩展的全栈应用。精通 Proxmox VE 虚拟化架构、容器编排（Docker、Kubernetes）以及使用本地模型（YOLO、Qwen2.5-VL）的计算机视觉。将技术专长与平面设计和 3D 建模相结合，从网络层到用户界面及沉浸式环境创建端到端解决方案。",
+    "downloadCV": "下载简历",
+    "github": "GitHub",
+    "linkedin": "LinkedIn",
+    "email": "邮箱"
+  },
+  "profile": {
+    "title": "简介",
+    "education": "教育背景",
+    "degree": "系统工程",
+    "university": "库斯科安第斯大学",
+    "period": "2021 – 2026",
+    "thesis": "论文：基于 YOLO 和 Qwen2.5-VL 的车辆检测用于城市交通分析；基于 Proxmox VE 的 7 台 VM 基础设施（DNS、邮件、Web、VoIP 和监控）。",
+    "experience": "工作经历",
+    "metrics": {
+      "vms": "Proxmox VE 上的虚拟机",
+      "images": "用 Qwen2.5-VL 分类的图像",
+      "reduction": "8 个流程中减少 40% 人工工作量 (DTI UAC)",
+      "systems": "作为自由职业者交付的管理系统"
+    },
+    "jobs": [
+      {
+        "period": "2025年10月 – 2026年1月",
+        "role": "IT 基础设施与自动化实习生",
+        "org": "信息技术局 — 库斯科安第斯大学",
+        "highlights": [
+          "使用 n8n 和 Google Apps Script 自动化工作流：8 个重复性行政流程人工工作量减少 40%。",
+          "使用 Docker 和 Nginx 作为反向代理管理 5+ 服务，用于 Web 应用部署。",
+          "通过 REST API 和 Node.js 与 MySQL 集成 4 个机构系统。",
+          "包含 8 项技术改进建议、时间表和可行性分析的技术报告。"
+        ]
+      },
+      {
+        "period": "2022 – 2025",
+        "role": "独立软件开发人员与创意顾问",
+        "org": "自由职业 — 库斯科，秘鲁",
+        "highlights": [
+          "为本地客户开发 10+ 管理和电子商务系统，使用 Java、Laravel、React 和 PostgreSQL。",
+          "开发 3+ 原生 Android 应用，使用 Kotlin、REST API 和持久化 SQLite 存储。",
+          "使用 5+ 语言（Java、PHP、Python、C#、JavaScript）的 MVC 架构，面向长期维护。",
+          "使用 After Effects、Premiere Pro 和 Photoshop 制作商业视听内容。"
+        ]
+      }
+    ]
+  },
+  "skills": {
+    "title": "技能",
+    "subtitle": "当前技术栈，按类别分组并配有代表性图标。操作系统链接到其官方网站。",
+    "categories": {
+      "lenguajes": "编程语言",
+      "frameworks": "框架",
+      "infraestructuraydevops": "基础设施与 DevOps",
+      "inteligenciaartificial": "人工智能",
+      "redesyciberseguridad": "网络与网络安全",
+      "basesdedatos": "数据库",
+      "diseñoyaudiovisual": "设计与视听",
+      "herramientas": "工具"
+    },
+    "os": "操作系统"
+  },
+  "projects": {
+    "title": "项目",
+    "subtitle": "基础设施、应用 AI 和 Web 开发。链接指向真实仓库；私有项目不公开。",
+    "featured": "精选项目",
+    "stack": "技术栈",
+    "viewCode": "查看代码",
+    "viewSite": "查看网站",
+    "private": "私有项目",
+    "github": "GitHub",
+    "behance": "Behance",
+    "viewProfile": "查看个人资料",
+    "viewPortfolio": "查看作品集"
+  },
+  "certifications": {
+    "title": "认证",
+    "subtitle": "{count, plural, one {# 项认证} other {# 项认证}} 在 {categories, plural, one {# 个类别} other {# 个类别}} — 从 Google Drive 加载。",
+    "view": "查看",
+    "fallback": "目前无法加载认证。请验证 Drive 文件夹是否公开，或直接访问：",
+    "openDrive": "在 Google Drive 中打开文件夹"
+  },
+  "contact": {
+    "title": "联系方式",
+    "availability": "接受自由职业项目和全职职位。通过邮件或 WhatsApp 回复；正式机会请通过 LinkedIn。",
+    "status": "当前可用",
+    "downloadCV": "下载简历",
+    "channels": {
+      "email": "邮箱",
+      "whatsapp": "WhatsApp",
+      "linkedin": "LinkedIn",
+      "github": "GitHub",
+      "behance": "Behance",
+      "discord": "Discord"
+    }
+  },
+  "footer": {
+    "rights": "保留所有权利。"
+  }
+}

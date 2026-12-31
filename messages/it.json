@@ -1,0 +1,110 @@
+{
+  "nav": {
+    "inizio": "Home",
+    "perfil": "Profilo",
+    "habilidades": "Competenze",
+    "proyectos": "Progetti",
+    "certificaciones": "Certificazioni",
+    "contacto": "Contatti"
+  },
+  "hero": {
+    "role": "Ingegnere dei Sistemi",
+    "location": "Cusco, Perù",
+    "summary": "Senior Systems Engineer con 6+ anni di esperienza nella progettazione e implementazione di infrastrutture critiche, pipeline di IA generativa e applicazioni full-stack scalabili. Esperto in architetture di virtualizzazione con Proxmox VE, orchestrazione container (Docker, Kubernetes) e computer vision con modelli locali (YOLO, Qwen2.5-VL). Combino competenza tecnica con graphic design e modellazione 3D per creare soluzioni end-to-end dallo strato di rete all'interfaccia utente e ambienti immersivi.",
+    "downloadCV": "Scarica CV",
+    "github": "GitHub",
+    "linkedin": "LinkedIn",
+    "email": "Email"
+  },
+  "profile": {
+    "title": "Profilo",
+    "education": "Formazione",
+    "degree": "Ingegneria dei Sistemi",
+    "university": "Università Andina di Cusco",
+    "period": "2021 – 2026",
+    "thesis": "Tesi: rilevamento veicoli con YOLO e Qwen2.5-VL per analisi traffico urbano; infrastruttura di 7 VM con Proxmox VE (DNS, mail, web, VoIP e monitoring).",
+    "experience": "Esperienza",
+    "metrics": {
+      "vms": "VMs su Proxmox VE",
+      "images": "immagini classificate con Qwen2.5-VL",
+      "reduction": "meno carico manuale in 8 processi (DTI UAC)",
+      "systems": "sistemi di gestione consegnati come freelance"
+    },
+    "jobs": [
+      {
+        "period": "Ott 2025 – Gen 2026",
+        "role": "Tirocinante Infrastruttura IT e Automazione",
+        "org": "Direzione Tecnologie Informazione — Università Andina di Cusco",
+        "highlights": [
+          "Workflow automazione con n8n e Google Apps Script: 40% meno carico manuale in 8 processi amministrativi ricorrenti.",
+          "Gestione 5+ servizi con Docker e Nginx come reverse proxy per deploy applicazioni web.",
+          "Integrazioni tra 4 sistemi istituzionali via REST API e Node.js con MySQL.",
+          "Rapporto tecnico con 8 proposte miglioramento tecnologico, cronologie e analisi fattibilità."
+        ]
+      },
+      {
+        "period": "2022 – 2025",
+        "role": "Sviluppatore Software Indipendente e Consulente Creativo",
+        "org": "Freelance — Cusco, Perù",
+        "highlights": [
+          "10+ sistemi gestione ed e-commerce con Java, Laravel, React e PostgreSQL per clienti locali.",
+          "3+ applicazioni Android native con Kotlin, REST API e storage SQLite persistente.",
+          "Architetture MVC in 5+ linguaggi (Java, PHP, Python, C#, JavaScript) per manutenibilità a lungo termine.",
+          "Produzione contenuti audiovisivi commerciali con After Effects, Premiere Pro e Photoshop."
+        ]
+      }
+    ]
+  },
+  "skills": {
+    "title": "Competenze",
+    "subtitle": "Stack attuale, raggruppato per categorie con icone rappresentative. I sistemi operativi linkano ai loro siti ufficiali.",
+    "categories": {
+      "lenguajes": "Linguaggi",
+      "frameworks": "Frameworks",
+      "infraestructuraydevops": "Infrastruttura e DevOps",
+      "inteligenciaartificial": "Intelligenza Artificiale",
+      "redesyciberseguridad": "Reti e Cybersicurezza",
+      "basesdedatos": "Database",
+      "diseñoyaudiovisual": "Design e Audiovisivo",
+      "herramientas": "Strumenti"
+    },
+    "os": "Sistemi Operativi"
+  },
+  "projects": {
+    "title": "Progetti",
+    "subtitle": "Infrastruttura, IA applicata e sviluppo web. Link puntano a repository reali; progetti privati non sono pubblicati.",
+    "featured": "Progetto in Evidenza",
+    "stack": "Stack",
+    "viewCode": "Visualizza Codice",
+    "viewSite": "Visualizza Sito",
+    "private": "Progetto Privato",
+    "github": "GitHub",
+    "behance": "Behance",
+    "viewProfile": "Visualizza Profilo",
+    "viewPortfolio": "Visualizza Portfolio"
+  },
+  "certifications": {
+    "title": "Certificazioni",
+    "subtitle": "{count, plural, one {# certificato} other {# certificati}} in {categories, plural, one {# categoria} other {# categorie}} — caricati da Google Drive.",
+    "view": "Visualizza",
+    "fallback": "Impossibile caricare le certificazioni al momento. Verificare che la cartella Drive sia pubblica o accedere direttamente:",
+    "openDrive": "Apri cartella Google Drive"
+  },
+  "contact": {
+    "title": "Contatti",
+    "availability": "Disponibile per progetti freelance e posizioni full-time. Rispondo via email o WhatsApp; per opportunità formali, LinkedIn.",
+    "status": "Disponibile ora",
+    "downloadCV": "Scarica CV",
+    "channels": {
+      "email": "Email",
+      "whatsapp": "WhatsApp",
+      "linkedin": "LinkedIn",
+      "github": "GitHub",
+      "behance": "Behance",
+      "discord": "Discord"
+    }
+  },
+  "footer": {
+    "rights": "Tutti i diritti riservati."
+  }
+}
