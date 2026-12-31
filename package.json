@@ -26,7 +26,6 @@
     "type-check": "tsc --noEmit",
     "format": "prettier --write \"app/**/*.{ts,tsx}\" \"components/**/*.{ts,tsx}\"",
     "clean": "rm -rf .next node_modules",
-    "prepare": "husky install"
   },
   "dependencies": {
     "lucide-react": "^0.513.0",
