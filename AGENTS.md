@@ -38,14 +38,19 @@ npm start                    # http://localhost:3000 (no dejar en segundo plano)
 
 ## Decisiones
 
+- 2026-12-31: **i18n arreglado (bug raíz)**: `i18n/request.ts` usaba el parámetro `locale` de `getRequestConfig`, que es un override explícito siempre vacío; el locale real llega por `requestLocale`. Por eso TODOS los idiomas caían en español. Corregido y verificado en los 8 idiomas (es/en/pt/de/it/ru/zh/ja) con build de producción.
+- 2026-12-31: Traducciones vía `useTranslations` dentro de cada sección (componentes cliente) + `NextIntlClientProvider` en `app/[locale]/layout.tsx` con `locale` y `messages`. El namespace `nav` traduce pestañas y aria-labels; `common.saltarContenido` traduce el skip-link. Restaurado el drawer móvil (`#menu-movil`) que se había perdido en Portfolio.tsx.
+- 2026-12-31: Mensajes canónicos en `i18n/messages/*.json` (46+12 claves, namespaces: hero/profile/skills/projects/certifications/contact/nav/common). Eliminado el directorio raíz `messages/` (esquema viejo sin referencias; recuperable del commit ba3defd). Claves corregidas en de (`operatingSystems`) e it (`certifications`); creados `zh.json` y reescritos `ru`/`ja` limpios.
+- 2026-12-31: `app/lib/drive.ts` ahora loggea la causa real de fallo (`[drive] Sin credenciales: ...` o `[drive] Error al cargar ...`) para diagnosticar Vercel desde los logs del build.
 - 2026-12-26: añadidas `.opencode/instructions/design.md` (reglas anti-slop siempre activas) y `.opencode/opencode.json` (`instructions`).
 - 2026-12-26: **Rediseño completo ejecutado y verificado.** Tema oscuro profesional "ficha técnica de un sistema" (paper `#F8FAFC`, ink `#0F172A`, brand slate `#334155`), display Bricolage Grotesque + cuerpo Inter. Single-page con 6 anclas (`#inicio`, `#perfil`, `#habilidades`, `#proyectos`, `#certificaciones`, `#contacto`), todo server-rendered; único componente cliente: `components/Portfolio.tsx` (menú móvil). GitHub y Drive fetch server-side con revalidate y fallback estático (`app/lib/github.ts`, `app/lib/drive.ts`). Métricas reales del CV con fuente declarada en `app/lib/content.ts`. Eliminados gsap, @splinetool/*, @tailwindcss/postcss y los componentes muertos (Home, SplitText, SplineViewer, SplineTarjeta1, types). Documentación completa en `docs/rediseno/` (00-auditoría, 01-diseno, 02-informe, 03-auditoria-final + 22 capturas). Auditoría AntiSlopUI final: **PASS 0 P0 / 0 HIGH**; type-check, lint y build verdes; 0 errores de consola en 360/768/1440 px.
 
 ## Pendientes
 
 - ~~Ejecutar el rediseño completo~~ ✅ Hecho 2026-12-26 (ver `docs/rediseno/02-informe.md`).
+- ~~Arreglar traducciones (todo salía en español)~~ ✅ Hecho 2026-12-31 (bug en `i18n/request.ts`).
 - Crear `opengraph-image` real para el dominio final (hoy sin imagen OG; nota menor en `docs/rediseno/02-informe.md`).
-- En Vercel: configurar `GOOGLE_API_KEY` (server-only) y eliminar `NEXT_PUBLIC_GOOGLE_API_KEY` del panel.
+- **Vercel (certificaciones)**: verificar en Settings → Environment Variables que `GOOGLE_API_KEY` y `NEXT_PUBLIC_DRIVE_FOLDER_ID` estén en los 3 entornos (Production/Preview/Development) y redesplegar. El fetch de Drive ocurre en el build (SSG/ISR); sin variables, la sección queda vacía. Los logs del build ahora muestran la causa exacta (`[drive] ...`).
 - `git push` pendiente de autorización expresa del usuario.
 
 <!-- BEGIN:nextjs-agent-rules -->
