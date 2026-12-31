@@ -4,166 +4,62 @@ module.exports = {
     "./app/**/*.{js,ts,jsx,tsx}",
     "./components/**/*.{js,ts,jsx,tsx}",
   ],
-  darkMode: ["class"],
   theme: {
     extend: {
-      // Custom colors — paleta profesional
+      // Tema oscuro profesional con acentos de color (azul → cian, ámbar, esmeralda)
       colors: {
-        primary: {
-          50: "#eef7ff",
-          100: "#d9eeff",
-          200: "#b8dbff",
-          300: "#85caff",
-          400: "#4ecbca",
-          500: "#0ea5e9",
-          600: "#0284c7",
-          700: "#0369a1",
-          800: "#075985",
-          900: "#0c4a6e",
-        },
-        accent: {
-          50: "#f5f3ff",
-          100: "#ede9fe",
-          200: "#ddd6fe",
-          300: "#c4b5fd",
-          400: "#a78bfa",
-          500: "#8b5cf6",
-          600: "#7c3aed",
-          700: "#6d28d9",
-          800: "#5b21b6",
-          900: "#4c1d96",
-        },
-        // Extended palette for variety
-        slate: {
-          100: "#e4e7eb",
-          200: "#c6cbd1",
-          300: "#9fa3ae",
-          400: "#6e7785",
-          500: "#4b5563",
-          600: "#374151",
-          700: "#374151",
-          800: "#1e293b",
-          900: "#0f172a",
-        },
+        paper: "#0B1220",    // fondo general
+        surface: "#111C31",  // tarjetas y paneles
+        raised: "#16233D",   // hovers de filas
+        ink: "#E6EDF7",      // texto principal
+        muted: "#94A3B8",    // texto secundario
+        brand: "#3B82F6",    // acento azul
+        accent: "#22D3EE",   // acento cian
+        gold: "#F59E0B",     // acento ámbar
+        status: "#34D399",   // esmeralda (disponible)
+        line: "#1E2A44",     // bordes y divisores
       },
-      // Custom fonts with fallback stack
       fontFamily: {
-        sans: ["var(--font-geist-sans)", "ui-sans-serif", "system-ui", "sans-serif"],
-        mono: ["var(--font-geist-mono)", "ui-monospace", "monospace"],
+        sans: ["var(--font-inter)", "ui-sans-serif", "system-ui", "sans-serif"],
+        display: ["var(--font-bricolage)", "ui-sans-serif", "system-ui", "sans-serif"],
+        mono: ["ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "monospace"],
       },
-      // Custom border radii — varied by component
-      borderRadius: {
-        xs: "6px",
-        sm: "10px",
-        DEFAULT: "12px",
-        md: "14px",
-        lg: "20px",
-        xl: "28px",
-        "2xl": "36px",
-        "3xl": "48px",
+      maxWidth: {
+        prose: "65ch",
       },
-      // Extended backdrop blur values
-      backdropBlur: {
-        xs: "2px",
-        sm: "8px",
-        DEFAULT: "12px",
-        lg: "20px",
-        xl: "30px",
-        "2xl": "40px",
-      },
-      // Depth shadows
-      boxShadow: {
-        glass: "0 8px 32px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.06)",
-        glow: "0 0 40px -8px rgba(37, 99, 235, 0.5)",
-        "glow-accent": "0 0 40px -8px rgba(139, 92, 246, 0.5)",
-      },
-      // Custom blur values
-      blur: {
-        xs: "2px",
-        sm: "8px",
-        DEFAULT: "12px",
-        lg: "20px",
-        xl: "28px",
-        "2xl": "40px",
-      },
-      // Spacing values
-      spacing: {
-        18: "4.5rem",
-        22: "5.5rem",
-        26: "6.5rem",
-        30: "7.5rem",
-      },
-      // Typography scale
-      fontSize: {
-        "xs": ["0.75rem", { lineHeight: "1.2" }],
-        "sm": ["0.875rem", { lineHeight: "1.35" }],
-        "base": ["1rem", { lineHeight: "1.6" }],
-        "lg": ["1.125rem", { lineHeight: "1.6" }],
-        "xl": ["1.25rem", { lineHeight: "1.4" }],
-        "2xl": ["1.5rem", { lineHeight: "1.4" }],
-        "3xl": ["1.875rem", { lineHeight: "1.2" }],
-        "4xl": ["2.25rem", { lineHeight: "1.15" }],
-        "5xl": ["2.75rem", { lineHeight: "1.15" }],
-      },
-      // Custom animations — varied timing
-      animation: {
-        "spin-reverse": "spin-reverse 3s linear infinite",
-        "pulse-fast": "pulse 1.2s ease-in-out infinite",
-        "pulse-slow": "pulse 3s ease-in-out infinite",
-        "bounce-slow": "bounce 2.5s ease-in-out infinite",
-        "float": "float 4s ease-in-out infinite",
-        "gradient-x": "gradient-x 8s ease infinite",
-        "gradient-y": "gradient-y 8s ease infinite",
-      },
-      // Custom keyframes
+      // Animaciones profesionales (CSS puro, sin librerías de JS)
       keyframes: {
-        "spin-reverse": [
-          { transform: "rotate(0deg)" },
-          { transform: "rotate(-360deg)" },
-        ],
-        "float": [
-          { 0: { transform: "translateY(0)" } },
-          { 50: { transform: "translateY(-8px)" } },
-          { 100: { transform: "translateY(0)" } },
-        ],
-        "gradient-x": [
-          { "100%": { backgroundPosition: "200% center" } },
-          { "0%": { backgroundPosition: "center" } },
-        ],
-        "gradient-y": [
-          { "100%": { backgroundPosition: "center 200%" } },
-          { "0%": { backgroundPosition: "center" } },
-        ],
+        "fade-up": {
+          "0%": { opacity: "0", transform: "translateY(12px)" },
+          "100%": { opacity: "1", transform: "translateY(0)" },
+        },
+        "fade-in": {
+          "0%": { opacity: "0" },
+          "100%": { opacity: "1" },
+        },
+        "row-in": {
+          "0%": { opacity: "0", transform: "translateY(6px)" },
+          "100%": { opacity: "1", transform: "translateY(0)" },
+        },
+        float: {
+          "0%, 100%": { transform: "translate(0, 0) scale(1)" },
+          "33%": { transform: "translate(24px, -16px) scale(1.04)" },
+          "66%": { transform: "translate(-12px, 10px) scale(0.98)" },
+        },
+        "pulse-soft": {
+          "0%, 100%": { opacity: "1" },
+          "50%": { opacity: "0.55" },
+        },
       },
-      // Custom gradient backgrounds
-      backgroundImage: {
-        "gradient-radial": "radial-gradient(var(--tw-gradient-stops))",
-      },
-      // Font weights
-      fontWeight: {
-        thin: "100",
-        extralight: "200",
-        light: "300",
-        normal: "400",
-        medium: "500",
-        semibold: "600",
-        bold: "700",
-        extrabold: "800",
-        black: "900",
-      },
-      // Z-index layers
-      zIndex: {
-        0: 0,
-        1: 1,
-        2: 2,
-        10: 10,
-        20: 20,
-        30: 30,
-        40: 40,
-        50: 50,
-        100: 100,
+      animation: {
+        "fade-up": "fade-up 0.5s ease-out both",
+        "fade-in": "fade-in 0.4s ease-out both",
+        "row-in": "row-in 0.45s ease-out both",
+        float: "float 14s ease-in-out infinite",
+        "float-slow": "float 20s ease-in-out infinite reverse",
+        "pulse-soft": "pulse-soft 2.4s ease-in-out infinite",
       },
     },
   },
   plugins: [],
-}
+};

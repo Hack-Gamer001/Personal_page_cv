@@ -1,88 +1,85 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Bricolage_Grotesque, Inter } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
-const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
+const bricolage = Bricolage_Grotesque({
+  subsets: ["latin"],
+  variable: "--font-bricolage",
+  weight: ["500", "700"],
+});
 
-/**
- * Metadatos SEO completos para mejor indexación y compartición
- */
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+  weight: ["400", "600"],
+});
+
 export const metadata: Metadata = {
   title: {
-    default: "Wilbert Cárdenas — Portafolio",
-    template: `%s | Wilbert Cárdenas`,
+    default: "Wilbert Cárdenas — Ingeniero de Sistemas · DevOps · IA aplicada",
+    template: "%s | Wilbert Cárdenas",
   },
-  description: "Systems Engineer especializado en DevOps, infraestructura Linux, IA aplicada y desarrollo full stack. Portafolio profesional con proyectos destacados.",
-  keywords: [
-    "portafolio",
-    "ingeniero de sistemas",
-    "devops",
-    "inteligencia artificial",
-    "full stack developer",
-    "cusco peru",
-    "proxmox",
-    "docker",
-    "yolo",
-    "next.js",
-  ],
-  authors: [
-    { name: "Wilbert Junior Cárdenas Alejo", url: "https://github.com/Hack-Gamer001" },
-  ],
+  description:
+    "Ingeniero de Sistemas en Cusco, Perú. Infraestructura Linux y virtualización (Proxmox VE, Docker), IA aplicada (YOLO, LLMs locales) y desarrollo full stack. Portafolio con proyectos y certificaciones verificables.",
+  authors: [{ name: "Wilbert Junior Cárdenas Alejo", url: "https://github.com/Hack-Gamer001" }],
   creator: "Wilbert Junior Cárdenas Alejo",
   publisher: "Wilbert Cárdenas",
-  formatDetection: {
-    telephone: false,
-    email: false,
-    address: false,
-  },
+  formatDetection: { telephone: false, email: false, address: false },
   metadataBase: new URL("https://personal-page-cv.vercel.app"),
+  alternates: { canonical: "/" },
   openGraph: {
-    title: "Wilbert Cárdenas — Portafolio Profesional",
-    description: "Systems Engineer · DevOps · Applied AI · Full Stack · Cusco, Perú",
+    title: "Wilbert Cárdenas — Ingeniero de Sistemas · DevOps · IA aplicada",
+    description:
+      "Infraestructura Linux, virtualización, IA aplicada y desarrollo full stack. Cusco, Perú.",
     url: "https://personal-page-cv.vercel.app",
     siteName: "Portafolio de Wilbert Cárdenas",
     locale: "es_PE",
     type: "website",
-    images: [
-      {
-        url: "/favicon.ico",
-        width: 512,
-        height: 512,
-        alt: "Logo del portafolio de Wilbert Cárdenas",
-      },
-    ],
   },
   twitter: {
-    card: "summary_large_image",
-    title: "Wilbert Cárdenas — Portafolio",
-    description: "Systems Engineer · DevOps · Applied AI · Full Stack",
-    creator: "@Hack-Gamer001",
-    images: ["/favicon.ico"],
+    card: "summary",
+    title: "Wilbert Cárdenas — Ingeniero de Sistemas · DevOps · IA aplicada",
+    description:
+      "Infraestructura Linux, virtualización, IA aplicada y desarrollo full stack. Cusco, Perú.",
   },
 };
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#0ea5e9",
+  themeColor: "#0B1220",
   colorScheme: "dark",
 };
 
-const geistClasses = `${geistSans.variable} ${geistMono.variable}`;
+const personSchema = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Wilbert Junior Cárdenas Alejo",
+  jobTitle: "Systems Engineer",
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Cusco",
+    addressCountry: "PE",
+  },
+  url: "https://personal-page-cv.vercel.app",
+  sameAs: [
+    "https://github.com/Hack-Gamer001",
+    "https://www.linkedin.com/in/wilbert-j001/",
+    "https://www.behance.net/djmixwtffa20cb",
+  ],
+};
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html 
-      lang="es" 
-      className={geistClasses}
-      suppressHydrationWarning
-    >
-      <head />
-      <body 
-        className="min-h-screen w-full antialiased bg-gray-950 text-white"
-        style={{ fontVariant: "normal" }}
-      >
+    <html lang="es" className={`${bricolage.variable} ${inter.variable}`}>
+      <body className="min-h-screen bg-paper text-ink antialiased">
+        <a href="#contenido" className="skip-link">
+          Saltar al contenido
+        </a>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
+        />
         {children}
       </body>
     </html>

@@ -3,9 +3,18 @@ import tseslint from 'typescript-eslint';
 import reactHooks from 'eslint-plugin-react-hooks';
 
 export default [
+  // Ignores globales: artefactos de build y archivos fuera del proyecto TS.
   {
-    files: ['**/*.{js,mjs,cjs,ts,mts,cts}', '**/*.jsx', '**/*.tsx'],
-    ignores: ['node_modules', '.next', 'pages.backup', '.git', '.nodeenv'],
+    ignores: [
+      'node_modules/**',
+      '.next/**',
+      'pages.backup/**',
+      '.git/**',
+      '.nodeenv/**',
+      'tailwind.config.js',
+      'postcss.config.mjs',
+      'eslint.config.mjs',
+    ],
   },
   js.configs.recommended,
   ...tseslint.configs.recommendedTypeChecked,
@@ -25,7 +34,6 @@ export default [
       parser: tseslint.parser,
       parserOptions: {
         project: './tsconfig.json',
-        extraFileExtensions: ['.tsx'],
         generateSourceType: 'typescript',
       },
       globals: {

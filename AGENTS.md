@@ -1,0 +1,49 @@
+# Proyecto: portafolio de Wilbert Cárdenas
+
+- Qué es: portafolio profesional (Next.js 16 App Router, React 19, TypeScript, Tailwind 3.4 — rediseñado 2026-12: sin GSAP ni Spline) en `~/Projects/pagina personal`.
+- Autor: Wilbert Junior Cárdenas Alejo — Ingeniero de Sistemas, Cusco, Perú. DevOps/infraestructura Linux, IA aplicada, full stack, diseño/3D.
+- Secciones (anclas): Inicio, Perfil, Habilidades, Proyectos, Certificaciones (Google Drive), Contacto, en `app/sections/`.
+
+## Comandos
+
+```bash
+source ./entorno.sh          # activa node/npm locales del proyecto
+npm run type-check
+npm run lint
+npm run build
+npm start                    # http://localhost:3000 (no dejar en segundo plano)
+```
+
+- Certificaciones (fetch server-side desde `app/lib/drive.ts`): usa `GOOGLE_API_KEY` (server-only, recomendado) con fallback temporal a `NEXT_PUBLIC_GOOGLE_API_KEY`, y `NEXT_PUBLIC_DRIVE_FOLDER_ID`, desde `.env.local` (ignorado por git). No lo borres ni lo subas. Ver `.env.example`.
+- El CV está en `cv/CV_Wilbert_Cardenas_DevOps_AI_IT.tex`.
+- Si el puerto 3000 está ocupado y no es tuyo, no mates procesos ajenos; avisa.
+
+## Reglas de UI
+
+- OBLIGATORIO cargar `@antislop-design` y `@frontend-design` antes de tocar UI y seguir el protocolo de `.opencode/skills/portfolio-redesign/SKILL.md`.
+- El proyecto está siendo rediseñado de cero para quitar el aspecto de contenido generado por IA. No hagas retoques cosméticos: si un encargo pide "mejorar", forma parte del rediseño.
+- Prohibido: morado/índigo/violeta como acento, gradientes de texto, glass navbar, hover:scale, pills decorativas, emojis como iconos, grid idéntico de 3 tarjetas, sombras glow, animaciones porque sí, Inter/Geist como display.
+- No inventes contenido: ni cifras, ni clientes, ni testimonios, ni logos, ni enlaces. Todo sale del repo (`app/sections`, `cv/`) o del usuario. Las métricas contradictorias (6+ vs 4+ años; 30+/50+/15+ sin fuente) se eliminan o se justifican.
+- Español directo y específico. Sin copy de relleno ("apasionado por...", "transformando ideas...").
+- Usa subagentes independientes siempre que toques código o diseño: `code-reviewer`, `typescript-reviewer`, `react-reviewer`, `a11y-architect`, `performance-optimizer`, `e2e-runner`. Un agente no puede aprobar solo su propio cambio.
+- Verifica con evidencia antes de decir "terminado": `npm run type-check`, `npm run lint`, `npm run build`, capturas en navegador y auditoría AntiSlopUI con PASS/FAIL/N-A/UNVERIFIED. Sin capturas y sin auditoría, no está terminado.
+- Al terminar, deja el puerto 3000 libre (no dejes servidores en segundo plano) y no hagas `git push` salvo petición expresa.
+
+## Reglas generales
+
+- Responde siempre en español, claro y conciso.
+- Lee los archivos del disco antes de opinar o editar; no confíes en lecturas viejas.
+- No dejes procesos en segundo plano (puerto 3000 libre al terminar) y no hagas `git push` salvo petición expresa.
+- Al terminar una tarea, anota decisiones y pendientes en este archivo (secciones "Decisiones" y "Pendientes").
+
+## Decisiones
+
+- 2026-12-26: añadidas `.opencode/instructions/design.md` (reglas anti-slop siempre activas) y `.opencode/opencode.json` (`instructions`).
+- 2026-12-26: **Rediseño completo ejecutado y verificado.** Tema oscuro profesional "ficha técnica de un sistema" (paper `#F8FAFC`, ink `#0F172A`, brand slate `#334155`), display Bricolage Grotesque + cuerpo Inter. Single-page con 6 anclas (`#inicio`, `#perfil`, `#habilidades`, `#proyectos`, `#certificaciones`, `#contacto`), todo server-rendered; único componente cliente: `components/Portfolio.tsx` (menú móvil). GitHub y Drive fetch server-side con revalidate y fallback estático (`app/lib/github.ts`, `app/lib/drive.ts`). Métricas reales del CV con fuente declarada en `app/lib/content.ts`. Eliminados gsap, @splinetool/*, @tailwindcss/postcss y los componentes muertos (Home, SplitText, SplineViewer, SplineTarjeta1, types). Documentación completa en `docs/rediseno/` (00-auditoría, 01-diseno, 02-informe, 03-auditoria-final + 22 capturas). Auditoría AntiSlopUI final: **PASS 0 P0 / 0 HIGH**; type-check, lint y build verdes; 0 errores de consola en 360/768/1440 px.
+
+## Pendientes
+
+- ~~Ejecutar el rediseño completo~~ ✅ Hecho 2026-12-26 (ver `docs/rediseno/02-informe.md`).
+- Crear `opengraph-image` real para el dominio final (hoy sin imagen OG; nota menor en `docs/rediseno/02-informe.md`).
+- En Vercel: configurar `GOOGLE_API_KEY` (server-only) y eliminar `NEXT_PUBLIC_GOOGLE_API_KEY` del panel.
+- `git push` pendiente de autorización expresa del usuario.

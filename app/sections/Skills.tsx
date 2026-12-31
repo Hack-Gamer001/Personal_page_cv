@@ -1,297 +1,252 @@
 "use client";
 
 import { useState } from "react";
-import { Terminal, Code, Server, Database, Brain, Palette, Shield, Wrench, ChevronDown, ChevronUp, ExternalLink } from "lucide-react";
+import { OS_LIST } from "@/app/lib/content";
+/**
+ * Habilidades: herramientas por categoría con su logo y sistemas operativos.
+ * Si un logo no carga o no existe, se muestran las iniciales.
+ */
 
-const SKILLS: SkillGroup[] = [
+const DEVICON = "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons";
+
+// Logo: ruta de Devicon, "si:slug" de Simple Icons o "" (iniciales)
+type Tool = [name: string, logo: string];
+
+const GROUPS: { category: string; icon: string; tools: Tool[] }[] = [
   {
-    category: "Lenguajes de Programación",
-    icon: Terminal,
-    gradient: "from-blue-500 to-cyan-400",
-    glow: "shadow-blue-500/20",
-    border: "border-blue-500/20",
-    bg: "bg-blue-500/5",
-    items: ["Python", "Java", "TypeScript", "JavaScript", "C#", "C++", "PHP", "Kotlin", "Bash", "HTML", "CSS", "SQL", "R", "Matlab", "Dart"],
+    category: "Lenguajes",
+    icon: "M8 6l-6 6 6 6M16 6l6 6-6 6",
+    tools: [
+      ["JavaScript", "javascript/javascript-original"],
+      ["TypeScript", "typescript/typescript-original"],
+      ["Python", "python/python-original"],
+      ["Java", "java/java-original"],
+      ["C", "c/c-original"],
+      ["C++", "cplusplus/cplusplus-original"],
+      ["C#", "csharp/csharp-original"],
+      ["PHP", "php/php-original"],
+      ["Go", "go/go-original"],
+      ["Rust", "rust/rust-original"],
+      ["Kotlin", "kotlin/kotlin-original"],
+      ["Ruby", "ruby/ruby-original"],
+      ["Lua", "lua/lua-original"],
+      ["Bash", "bash/bash-original"],
+    ],
   },
   {
-    category: "Frameworks & Librerías",
-    icon: Code,
-    gradient: "from-purple-500 to-pink-400",
-    glow: "shadow-purple-500/20",
-    border: "border-purple-500/20",
-    bg: "bg-purple-500/5",
-    items: ["React", "Next.js", "Angular", "Node.js", "Express", "Spring Boot", "Laravel", "Flask", "Django", "FastAPI", "ASP.NET Core", "PyTorch", "TensorFlow", "OpenCV", "Tailwind CSS", "Bootstrap", "Redux"],
+    category: "Frontend",
+    icon: "M3 4h18v16H3zM3 9h18",
+    tools: [
+      ["HTML5", "html5/html5-original"],
+      ["CSS3", "css3/css3-original"],
+      ["React", "react/react-original"],
+      ["Next.js", "nextjs/nextjs-original"],
+      ["Angular", "angular/angular-original"],
+      ["Vue.js", "vuejs/vuejs-original"],
+      ["Tailwind CSS", "tailwindcss/tailwindcss-original"],
+      ["Bootstrap", "bootstrap/bootstrap-original"],
+    ],
   },
   {
-    category: "Infraestructura & DevOps",
-    icon: Server,
-    gradient: "from-orange-500 to-amber-400",
-    glow: "shadow-orange-500/20",
-    border: "border-orange-500/20",
-    bg: "bg-orange-500/5",
-    items: ["Proxmox VE", "Docker", "Linux", "Nginx", "TrueNAS / ZFS", "BIND9", "Tailscale", "Kubernetes", "n8n", "Cloudflare", "Apache", "Postfix / Dovecot", "FreePBX", "Zabbix", "LVM", "Wireguard"],
+    category: "Backend y bases de datos",
+    icon: "M4 4h16v6H4zM4 14h16v6H4zM8 7h.01M8 17h.01",
+    tools: [
+      ["Node.js", "nodejs/nodejs-original"],
+      ["Express", "express/express-original"],
+      ["Django", "django/django-plain"],
+      ["Laravel", "laravel/laravel-original"],
+      ["Spring", "spring/spring-original"],
+      ["MySQL", "mysql/mysql-original"],
+      ["PostgreSQL", "postgresql/postgresql-original"],
+      ["MongoDB", "mongodb/mongodb-original"],
+      ["SQLite", "sqlite/sqlite-original"],
+      ["Redis", "redis/redis-original"],
+    ],
   },
   {
-    category: "Bases de Datos",
-    icon: Database,
-    gradient: "from-green-500 to-emerald-400",
-    glow: "shadow-green-500/20",
-    border: "border-green-500/20",
-    bg: "bg-green-500/5",
-    items: ["MySQL", "MariaDB", "PostgreSQL", "MongoDB", "SQLite", "Redis", "Firebase", "Supabase"],
+    category: "Aplicaciones móviles",
+    icon: "M7 2h10v20H7zM11 18h2",
+    tools: [
+      ["Flutter", "flutter/flutter-original"],
+      ["Dart", "dart/dart-original"],
+      ["Android Studio", "androidstudio/androidstudio-original"],
+      ["Swift", "swift/swift-original"],
+    ],
   },
   {
-    category: "IA Aplicada & Modelos",
-    icon: Brain,
-    gradient: "from-violet-500 to-purple-400",
-    glow: "shadow-violet-500/20",
-    border: "border-violet-500/20",
-    bg: "bg-violet-500/5",
-    items: ["YOLO", "Qwen2.5-VL", "LM Studio", "Ollama", "Pinokio", "Stable Diffusion", "ComfyUI", "PaddleOCR", "CLIP", "LangChain", "Computer Vision", "Python ML", "Flask API", "Hugging Face"],
+    category: "Herramientas de desarrollo",
+    icon: "M14 6a4 4 0 0 0 5 5l-9 9-4-4 9-9z",
+    tools: [
+      ["Git", "git/git-original"],
+      ["GitHub", "github/github-original"],
+      ["VS Code", "vscode/vscode-original"],
+      ["Neovim", "neovim/neovim-original"],
+      ["Docker", "docker/docker-original"],
+      ["Kubernetes", "kubernetes/kubernetes-original"],
+      ["Nginx", "nginx/nginx-original"],
+      ["Postman", "postman/postman-original"],
+    ],
   },
   {
-    category: "Diseño & Audiovisual",
-    icon: Palette,
-    gradient: "from-pink-500 to-rose-400",
-    glow: "shadow-pink-500/20",
-    border: "border-pink-500/20",
-    bg: "bg-pink-500/5",
-    items: ["Photoshop", "Illustrator", "Premiere Pro", "After Effects", "Lightroom", "InDesign", "Figma", "Blender", "Unity", "Unreal Engine", "Adobe XD", "DaVinci Resolve"],
+    category: "Diseño gráfico",
+    icon: "M12 19l7-7 3 3-7 7zM18 13l-2-8L2 2l3 14 8 2zM2 2l8 8",
+    tools: [
+      ["Photoshop", "photoshop/photoshop-original"],
+      ["Illustrator", "illustrator/illustrator-plain"],
+      ["Premiere Pro", "premierepro/premierepro-original"],
+      ["After Effects", "aftereffects/aftereffects-original"],
+      ["Figma", "figma/figma-original"],
+      ["Canva", "canva/canva-original"],
+      ["GIMP", "gimp/gimp-original"],
+      ["Inkscape", "inkscape/inkscape-original"],
+      ["Blender", "blender/blender-original"],
+    ],
   },
   {
-    category: "Ciberseguridad & Redes",
-    icon: Shield,
-    gradient: "from-red-500 to-orange-400",
-    glow: "shadow-red-500/20",
-    border: "border-red-500/20",
-    bg: "bg-red-500/5",
-    items: ["Kali Linux", "Ethical Hacking", "Cisco Packet Tracer", "Wireshark", "VPN / Tailscale", "Firewall", "SSH", "BIND9", "inter-VLAN", "Subnetting", "VLAN", "Nmap"],
-  },
-  {
-    category: "Herramientas & Productividad",
-    icon: Wrench,
-    gradient: "from-gray-500 to-slate-400",
-    glow: "shadow-gray-500/20",
-    border: "border-gray-500/20",
-    bg: "bg-gray-500/5",
-    items: ["Git", "GitHub", "VS Code", "IntelliJ IDEA", "Postman", "DBeaver", "Insomnia", "Jupyter", "Obsidian", "Vercel", "Cloudflare", "Linux Terminal"],
+    category: "Ciberseguridad y pentesting",
+    icon: "M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z",
+    tools: [
+      ["Nmap", ""],
+      ["Wireshark", "si:wireshark"],
+      ["Burp Suite", "si:burpsuite"],
+      ["Metasploit", "si:metasploit"],
+      ["OWASP ZAP", "si:owasp"],
+      ["John the Ripper", ""],
+      ["Hashcat", ""],
+      ["Hydra", ""],
+      ["sqlmap", ""],
+      ["Aircrack-ng", "si:aircrackng"],
+      ["Hack The Box", "si:hackthebox"],
+      ["TryHackMe", "si:tryhackme"],
+    ],
   },
 ];
 
-const OS_LIST: OSItem[] = [
-  {
-    name: "EndeavourOS / Arch",
-    desc: "Desktop principal",
-    gradient: "from-purple-500 to-violet-400",
-    glow: "shadow-purple-500/20",
-    border: "border-purple-500/20",
-    url: "https://endeavouros.com",
-    dot: "bg-purple-400",
-  },
-  {
-    name: "Fedora Server",
-    desc: "VMs Proxmox",
-    gradient: "from-blue-500 to-indigo-400",
-    glow: "shadow-blue-500/20",
-    border: "border-blue-500/20",
-    url: "https://fedoraproject.org/server",
-    dot: "bg-blue-400",
-  },
-  {
-    name: "Debian / Ubuntu",
-    desc: "Servidores & Docker",
-    gradient: "from-red-500 to-orange-400",
-    glow: "shadow-red-500/20",
-    border: "border-red-500/20",
-    url: "https://www.debian.org",
-    dot: "bg-red-400",
-  },
-  {
-    name: "Kali Linux",
-    desc: "Ciberseguridad",
-    gradient: "from-gray-600 to-slate-500",
-    glow: "shadow-gray-500/20",
-    border: "border-gray-500/20",
-    url: "https://www.kali.org",
-    dot: "bg-gray-400",
-  },
-  {
-    name: "Windows 11",
-    desc: "Gaming & Adobe",
-    gradient: "from-sky-500 to-blue-400",
-    glow: "shadow-sky-500/20",
-    border: "border-sky-500/20",
-    url: "https://www.microsoft.com/windows/windows-11",
-    dot: "bg-sky-400",
-  },
-  {
-    name: "Android / Termux",
-    desc: "Linux en tablet",
-    gradient: "from-green-500 to-emerald-400",
-    glow: "shadow-green-500/20",
-    border: "border-green-500/20",
-    url: "https://termux.dev",
-    dot: "bg-green-400",
-  },
+type System = { name: string; use: string; url: string; logo: string };
+
+const MAIN_SYSTEMS: (System & { key: string[] })[] = [
+  { key: ["arch", "omarchy", "endeavour"], name: "Arch Linux + Omarchy", use: "Escritorio principal", url: "https://omarchy.org", logo: "si:archlinux" },
+  { key: ["debian"], name: "Debian", use: "Servidores", url: "https://www.debian.org", logo: "debian/debian-original" },
+  { key: ["ubuntu"], name: "Ubuntu", use: "Desarrollo", url: "https://ubuntu.com", logo: "ubuntu/ubuntu-original" },
+  { key: ["parrot"], name: "Parrot OS", use: "Pentesting", url: "https://parrotsec.org", logo: "si:parrotsecurity" },
+  { key: ["kali"], name: "Kali Linux", use: "Pentesting", url: "https://www.kali.org", logo: "si:kalilinux" },
+  { key: ["fedora"], name: "Fedora", use: "Desarrollo", url: "https://fedoraproject.org", logo: "si:fedora" },
+  { key: ["mint"], name: "Linux Mint", use: "Escritorio", url: "https://linuxmint.com", logo: "si:linuxmint" },
+  { key: ["windows"], name: "Windows", use: "Ofimática y diseño", url: "https://www.microsoft.com/windows", logo: "windows11/windows11-original" },
+  { key: ["macos"], name: "macOS", use: "Escritorio", url: "https://www.apple.com/macos", logo: "si:apple" },
+  { key: ["android"], name: "Android", use: "Móviles", url: "https://www.android.com", logo: "si:android" },
+  { key: ["ios"], name: "iOS", use: "Móviles", url: "https://www.apple.com/ios", logo: "si:apple" },
 ];
 
-/**
- * Interfaz para un grupo de habilidades
- */
-interface SkillGroup {
-  category: string;
-  icon: React.ComponentType<{ className?: string }>;
-  gradient: string;
-  glow: string;
-  border: string;
-  bg: string;
-  items: string[];
-}
+// Agrega los sistemas de tu OS_LIST que no estén ya arriba
+const EXTRA_SYSTEMS: System[] = OS_LIST.filter((os) => {
+  const name = os.name.toLowerCase().replace(/\s/g, "");
+  return !MAIN_SYSTEMS.some((s) => s.key.some((k) => name.includes(k)));
+}).map((os) => ({
+  name: os.name,
+  use: os.use,
+  url: os.url,
+  logo: `si:${os.name.toLowerCase().replace(/[^a-z0-9]/g, "")}`,
+}));
 
-/**
- * Interfaz para un sistema operativo
- */
-interface OSItem {
-  name: string;
-  desc: string;
-  gradient: string;
-  glow: string;
-  border: string;
-  url: string;
-  dot: string;
-}
+const SYSTEMS: System[] = [...MAIN_SYSTEMS, ...EXTRA_SYSTEMS];
 
-function SkillCard({ group }: { group: SkillGroup }) {
-  const [expanded, setExpanded] = useState(false);
-  const PREVIEW = 8;
+function Logo({ name, logo, size = 20 }: { name: string; logo: string; size?: number }) {
+  const [failed, setFailed] = useState(false);
+  const src = logo.startsWith("si:")
+    ? `https://cdn.simpleicons.org/${logo.slice(3)}`
+    : `${DEVICON}/${logo}.svg`;
 
   return (
-    <div
-      className={`group relative flex flex-col rounded-2xl border ${group.border} ${group.bg} overflow-hidden transition-all duration-300 ${expanded ? "shadow-xl " + group.glow : "hover:shadow-lg " + group.glow}`}
-      style={{ transform: expanded ? "scale(1.01)" : "scale(1)", transition: "transform 0.2s ease, box-shadow 0.2s ease" }}
+    <span
+      aria-hidden="true"
+      className="flex shrink-0 items-center justify-center rounded bg-white p-1 transition-transform duration-300 group-hover:scale-110"
     >
-      <div className={`h-1 w-full bg-gradient-to-r ${group.gradient}`} />
-
-      <div className="p-5">
-        <div className="flex items-center justify-between mb-4">
-          <div className="flex items-center gap-3">
-            <div
-              className={`w-10 h-10 rounded-xl bg-gradient-to-br ${group.gradient} flex items-center justify-center shadow-lg ${group.glow} flex-shrink-0`}
-              style={{ transition: "transform 0.3s ease" }}
-              onMouseEnter={(e) => (e.currentTarget.style.transform = "scale(1.15) rotate(-8deg)")}
-              onMouseLeave={(e) => (e.currentTarget.style.transform = "scale(1) rotate(0deg)")}
-            >
-              <group.icon className="h-5 w-5 text-white" />
-            </div>
-            <div>
-              <h3 className="text-white font-semibold text-sm">{group.category}</h3>
-              <p className="text-gray-500 text-xs">{group.items.length} herramientas</p>
-            </div>
-          </div>
-          <button
-            onClick={() => setExpanded(!expanded)}
-            className="p-1.5 rounded-lg hover:bg-gray-700/50 transition-colors flex-shrink-0"
-          >
-            {expanded
-              ? <ChevronUp className="h-4 w-4 text-gray-400" />
-              : <ChevronDown className="h-4 w-4 text-gray-400" />
-            }
-          </button>
-        </div>
-
-        <div className="flex flex-wrap gap-1.5">
-          {group.items.slice(0, expanded ? group.items.length : PREVIEW).map((skill, i) => (
-            <span
-              key={skill}
-              className="px-2.5 py-1 bg-gray-800/80 text-gray-300 rounded-lg text-xs border border-gray-700/50 hover:border-gray-500 hover:text-white transition-all duration-150 cursor-default"
-              style={{
-                opacity: expanded ? 1 : 1,
-                animation: expanded && i >= PREVIEW ? `fadeIn 0.2s ease ${(i - PREVIEW) * 0.03}s both` : "none",
-              }}
-            >
-              {skill}
-            </span>
-          ))}
-          {!expanded && group.items.length > PREVIEW && (
-            <button
-              onClick={() => setExpanded(true)}
-              className={`px-2.5 py-1 rounded-lg text-xs border font-medium transition-all bg-gradient-to-r ${group.gradient} bg-clip-text text-transparent border-gray-700/50 hover:border-gray-500`}
-            >
-              +{group.items.length - PREVIEW} más
-            </button>
-          )}
-        </div>
-      </div>
-
-      <style>{`
-        @keyframes fadeIn {
-          from { opacity: 0; transform: scale(0.8); }
-          to   { opacity: 1; transform: scale(1); }
-        }
-      `}</style>
-    </div>
+      {!logo || failed ? (
+        <span
+          style={{ width: size, height: size }}
+          className="flex items-center justify-center text-[10px] font-bold text-black"
+        >
+          {name.slice(0, 2).toUpperCase()}
+        </span>
+      ) : (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={src} alt="" width={size} height={size} loading="lazy" onError={() => setFailed(true)} />
+      )}
+    </span>
   );
 }
 
 export default function Skills() {
   return (
-    <div className="min-h-screen bg-gray-950 relative overflow-hidden">
-      <div className="absolute top-0 left-1/3 w-96 h-96 bg-blue-500/5 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-0 right-1/3 w-96 h-96 bg-purple-500/5 rounded-full blur-3xl pointer-events-none" />
-
-      <div className="relative w-full mx-auto py-12 px-8 sm:px-12 lg:px-20">
-
-        {/* Header */}
-        <div className="mb-8">
-          <div className="flex items-center gap-3 mb-2">
-            <div className="w-1 h-8 bg-gradient-to-b from-blue-400 to-cyan-600 rounded-full" />
-            <h1 className="text-3xl md:text-4xl font-bold text-white">Habilidades técnicas</h1>
-          </div>
-          <p className="text-gray-400 text-sm ml-4">
-            Stack actual — desarrollo, infraestructura, IA y diseño. Haz clic en ↓ para ver todas las herramientas.
+    <section id="habilidades" aria-labelledby="habilidades-titulo" className="border-b border-line">
+      <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+        <header className="mb-10 border-t-2 border-brand pt-6">
+          <p aria-hidden="true" className="font-mono text-xs text-muted">02</p>
+          <h2 id="habilidades-titulo" className="font-display text-2xl font-bold text-ink sm:text-3xl">
+            Habilidades
+          </h2>
+          <p className="mt-2 max-w-prose text-sm text-muted">
+            Desarrollo, diseño gráfico y ciberseguridad. Los sistemas operativos enlazan a su
+            sitio oficial.
           </p>
-        </div>
+        </header>
 
-        {/* Grid de skills */}
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 mb-6">
-          {SKILLS.map((group, i) => (
-            <SkillCard key={i} group={group} />
+        <div className="grid gap-4 md:grid-cols-2">
+          {GROUPS.map((group) => (
+            <div key={group.category} className="rounded-lg border border-line bg-surface p-5">
+              <h3 className="flex items-center gap-2 font-display text-sm font-bold text-ink">
+                <svg
+                  aria-hidden="true"
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className="text-brand"
+                >
+                  <path d={group.icon} />
+                </svg>
+                {group.category}
+              </h3>
+              <ul className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3">
+                {group.tools.map(([name, logo]) => (
+                  <li
+                    key={name}
+                    className="group flex items-center gap-2 rounded-md border border-line px-2 py-2 text-xs font-medium text-ink transition-colors duration-150 hover:border-brand hover:bg-raised"
+                  >
+                    <Logo name={name} logo={logo} />
+                    {name}
+                  </li>
+                ))}
+              </ul>
+            </div>
           ))}
         </div>
 
-        {/* Sistemas operativos */}
-        <div className="relative group">
-          <div className="absolute -inset-0.5 bg-gradient-to-r from-cyan-500/20 to-blue-500/20 rounded-2xl blur opacity-0 group-hover:opacity-100 transition duration-500" />
-          <div className="relative bg-gray-900/80 backdrop-blur-sm border border-gray-700/50 rounded-2xl p-6">
-            <div className="flex items-center gap-3 mb-5">
-              <div className="w-1 h-5 bg-gradient-to-b from-cyan-400 to-blue-500 rounded-full" />
-              <h2 className="text-white font-semibold">Sistemas operativos</h2>
-              <span className="text-gray-500 text-xs ml-1">— haz clic para ir al sitio oficial</span>
-            </div>
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
-              {OS_LIST.map((os, i) => (
+        <div className="mt-12 border-t border-line pt-6">
+          <h3 className="font-display text-sm font-bold text-ink">Sistemas operativos</h3>
+          <ul className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+            {SYSTEMS.map((os) => (
+              <li key={os.name}>
                 <a
-                  key={i}
                   href={os.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`group/os flex flex-col items-center gap-2 p-3 rounded-xl border ${os.border} bg-gray-800/40 hover:bg-gray-800/70 hover:shadow-lg ${os.glow} transition-all duration-200 hover:scale-105 cursor-pointer`}
+                  className="group flex h-full flex-col items-center gap-2 rounded-lg border border-line bg-surface p-4 text-center transition-colors duration-150 hover:border-brand hover:bg-raised"
                 >
-                  <div className={`relative w-10 h-10 rounded-xl bg-gradient-to-br ${os.gradient} flex items-center justify-center shadow-md ${os.glow}`}>
-                    <div className={`w-3 h-3 rounded-full ${os.dot} opacity-90`} />
-                    <ExternalLink className="absolute -top-1 -right-1 h-3 w-3 text-white opacity-0 group-hover/os:opacity-100 transition-opacity bg-gray-900 rounded-full p-0.5" />
-                  </div>
-                  <div className="text-center">
-                    <p className="text-gray-300 text-xs font-medium leading-tight">{os.name}</p>
-                    <p className="text-gray-500 text-xs mt-0.5">{os.desc}</p>
-                  </div>
+                  <Logo name={os.name} logo={os.logo} size={32} />
+                  <span className="text-sm font-semibold text-ink">{os.name}</span>
+                  <span className="text-xs text-muted">{os.use}</span>
                 </a>
-              ))}
-            </div>
-          </div>
+              </li>
+            ))}
+          </ul>
         </div>
-
       </div>
-    </div>
+    </section>
   );
 }
