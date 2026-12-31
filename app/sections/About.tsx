@@ -60,50 +60,60 @@ const card =
 
 const subtitle = "flex items-center gap-2 font-display text-base font-bold text-ink";
 
-export default function About() {
+// Textos con fallback al español original (diseño idéntico)
+const TEXTS: Record<string, string> = {
+  sectionTitle: "Perfil profesional",
+  heroTitle: "Bachiller en Ingeniería de Sistemas: software, infraestructura e IA.",
+  heroP1: "Empecé a crear con tecnología a los 15 años, con pequeños trabajos por mi cuenta. Desde entonces he ido sumando herramientas y experiencia, y llevo más de 6 años desarrollando proyectos y servicios, a lo que se añaden mis prácticas preprofesionales en la DTI de la UAC.",
+  heroP2: "Desarrollo páginas web, dashboards, aplicaciones móviles y sistemas de gestión, y configuro la infraestructura donde funcionan: máquinas virtuales, contenedores y servicios de red. También automatizo procesos, aplico inteligencia artificial a imágenes y sigo formándome en ciberseguridad.",
+  heroP3: "Complemento la parte técnica con diseño gráfico y modelado 3D, para que cada solución funcione bien y también se vea bien. Estoy disponible para oportunidades laborales y proyectos freelance.",
+  viewProjects: "Ver proyectos",
+  contactMe: "Contactarme",
+  experience: "Experiencia",
+  education: "Formación",
+  specialties: "Especialidades",
+  achievements: "Logros destacados",
+};
+
+export default function About({ t }: { t?: (key: string) => string }) {
+  const tr = (key: string) => t?.(key) ?? TEXTS[key] ?? key;
+  
   return (
     <section id="perfil" aria-labelledby="perfil-titulo" className="border-b border-line">
       <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
         <header className="mb-10 border-t-2 border-brand pt-6">
           <p aria-hidden="true" className="font-mono text-xs text-muted">01</p>
           <h2 id="perfil-titulo" className="font-display text-2xl font-bold text-ink sm:text-3xl">
-            Perfil profesional
+            {tr("sectionTitle")}
           </h2>
         </header>
 
         <div className="max-w-3xl">
           <p className="font-display text-xl font-bold leading-snug text-ink sm:text-3xl">
-            Bachiller en Ingeniería de Sistemas: software, infraestructura e IA.
+            {tr("heroTitle")}
           </p>
           <p className="mt-4 text-base leading-relaxed text-muted">
-            Empecé a crear con tecnología a los 15 años, con pequeños trabajos por mi cuenta. Desde
-            entonces he ido sumando herramientas y experiencia, y llevo más de 6 años desarrollando
-            proyectos y servicios, a lo que se añaden mis prácticas preprofesionales en la DTI de la UAC.
+            {tr("heroP1")}
           </p>
           <p className="mt-3 text-base leading-relaxed text-muted">
-            Desarrollo páginas web, dashboards, aplicaciones móviles y sistemas de gestión, y configuro
-            la infraestructura donde funcionan: máquinas virtuales, contenedores y servicios de red.
-            También automatizo procesos, aplico inteligencia artificial a imágenes y sigo formándome
-            en ciberseguridad.
+            {tr("heroP2")}
           </p>
           <p className="mt-3 text-base leading-relaxed text-muted">
-            Complemento la parte técnica con diseño gráfico y modelado 3D, para que cada solución
-            funcione bien y también se vea bien. Estoy disponible para oportunidades laborales y
-            proyectos freelance.
+            {tr("heroP3")}
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <a
               href="#proyectos"
               className="group inline-flex items-center gap-2 rounded-md bg-brand px-4 py-2 text-sm font-semibold text-surface transition-opacity hover:opacity-90"
             >
-              Ver proyectos
+              {tr("viewProjects")}
               <ArrowRight aria-hidden="true" className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </a>
             <a
               href="#contacto"
               className="inline-flex items-center gap-2 rounded-md border border-line px-4 py-2 text-sm font-semibold text-ink transition-colors hover:border-brand hover:bg-raised"
             >
-              Contactarme
+              {tr("contactMe")}
             </a>
           </div>
         </div>
@@ -125,7 +135,7 @@ export default function About() {
           <div className="lg:col-span-8">
             <h3 className={`${subtitle} mb-6`}>
               <Briefcase aria-hidden="true" className="h-5 w-5 text-brand" />
-              Experiencia
+              {tr("experience")}
             </h3>
             <ol className="ml-2 space-y-8 border-l border-line">
               {EXPERIENCE.map((exp) => (
@@ -153,7 +163,7 @@ export default function About() {
           <div className="self-start rounded-xl border border-line bg-surface p-5 lg:col-span-4">
             <h3 className={subtitle}>
               <GraduationCap aria-hidden="true" className="h-5 w-5 text-brand" />
-              Formación
+              {tr("education")}
             </h3>
             <p className="mt-4 text-sm font-semibold text-ink">{EDUCATION.degree}</p>
             <p className="text-sm text-muted">{EDUCATION.org}</p>
@@ -164,7 +174,7 @@ export default function About() {
           </div>
         </div>
 
-        <h3 className={`${subtitle} mb-4 mt-12`}>Especialidades</h3>
+        <h3 className={`${subtitle} mb-4 mt-12`}>{tr("specialties")}</h3>
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {AREAS.map(({ title, Icon, text, tools }) => (
             <li key={title} className={`${card} flex flex-col`}>
@@ -185,7 +195,7 @@ export default function About() {
         </ul>
 
         <div className="mt-12 rounded-xl border border-line bg-surface p-5">
-          <h3 className={subtitle}>Logros destacados</h3>
+          <h3 className={subtitle}>{tr("achievements")}</h3>
           <ul className="mt-4 grid gap-3 sm:grid-cols-2">
             {ACHIEVEMENTS.map((a) => (
               <li key={a} className="flex gap-2 text-sm leading-relaxed text-muted">

@@ -1,0 +1,60 @@
+{
+  "hero": {
+    "available": "Für Beschäftigung und Freelancer-Projekte verfügbar",
+    "name": "Wilbert Junior",
+    "surname": "Cárdenas Alejo",
+    "role": "Full-Stack-Entwickler und Infrastruktur",
+    "description": "Ich erstelle Webseiten, Anwendungen und Verwaltungssysteme und konfiguriere die Server, auf denen sie laufen. Ich helfe Unternehmen und Institutionen, ihre Arbeit zu organisieren und zu automatisieren.",
+    "viewProjects": "Projekte anzeigen",
+    "downloadCV": "CV herunterladen",
+    "contactMe": "Kontakt aufnehmen",
+    "github": "GitHub",
+    "linkedin": "LinkedIn"
+  },
+  "profile": {
+    "sectionTitle": "Professionelles Profil",
+    "heroTitle": "Bachelor of Science in Systems Engineering: software, infrastructure and IA.",
+    "heroP1": "Ich begann im Alter von 15 Jahren mit der Erstellung von Technologie, mit kleinen Aufträgen von selbst. Seitdem habe ich Tools und Erfahrung hinzugefügt und entwickle seit über 6 Jahren Projekte und Dienstleistungen, zu denen meine vorprofessional Praktika an der UAC gehören.",
+    "heroP2": "Ich entwickle Webseiten, Dashboards, Mobile-Anwendungen und Verwaltungssysteme und konfiguriere die Infrastruktur, in der sie laufen: Virtuelle Maschinen, Container und Netzwerkdienste. Ich automatisiere Prozesse, wende KI auf Bilder an und bilde mich weiter in Cybersicherheit.",
+    "heroP3": "Ich ergänze den technischen Teil mit Grafikdesign und 3D-Modellierung, damit jede Lösung gut funktioniert und auch gut aussieht. Ich stehe für Job-Möglichkeiten und Freelancer-Projekte zur Verfügung.",
+    "viewProjects": "Projekte anzeigen",
+    "contactMe": "Kontakt aufnehmen",
+    "experience": "Erfahrung",
+    "education": "Ausbildung",
+    "specialties": "Spezialisierungen",
+    "achievements": "Hervorragende Leistungen"
+  },
+  "skills": {
+    "sectionTitle": "Fähigkeiten",
+    "subtitle": "Entwicklung, Grafikdesign und Cybersicherheit. Betriebssysteme verlinken auf ihre offizielle Website.",
+    "operatingSysteme": "Betriebssysteme"
+  },
+  "projects": {
+    "title": "Projekte",
+    "subtitle": "Webseiten, Anwendungen, Systeme, Infrastruktur, angewandte KI und 3D-Design.",
+    "viewCode": "Code",
+    "viewSite": "Website anzeigen",
+    "private": "Privaten",
+    "github": "GitHub-Repository",
+    "viewProfile": "Profil anzeigen",
+    "behance": "Design auf Behance",
+    "viewPortfolio": "Portfolio anzeigen",
+    "all": "Alle",
+    "web": "Web",
+    "apps": "Apps",
+    "systems": "Systeme",
+    "design3D": "3D und Design"
+  },
+  "certifications": {
+    "certifications": "Zertifizierungen",
+    "loadedFromDrive": "geladen aus Google Drive.",
+    "loadFailed": "Zertifikate konnten zu diesem Zeitpunkt nicht geladen werden."
+  },
+  "contact": {
+    "sectionTitle": "Kontakt",
+    "availability": "Für Beschäftigung und Freelancer-Projekte verfügbar",
+    "cvDownload": "CV herunterladen",
+    "respond": "Ich antworte per E-Mail oder WhatsApp; für formelle Gelegenheiten, LinkedIn.",
+    "availableNow": "Jetzt verfügbar"
+  }
+}

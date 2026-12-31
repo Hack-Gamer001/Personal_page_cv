@@ -1,0 +1,60 @@
+{
+  "hero": {
+    "available": "Disponibile per impiego e progetti freelance",
+    "name": "Wilbert Junior",
+    "surname": "Cárdenas Alejo",
+    "role": "Sviluppatore full stack e infrastruttura",
+    "description": "Realizzo pagine web, applicazioni e sistemi di gestione, e configuro i server su cui funzionano. Aiuto aziende e istituzioni a organizzare e automatizzare il loro lavoro.",
+    "viewProjects": "Visualizza progetti",
+    "downloadCV": "Scarica CV",
+    "contactMe": "Contattami",
+    "github": "GitHub",
+    "linkedin": "LinkedIn"
+  },
+  "profile": {
+    "sectionTitle": "Profilo professionale",
+    "heroTitle": "Laurea in Ingegneria dei Sistemi: software, infrastruttura e IA.",
+    "heroP1": "Ho iniziato a creare con la tecnologia a 15 anni, con piccoli lavori autonomi. Da allora ho accumulato strumenti ed esperienza e da oltre 6 anni sviluppo progetti e servizi, ai quali si aggiungono le mie pratiche pre-professionali presso la UAC.",
+    "heroP2": "Sviluppo pagine web, dashboard, applicazioni mobili e sistemi di gestione, e configuro l'infrastruttura in cui funzionano: macchine virtuali, container e servizi di rete. Automatizzo processi, applico l'IA alle immagini e continuo la mia formazione in cybersecurity.",
+    "heroP3": "Complemento la parte tecnica con il design grafico e il modelaggio 3D, affinché ogni soluzione funzioni bene e abbia anche un buon aspetto. Sono disponibile per opportunità lavorative e progetti freelance.",
+    "viewProjects": "Visualizza progetti",
+    "contactMe": "Contattami",
+    "experience": "Esperienza",
+    "education": "Formazione",
+    "specialties": "Specializzazioni",
+    "achievements": "Risalti conseguiti"
+  },
+  "skills": {
+    "sectionTitle": "Competenze",
+    "subtitle": "Sviluppo, design grafico e cybersecurity. I sistemi operativi collegano al sito ufficiale.",
+    "operatingSystems": "Sistemi operativi"
+  },
+  "projects": {
+    "title": "Progetti",
+    "subtitle": "Pagine web, applicazioni, sistemi, infrastruttura, IA applicata e design 3D.",
+    "viewCode": "Codice",
+    "viewSite": "Visualizza sito",
+    "private": "Privato",
+    "github": "GitHub",
+    "viewProfile": "Visualizza profilo",
+    "behance": "Design su Behance",
+    "viewPortfolio": "Visualizza portafoglio",
+    "all": "Tutti",
+    "web": "Web",
+    "apps": "App",
+    "systems": "Sistemi",
+    "design3D": "Design 3D"
+  },
+  "certifications": {
+    "certificazioni": "Certificazioni",
+    "loadedFromDrive": "caricati da Google Drive.",
+    "loadFailed": "Impossibile caricare le certificazioni al momento."
+  },
+  "contact": {
+    "sectionTitle": "Contatto",
+    "availability": "Disponibile per impiego e progetti freelance",
+    "cvDownload": "Scarica CV",
+    "respond": "Rispondo via e-mail o WhatsApp; per opportunità formali, LinkedIn.",
+    "availableNow": "Disponibile adesso"
+  }
+}

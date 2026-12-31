@@ -9,6 +9,7 @@ interface CertificationsProps {
   categories: DriveCategory[];
   total: number;
   folderUrl: string;
+  t?: (key: string) => string;
 }
 
 const cleanName = (name: string) => name.replace(/\.(pdf|png|jpe?g|webp)$/i, "");
@@ -40,7 +41,7 @@ function Thumbnail({ id }: { id: string }) {
 }
 
 /** Certificaciones desde Google Drive con miniaturas y visor en la misma página. */
-export default function Certifications({ categories, total, folderUrl }: CertificationsProps) {
+export default function Certifications({ categories, total, folderUrl, t }: CertificationsProps) {
   const [selected, setSelected] = useState<DriveFile | null>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
 
@@ -56,12 +57,12 @@ export default function Certifications({ categories, total, folderUrl }: Certifi
         <header className="mb-10 border-t-2 border-brand pt-6">
           <p aria-hidden="true" className="font-mono text-xs text-muted">04</p>
           <h2 id="certificaciones-titulo" className="font-display text-2xl font-bold text-ink sm:text-3xl">
-            Certificaciones
+            {t?.("certifications") ?? "Certificaciones"}
           </h2>
           <p className="mt-2 max-w-prose text-sm text-muted" role="status">
             {categories.length > 0
-              ? `${total} certificado${total !== 1 ? "s" : ""} en ${categories.length} categoría${categories.length !== 1 ? "s" : ""} — cargados desde Google Drive.`
-              : "Lista de certificaciones cargada desde Google Drive."}
+              ? `${total} certificado${total !== 1 ? "s" : ""} en ${categories.length} categoría${categories.length !== 1 ? "s" : ""} — ${t?.("loadedFromDrive") ?? "cargados desde Google Drive."}`
+              : `${t?.("loadFailed") ?? "No fue posible cargar las certificaciones en este momento."}`}
           </p>
         </header>
 

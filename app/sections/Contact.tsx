@@ -41,21 +41,32 @@ const SOCIALS = [
 const externalProps = (href: string) =>
   href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {};
 
-export default function Contact() {
+// Textos con fallback al español original (diseño idéntico)
+const TEXTS: Record<string, string> = {
+  sectionTitle: "Contacto",
+  availability: "Disponible para empleo y proyectos freelance",
+  cvDownload: "Descargar CV",
+  respond: "Respondo por correo o WhatsApp; para oportunidades formales, LinkedIn.",
+  availableNow: "Disponible ahora",
+};
+
+export default function Contact({ t }: { t?: (key: string) => string }) {
+  const tr = (key: string) => t?.(key) ?? TEXTS[key] ?? key;
+  
   return (
     <section id="contacto" aria-labelledby="contacto-titulo" className="border-b border-line">
       <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
         <header className="mb-10 border-t-2 border-brand pt-6">
           <p aria-hidden="true" className="font-mono text-xs text-muted">05</p>
           <h2 id="contacto-titulo" className="font-display text-2xl font-bold text-ink sm:text-3xl">
-            Contacto
+            {tr("sectionTitle")}
           </h2>
         </header>
 
         <div className="grid gap-6 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <p className="max-w-prose text-base leading-relaxed text-muted">
-              {PROFILE.availability} Respondo por correo o WhatsApp; para oportunidades
+              {tr("availability")} Respondo por correo o WhatsApp; para oportunidades
               formales, LinkedIn.
             </p>
             <p className="mt-4 flex items-center gap-2 text-sm font-medium text-status">
@@ -63,13 +74,13 @@ export default function Contact() {
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-status opacity-75 motion-reduce:hidden" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-status" />
               </span>
-              Disponible ahora
+              {tr("availableNow")}
             </p>
 
             <div className="mt-6 grid gap-3 sm:grid-cols-2">
               <a href={LINKS.cv} download className={`${baseButton} btn-glow justify-center text-white sm:col-span-2`}>
                 <Download className="h-5 w-5 group-hover:animate-bounce motion-reduce:animate-none" aria-hidden="true" />
-                Descargar CV
+                {tr("cvDownload")}
                 <Shine />
               </a>
 

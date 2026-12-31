@@ -1,0 +1,60 @@
+{
+  "hero": {
+    "available": "Available for employment and freelance projects",
+    "name": "Wilbert Junior",
+    "surname": "Cárdenas Alejo",
+    "role": "Full stack developer and infrastructure",
+    "description": "I build web pages, applications and management systems, and configure the servers where they run. I help businesses and institutions organize and automate their work.",
+    "viewProjects": "View projects",
+    "downloadCV": "Download CV",
+    "contactMe": "Contact me",
+    "github": "GitHub",
+    "linkedin": "LinkedIn"
+  },
+  "profile": {
+    "sectionTitle": "Professional profile",
+    "heroTitle": "Bachelor's in Systems Engineering: software, infrastructure and IA.",
+    "heroP1": "I started creating with technology at 15, with small independent jobs. Since then I've been adding tools and experience, and over 6 years I've been developing projects and services, to which my pre-professional internships at the UAC are added.",
+    "heroP2": "I develop web pages, dashboards, mobile applications and management systems, and I configure the infrastructure where they run: virtual machines, containers and network services. I also automate processes, apply AI to images and continue training in cybersecurity.",
+    "heroP3": "I complement the technical part with graphic design and 3D modeling, so that every solution works well and also looks good. I'm available for job opportunities and freelance projects.",
+    "viewProjects": "View projects",
+    "contactMe": "Contact me",
+    "experience": "Experience",
+    "education": "Education",
+    "specialties": "Specialties",
+    "achievements": "Notable achievements"
+  },
+  "skills": {
+    "sectionTitle": "Skills",
+    "subtitle": "Development, graphic design and cybersecurity. Operating systems link to their official site.",
+    "operatingSystems": "Operating systems"
+  },
+  "projects": {
+    "title": "Projects",
+    "subtitle": "Web pages, applications, systems, infrastructure, applied AI and 3D design.",
+    "viewCode": "Code",
+    "viewSite": "View site",
+    "private": "Private",
+    "github": "GitHub repositories",
+    "viewProfile": "View profile",
+    "behance": "Design on Behance",
+    "viewPortfolio": "View portfolio",
+    "all": "All",
+    "web": "Web",
+    "apps": "Apps",
+    "systems": "Systems",
+    "design3D": "3D and design"
+  },
+  "certifications": {
+    "certifications": "Certifications",
+    "loadedFromDrive": "loaded from Google Drive.",
+    "loadFailed": "Failed to load certifications at this time."
+  },
+  "contact": {
+    "sectionTitle": "Contact",
+    "availability": "Available for employment and freelance projects",
+    "cvDownload": "Download CV",
+    "respond": "I respond by email or WhatsApp; for formal opportunities, LinkedIn.",
+    "availableNow": "Available now"
+  }
+}

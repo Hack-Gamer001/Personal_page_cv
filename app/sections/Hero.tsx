@@ -33,7 +33,23 @@ const secondary =
 
 const delay = (ms: number) => ({ animationDelay: `${ms}ms` });
 
-export default function Hero() {
+// Textos con fallback al español original (diseño idéntico)
+const TEXTS: Record<string, string> = {
+  available: "Disponible para empleo y proyectos freelance",
+  name: "Wilbert Junior",
+  surname: "Cárdenas Alejo",
+  role: "Desarrollador full stack e infraestructura",
+  description: "Construyo páginas web, aplicaciones y sistemas de gestión, y configuro los servidores donde funcionan. Ayudo a negocios e instituciones a ordenar y automatizar su trabajo.",
+  viewProjects: "Ver proyectos",
+  downloadCV: "Descargar CV",
+  contactMe: "Contactarme",
+  github: "GitHub",
+  linkedin: "LinkedIn",
+};
+
+export default function Hero({ t }: { t?: (key: string) => string }) {
+  const tr = (key: string) => t?.(key) ?? TEXTS[key] ?? key;
+  
   return (
     <section id="inicio" aria-labelledby="hero-titulo" className="relative overflow-hidden">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
@@ -45,37 +61,36 @@ export default function Hero() {
         <div className="lg:col-span-7">
           <p className="animate-fade-up mb-4 flex items-center gap-2 text-sm font-medium text-muted">
             <span aria-hidden="true" className="status-dot inline-block h-2 w-2 rounded-full bg-status" />
-            Disponible para empleo y proyectos freelance
+            {tr("available")}
           </p>
           <h1
             id="hero-titulo"
             className="animate-fade-up font-display text-[2.5rem] font-bold leading-[1.05] tracking-tight text-ink sm:text-5xl lg:text-[3.875rem]"
             style={delay(80)}
           >
-            Wilbert Junior
+            {tr("name")}
             <br />
-            <span className="text-gradient">Cárdenas Alejo</span>
+            <span className="text-gradient">{tr("surname")}</span>
           </h1>
           <p className="animate-fade-up mt-4 font-display text-lg font-bold text-ink sm:text-xl" style={delay(160)}>
-            Desarrollador full stack e infraestructura
+            {tr("role")}
           </p>
           <p className="animate-fade-up mt-4 max-w-prose text-base leading-relaxed text-muted sm:text-lg" style={delay(240)}>
-            Construyo páginas web, aplicaciones y sistemas de gestión, y configuro los servidores
-            donde funcionan. Ayudo a negocios e instituciones a ordenar y automatizar su trabajo.
+            {tr("description")}
           </p>
 
           <div className="animate-fade-up mt-8 flex flex-wrap gap-3" style={delay(320)}>
             <a href="#proyectos" className="btn-glow group inline-flex items-center gap-2 rounded-md px-5 py-3 text-sm font-semibold text-white">
-              Ver proyectos
+              {tr("viewProjects")}
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
             </a>
             <a href={LINKS.cv} download className={secondary}>
               <Download className="h-4 w-4" aria-hidden="true" />
-              Descargar CV
+              {tr("downloadCV")}
             </a>
             <a href="#contacto" className={secondary}>
               <Mail className="h-4 w-4" aria-hidden="true" />
-              Contactarme
+              {tr("contactMe")}
             </a>
           </div>
 
@@ -99,7 +114,7 @@ export default function Hero() {
                 WC
               </span>
               <div>
-                <p className="text-sm font-bold text-ink">Wilbert Cárdenas</p>
+                <p className="text-sm font-bold text-ink">{tr("name")} {tr("surname")}</p>
                 <p className="font-mono text-xs text-muted">Bachiller en Ingeniería de Sistemas, UAC</p>
               </div>
             </div>
@@ -114,11 +129,11 @@ export default function Hero() {
             <div className="flex flex-wrap gap-3 border-t border-line p-5">
               <a href={LINKS.github} target="_blank" rel="noopener noreferrer" className={secondary}>
                 <Github className="h-4 w-4" aria-hidden="true" />
-                GitHub
+                {tr("github")}
               </a>
               <a href={LINKS.linkedin} target="_blank" rel="noopener noreferrer" className={secondary}>
                 <Linkedin className="h-4 w-4" aria-hidden="true" />
-                LinkedIn
+                {tr("linkedin")}
               </a>
             </div>
           </div>

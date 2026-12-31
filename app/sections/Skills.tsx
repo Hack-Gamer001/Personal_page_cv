@@ -140,18 +140,26 @@ function Logo({ name, logo, size = 20 }: { name: string; logo: string; size?: nu
   );
 }
 
-export default function Skills() {
+// Textos con fallback al español original (diseño idéntico)
+const TEXTS: Record<string, string> = {
+  sectionTitle: "Habilidades",
+  subtitle: "Desarrollo, diseño gráfico y ciberseguridad. Los sistemas operativos enlazan a su sitio oficial.",
+  operatingSystems: "Sistemas operativos",
+};
+
+export default function Skills({ t }: { t?: (key: string) => string }) {
+  const tr = (key: string) => t?.(key) ?? TEXTS[key] ?? key;
+  
   return (
     <section id="habilidades" aria-labelledby="habilidades-titulo" className="border-b border-line">
       <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
         <header className="mb-10 border-t-2 border-brand pt-6">
           <p aria-hidden="true" className="font-mono text-xs text-muted">02</p>
           <h2 id="habilidades-titulo" className="font-display text-2xl font-bold text-ink sm:text-3xl">
-            Habilidades
+            {tr("sectionTitle")}
           </h2>
           <p className="mt-2 max-w-prose text-sm text-muted">
-            Desarrollo, diseño gráfico y ciberseguridad. Los sistemas operativos enlazan a su
-            sitio oficial.
+            {tr("subtitle")}
           </p>
         </header>
 
@@ -191,7 +199,7 @@ export default function Skills() {
         </div>
 
         <div className="mt-12 border-t border-line pt-6">
-          <h3 className="font-display text-sm font-bold text-ink">Sistemas operativos</h3>
+          <h3 className="font-display text-sm font-bold text-ink">{tr("operatingSystems")}</h3>
           <ul className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
             {SYSTEMS.map((os) => (
               <li key={os.name}>

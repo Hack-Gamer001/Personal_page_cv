@@ -2,16 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Award, FolderGit2, Github, Home, Linkedin, Mail, Menu, User, Wrench, X } from "lucide-react";
-
-import Hero from "@/app/sections/Hero";
-import About from "@/app/sections/About";
-import Skills from "@/app/sections/Skills";
-import Projects from "@/app/sections/Projects";
-import Certifications from "@/app/sections/Certifications";
-import Contact from "@/app/sections/Contact";
 import { LINKS } from "@/app/lib/content";
-import type { GithubRepo } from "@/app/lib/github";
-import type { DriveCategory } from "@/app/lib/drive";
 
 const TABS = [
   { id: "inicio", label: "Inicio", icon: Home },
@@ -25,14 +16,15 @@ const TABS = [
 type TabId = (typeof TABS)[number]["id"];
 
 interface PortfolioProps {
-  repos: GithubRepo[];
-  categories: DriveCategory[];
+  repos: any[];
+  categories: any[];
   totalCerts: number;
   folderUrl: string;
+  children: React.ReactNode;
 }
 
 /** Navegación por pestañas sincronizada con la dirección (#seccion). */
-export default function Portfolio({ repos, categories, totalCerts, folderUrl }: PortfolioProps) {
+export default function Portfolio({ children }: PortfolioProps) {
   const [activeTab, setActiveTab] = useState<TabId>("inicio");
   const [menuOpen, setMenuOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
@@ -64,15 +56,6 @@ export default function Portfolio({ repos, categories, totalCerts, folderUrl }: 
     document.addEventListener("keydown", onKeyDown);
     return () => document.removeEventListener("keydown", onKeyDown);
   }, [menuOpen]);
-
-  const content: Record<TabId, React.ReactNode> = {
-    inicio: <Hero />,
-    perfil: <About />,
-    habilidades: <Skills />,
-    proyectos: <Projects repos={repos} />,
-    certificaciones: <Certifications categories={categories} total={totalCerts} folderUrl={folderUrl} />,
-    contacto: <Contact />,
-  };
 
   const links = (mobile: boolean) =>
     TABS.map(({ id, label, icon: Icon }) => {
@@ -124,19 +107,11 @@ export default function Portfolio({ repos, categories, totalCerts, folderUrl }: 
             {menuOpen ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
           </button>
         </div>
-
-        {menuOpen && (
-          <div id="menu-movil" className="animate-fade-in border-t border-line bg-surface lg:hidden">
-            <nav aria-label="Navegación móvil" className="mx-auto grid max-w-6xl gap-1 px-4 py-3 sm:px-6">
-              {links(true)}
-            </nav>
-          </div>
-        )}
       </header>
 
       <main id="contenido" className="flex-1">
         <div key={activeTab} className="tab-enter">
-          {content[activeTab]}
+          {children}
         </div>
       </main>
 

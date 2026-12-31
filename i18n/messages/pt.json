@@ -1,0 +1,60 @@
+{
+  "hero": {
+    "available": "Disponível para emprego e projetos freelance",
+    "name": "Wilbert Junior",
+    "surname": "Cárdenas Alejo",
+    "role": "Desenvolvedor full stack e infraestrutura",
+    "description": "Construo páginas web, aplicativos e sistemas de gestão, e configuro os servidores onde funcionam. Ajudo negócios e instituições a organizar e automatizar seu trabalho.",
+    "viewProjects": "Ver projetos",
+    "downloadCV": "Baixar CV",
+    "contactMe": "Contate-me",
+    "github": "GitHub",
+    "linkedin": "LinkedIn"
+  },
+  "profile": {
+    "sectionTitle": "Perfil profissional",
+    "heroTitle": "Bacharel em Engenharia de Sistemas: software, infraestrutura e IA.",
+    "heroP1": "Comecei a criar com tecnologia aos 15 anos, com pequenos trabalhos por minha conta. Desde então tenho somado ferramentas e experiência, e há mais de 6 anos desenvolvendo projetos e serviços, aos quais se adicionam minhas práticas preprofissionais na DTI da UAC.",
+    "heroP2": "Desenvolvo páginas web, dashboards, aplicativos móveis e sistemas de gestão, e configuro a infraestrutura onde funcionam: máquinas virtuais, containers e serviços de rede. Também automatizo processos, aplico IA a imagens e sigo me formando em cibersegurança.",
+    "heroP3": "Complemento a parte técnica com design gráfico e modelagem 3D, para que cada solução funcione bem e também se veja bem. Estou disponível para oportunidades de emprego e projetos freelance.",
+    "viewProjects": "Ver projetos",
+    "contactMe": "Contate-me",
+    "experience": "Experiência",
+    "education": "Formação",
+    "specialties": "Especialidades",
+    "achievements": "Conquistas destacadas"
+  },
+  "skills": {
+    "sectionTitle": "Habilidades",
+    "subtitle": "Desenvolvimento, design gráfico e cibersegurança. Os sistemas operacionais linkam ao seu site oficial.",
+    "operatingSystems": "Sistemas operacionais"
+  },
+  "projects": {
+    "title": "Projetos",
+    "subtitle": "Páginas web, aplicativos, sistemas, infraestrutura, IA aplicada e design 3D.",
+    "viewCode": "Código",
+    "viewSite": "Ver site",
+    "private": "Privado",
+    "github": "Repositórios em GitHub",
+    "viewProfile": "Ver perfil",
+    "behance": "Design em Behance",
+    "viewPortfolio": "Ver portfólio",
+    "all": "Todos",
+    "web": "Web",
+    "apps": "Apps",
+    "systems": "Sistemas",
+    "design3D": "3D e design"
+  },
+  "certifications": {
+    "certifications": "Certificações",
+    "loadedFromDrive": "carregados do Google Drive.",
+    "loadFailed": "Não foi possível carregar as certificações neste momento."
+  },
+  "contact": {
+    "sectionTitle": "Contato",
+    "availability": "Disponível para emprego e projetos freelance",
+    "cvDownload": "Baixar CV",
+    "respond": "Respondo por e-mail ou WhatsApp; para oportunidades formais, LinkedIn.",
+    "availableNow": "Disponível agora"
+  }
+}
