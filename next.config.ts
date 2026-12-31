@@ -1,4 +1,7 @@
 import type { NextConfig } from "next";
+import createNextIntlPlugin from "next-intl/plugin";
+
+const withNextIntl = createNextIntlPlugin("./i18n-request.ts");
 
 /**
  * Configuración de Next.js — portafolio de Wilbert Cárdenas.
@@ -35,4 +38,4 @@ const nextConfig: NextConfig = {
   productionBrowserSourceMaps: false,
 };
 
-export default nextConfig;
+export default withNextIntl(nextConfig);

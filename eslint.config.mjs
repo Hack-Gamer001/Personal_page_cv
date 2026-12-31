@@ -14,6 +14,7 @@ export default [
       'tailwind.config.js',
       'postcss.config.mjs',
       'eslint.config.mjs',
+      'docs/rediseno/**',
     ],
   },
   js.configs.recommended,
