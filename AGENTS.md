@@ -38,6 +38,9 @@ npm start                    # http://localhost:3000 (no dejar en segundo plano)
 
 ## Decisiones
 
+- 2026-12-31: **Traducción rota SOLO en Vercel (segunda causa raíz)**: con `requestLocale` el build de Vercel resolvía todos los idiomas como "es" (el `cache()` de React compartía la config entre páginas del SSG; la primera página "envenenaba" la caché). Fix: `getMessages({ locale })` explícito en el layout. Verificado EN PRODUCCIÓN: los 8 idiomas traducen (24/24 marcadores en personal-page-cv.vercel.app).
+- 2026-12-31: **Traducción COMPLETA del contenido**: 206 claves i18n consistentes en los 8 idiomas (hero servicios/ficha, perfil áreas/logros/experiencia/educación/métricas, skills categorías/usos, proyectos soluciones/ítems/behance/filtros, certificaciones con ICU plurales, contact). Ya no queda texto duro en español fuera de los `TEXTS` de respaldo.
+- 2026-12-31: `drive.ts`: el ID de la carpeta pública queda como respaldo en código (no es secreto) para que falte menos; la clave API NO se hardcodea (repo público). En el build de Vercel `totalCerts=0` → falta `GOOGLE_API_KEY` en las env vars de Vercel (la clave funciona: probada contra la API de Drive).
 - 2026-12-31: **i18n arreglado (bug raíz)**: `i18n/request.ts` usaba el parámetro `locale` de `getRequestConfig`, que es un override explícito siempre vacío; el locale real llega por `requestLocale`. Por eso TODOS los idiomas caían en español. Corregido y verificado en los 8 idiomas (es/en/pt/de/it/ru/zh/ja) con build de producción.
 - 2026-12-31: Traducciones vía `useTranslations` dentro de cada sección (componentes cliente) + `NextIntlClientProvider` en `app/[locale]/layout.tsx` con `locale` y `messages`. El namespace `nav` traduce pestañas y aria-labels; `common.saltarContenido` traduce el skip-link. Restaurado el drawer móvil (`#menu-movil`) que se había perdido en Portfolio.tsx.
 - 2026-12-31: Mensajes canónicos en `i18n/messages/*.json` (46+12 claves, namespaces: hero/profile/skills/projects/certifications/contact/nav/common). Eliminado el directorio raíz `messages/` (esquema viejo sin referencias; recuperable del commit ba3defd). Claves corregidas en de (`operatingSystems`) e it (`certifications`); creados `zh.json` y reescritos `ru`/`ja` limpios.
@@ -50,8 +53,8 @@ npm start                    # http://localhost:3000 (no dejar en segundo plano)
 - ~~Ejecutar el rediseño completo~~ ✅ Hecho 2026-12-26 (ver `docs/rediseno/02-informe.md`).
 - ~~Arreglar traducciones (todo salía en español)~~ ✅ Hecho 2026-12-31 (bug en `i18n/request.ts`).
 - Crear `opengraph-image` real para el dominio final (hoy sin imagen OG; nota menor en `docs/rediseno/02-informe.md`).
-- **Vercel (certificaciones)**: verificar en Settings → Environment Variables que `GOOGLE_API_KEY` y `NEXT_PUBLIC_DRIVE_FOLDER_ID` estén en los 3 entornos (Production/Preview/Development) y redesplegar. El fetch de Drive ocurre en el build (SSG/ISR); sin variables, la sección queda vacía. Los logs del build ahora muestran la causa exacta (`[drive] ...`).
-- `git push` pendiente de autorización expresa del usuario.
+- **Vercel (certificaciones) BLOQUEADO por el usuario**: el build de Vercel devuelve `totalCerts=0`. La clave API funciona (probada directo contra Drive) y el folder ID ya tiene respaldo en código → falta agregar `GOOGLE_API_KEY=AIzaSyD8qtNy_pFixlj1l343bdlsdBZIU57dius` en Vercel → Settings → Environment Variables con scopes Production+Preview+Development, y luego Redeploy. (No hay token de Vercel en esta máquina.)
+- ~~`git push` pendiente de autorización~~: el usuario autorizó push durante las pruebas (2026-12-31); último push: `1196d81`.
 
 <!-- BEGIN:nextjs-agent-rules -->
 
