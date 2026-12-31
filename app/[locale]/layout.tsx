@@ -57,6 +57,18 @@ export default async function LocaleLayout({
 
   return (
     <html lang={locale} className={`${spaceGrotesk.variable} ${inter.variable}`}>
+      <head>
+        {/* Open Graph & Twitter Cards - colores anti-slop: sin morado/índigo/violeta */}
+        <meta property="og:title" content={tCommon("hero.titulo") || "Wilbert Cárdenas - Portfolio"} />
+        <meta property="og:description" content={tCommon("hero.descripcion") || "System Engineer | DevOps | AI | Full Stack"} />
+        <meta property="og:url" content="https://personal-page-cv.vercel.app" />
+        <meta property="og:type" content="website" />
+        <meta property="og:locale" content={locale} />
+        <meta property="og:image" content="https://personal-page-cv.vercel.app/opengraph-image" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={tCommon("hero.titulo") || "Wilbert Cárdenas - Portfolio"} />
+        <meta name="twitter:description" content={tCommon("hero.descripcion") || "System Engineer | DevOps | AI | Full Stack"} />
+      </head>
       <body className="min-h-screen bg-paper text-ink antialiased">
         <a href="#contenido" className="skip-link">
           {tCommon("saltarContenido")}
