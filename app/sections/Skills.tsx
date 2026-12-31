@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 import { OS_LIST } from "@/app/lib/content";
 
 /** Habilidades por categoría con logos, y sistemas operativos. */
@@ -147,8 +148,15 @@ const TEXTS: Record<string, string> = {
   operatingSystems: "Sistemas operativos",
 };
 
-export default function Skills({ t }: { t?: (key: string) => string }) {
-  const tr = (key: string) => t?.(key) ?? TEXTS[key] ?? key;
+export default function Skills() {
+  const t = useTranslations("skills");
+  const tr = (key: string) => {
+    try {
+      return t(key);
+    } catch {
+      return TEXTS[key] ?? key;
+    }
+  };
   
   return (
     <section id="habilidades" aria-labelledby="habilidades-titulo" className="border-b border-line">

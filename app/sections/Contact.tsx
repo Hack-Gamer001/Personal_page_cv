@@ -1,3 +1,6 @@
+"use client";
+
+import { useTranslations } from "next-intl";
 import { ArrowUpRight, Download, Github, Linkedin, Mail } from "lucide-react";
 import { PROFILE, CHANNELS, LINKS } from "@/app/lib/content";
 
@@ -50,8 +53,15 @@ const TEXTS: Record<string, string> = {
   availableNow: "Disponible ahora",
 };
 
-export default function Contact({ t }: { t?: (key: string) => string }) {
-  const tr = (key: string) => t?.(key) ?? TEXTS[key] ?? key;
+export default function Contact() {
+  const t = useTranslations("contact");
+  const tr = (key: string) => {
+    try {
+      return t(key);
+    } catch {
+      return TEXTS[key] ?? key;
+    }
+  };
   
   return (
     <section id="contacto" aria-labelledby="contacto-titulo" className="border-b border-line">

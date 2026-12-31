@@ -1,3 +1,6 @@
+"use client";
+
+import { useTranslations } from "next-intl";
 import {
   ArrowRight, Brain, Briefcase, CheckCircle2, Code2, GraduationCap,
   Palette, Server, ShieldCheck, Smartphone,
@@ -75,8 +78,15 @@ const TEXTS: Record<string, string> = {
   achievements: "Logros destacados",
 };
 
-export default function About({ t }: { t?: (key: string) => string }) {
-  const tr = (key: string) => t?.(key) ?? TEXTS[key] ?? key;
+export default function About() {
+  const t = useTranslations("profile");
+  const tr = (key: string) => {
+    try {
+      return t(key);
+    } catch {
+      return TEXTS[key] ?? key;
+    }
+  };
   
   return (
     <section id="perfil" aria-labelledby="perfil-titulo" className="border-b border-line">

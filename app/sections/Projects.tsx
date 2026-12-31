@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 import {
   AppWindow, ArrowUpRight, Box, Brain, ClipboardList, Cpu, ExternalLink, Github, Globe,
   LayoutDashboard, Lock, MapPin, MousePointerClick, Palette, PenTool, Server, Star, Zap,
@@ -9,7 +10,6 @@ import { PROJECTS, BEHANCE_WORKS, LINKS } from "@/app/lib/content";
 import type { GithubRepo } from "@/app/lib/github";
 
 interface ProjectsProps {
-  t?: (key: string, options?: Record<string, any>) => string;
   repos: GithubRepo[];
 }
 
@@ -229,8 +229,18 @@ function BlockHeader({ title, href, label }: { title: string; href: string; labe
   );
 }
 
-export default function Projects({ t = (key: string) => TEXTS[key] ?? key, repos }: ProjectsProps) {
+export default function Projects({ repos }: ProjectsProps) {
+  const t = useTranslations("projects");
   const [featured, ...rest] = PROJECTS;
+
+  // Creamos una función wrapper que llama a t con fallback
+  const tFunc = (key: string) => {
+    try {
+      return t(key);
+    } catch {
+      return TEXTS[key] ?? key;
+    }
+  };
 
   return (
     <section id="proyectos" aria-labelledby="proyectos-titulo" className="border-b border-line">
@@ -238,22 +248,22 @@ export default function Projects({ t = (key: string) => TEXTS[key] ?? key, repos
         <header className="mb-10 border-t-2 border-brand pt-6">
           <p aria-hidden="true" className="font-mono text-xs text-muted">03</p>
           <h2 id="proyectos-titulo" className="font-display text-2xl font-bold text-ink sm:text-3xl">
-            {t("title")}
+            {tFunc("title")}
           </h2>
-          <p className="mt-2 max-w-prose text-sm text-muted">{t("subtitle")}</p>
+          <p className="mt-2 max-w-prose text-sm text-muted">{tFunc("subtitle")}</p>
         </header>
 
-        {featured && <ProjectCard project={featured} t={t} featured />}
+        {featured && <ProjectCard project={featured} t={tFunc} featured />}
 
         <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {rest.map((p) => (
-            <ProjectCard key={p.title} project={p} t={t} />
+            <ProjectCard key={p.title} project={p} t={tFunc} />
           ))}
         </div>
 
         <Solutions />
 
-        <BlockHeader title={t("github")} href={LINKS.github} label={t("viewProfile")} />
+        <BlockHeader title={tFunc("github")} href={LINKS.github} label={tFunc("viewProfile")} />
         {repos.length > 0 ? (
           <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {repos.map((repo) => (
@@ -283,7 +293,7 @@ export default function Projects({ t = (key: string) => TEXTS[key] ?? key, repos
           <p className="text-sm text-muted">No fue posible cargar los repositorios en este momento.</p>
         )}
 
-        <BlockHeader title={t("behance")} href={LINKS.behance} label={t("viewPortfolio")} />
+        <BlockHeader title={tFunc("behance")} href={LINKS.behance} label={tFunc("viewPortfolio")} />
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {BEHANCE_WORKS.map((w) => (
             <li key={w.url}>

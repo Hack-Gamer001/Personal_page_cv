@@ -1,3 +1,6 @@
+"use client";
+
+import { useTranslations } from "next-intl";
 import { AppWindow, ArrowRight, Download, Github, Globe, Linkedin, Mail, Server } from "lucide-react";
 import { PROFILE, LINKS } from "@/app/lib/content";
 
@@ -47,8 +50,15 @@ const TEXTS: Record<string, string> = {
   linkedin: "LinkedIn",
 };
 
-export default function Hero({ t }: { t?: (key: string) => string }) {
-  const tr = (key: string) => t?.(key) ?? TEXTS[key] ?? key;
+export default function Hero() {
+  const t = useTranslations("hero");
+  const tr = (key: string) => {
+    try {
+      return t(key);
+    } catch {
+      return TEXTS[key] ?? key;
+    }
+  };
   
   return (
     <section id="inicio" aria-labelledby="hero-titulo" className="relative overflow-hidden">

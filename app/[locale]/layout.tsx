@@ -1,4 +1,8 @@
 import { Space_Grotesk, Inter } from "next/font/google";
+import { NextIntlClientProvider } from "next-intl";
+import { getMessages, setRequestLocale } from "next-intl/server";
+import { notFound } from "next/navigation";
+import { locales } from "@/i18n";
 import "@/app/globals.css";
 
 const spaceGrotesk = Space_Grotesk({
@@ -31,13 +35,24 @@ const personSchema = {
   ],
 };
 
-export default function RootLayout({
+export default async function LocaleLayout({
   children,
+  params,
 }: {
   children: React.ReactNode;
+  params: Promise<{ locale: string }>;
 }) {
+  const { locale } = await params;
+  
+  if (!locales.includes(locale as any)) {
+    notFound();
+  }
+  
+  setRequestLocale(locale);
+  const messages = await getMessages();
+
   return (
-    <html lang="es" className={`${spaceGrotesk.variable} ${inter.variable}`}>
+    <html lang={locale} className={`${spaceGrotesk.variable} ${inter.variable}`}>
       <body className="min-h-screen bg-paper text-ink antialiased">
         <a href="#contenido" className="skip-link">
           Saltar al contenido
@@ -46,7 +61,9 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
         />
-        {children}
+        <NextIntlClientProvider messages={messages}>
+          {children}
+        </NextIntlClientProvider>
       </body>
     </html>
   );

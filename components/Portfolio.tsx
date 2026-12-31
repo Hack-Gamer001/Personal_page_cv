@@ -2,7 +2,16 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Award, FolderGit2, Github, Home, Linkedin, Mail, Menu, User, Wrench, X } from "lucide-react";
+
+import Hero from "@/app/sections/Hero";
+import About from "@/app/sections/About";
+import Skills from "@/app/sections/Skills";
+import Projects from "@/app/sections/Projects";
+import Certifications from "@/app/sections/Certifications";
+import Contact from "@/app/sections/Contact";
 import { LINKS } from "@/app/lib/content";
+import type { GithubRepo } from "@/app/lib/github";
+import type { DriveCategory } from "@/app/lib/drive";
 
 const TABS = [
   { id: "inicio", label: "Inicio", icon: Home },
@@ -16,15 +25,14 @@ const TABS = [
 type TabId = (typeof TABS)[number]["id"];
 
 interface PortfolioProps {
-  repos: any[];
-  categories: any[];
+  repos: GithubRepo[];
+  categories: DriveCategory[];
   totalCerts: number;
   folderUrl: string;
-  children: React.ReactNode;
 }
 
 /** Navegación por pestañas sincronizada con la dirección (#seccion). */
-export default function Portfolio({ children }: PortfolioProps) {
+export default function Portfolio({ repos, categories, totalCerts, folderUrl }: PortfolioProps) {
   const [activeTab, setActiveTab] = useState<TabId>("inicio");
   const [menuOpen, setMenuOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
@@ -56,6 +64,15 @@ export default function Portfolio({ children }: PortfolioProps) {
     document.addEventListener("keydown", onKeyDown);
     return () => document.removeEventListener("keydown", onKeyDown);
   }, [menuOpen]);
+
+  const content: Record<TabId, React.ReactNode> = {
+    inicio: <Hero />,
+    perfil: <About />,
+    habilidades: <Skills />,
+    proyectos: <Projects repos={repos} />,
+    certificaciones: <Certifications categories={categories} total={totalCerts} folderUrl={folderUrl} />,
+    contacto: <Contact />,
+  };
 
   const links = (mobile: boolean) =>
     TABS.map(({ id, label, icon: Icon }) => {
@@ -111,7 +128,7 @@ export default function Portfolio({ children }: PortfolioProps) {
 
       <main id="contenido" className="flex-1">
         <div key={activeTab} className="tab-enter">
-          {children}
+          {content[activeTab]}
         </div>
       </main>
 
