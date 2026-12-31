@@ -11,9 +11,9 @@ const DEVICON = "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons";
 // Logo: ruta de Devicon, "si:slug" de Simple Icons o "" (iniciales)
 type Tool = [name: string, logo: string];
 
-const GROUPS: { category: string; icon: string; tools: Tool[] }[] = [
+const GROUPS: { catKey: string; icon: string; tools: Tool[] }[] = [
   {
-    category: "Lenguajes",
+    catKey: "cats.lenguajes",
     icon: "M8 6l-6 6 6 6M16 6l6 6-6 6",
     tools: [
       ["JavaScript", "javascript/javascript-original"], ["TypeScript", "typescript/typescript-original"],
@@ -26,7 +26,7 @@ const GROUPS: { category: string; icon: string; tools: Tool[] }[] = [
     ],
   },
   {
-    category: "Frontend",
+    catKey: "cats.frontend",
     icon: "M3 4h18v16H3zM3 9h18",
     tools: [
       ["HTML5", "html5/html5-original"], ["CSS3", "css3/css3-original"],
@@ -36,7 +36,7 @@ const GROUPS: { category: string; icon: string; tools: Tool[] }[] = [
     ],
   },
   {
-    category: "Backend y bases de datos",
+    catKey: "cats.backend",
     icon: "M4 4h16v6H4zM4 14h16v6H4zM8 7h.01M8 17h.01",
     tools: [
       ["Node.js", "nodejs/nodejs-original"], ["Express", "express/express-original"],
@@ -47,7 +47,7 @@ const GROUPS: { category: string; icon: string; tools: Tool[] }[] = [
     ],
   },
   {
-    category: "Aplicaciones móviles",
+    catKey: "cats.mobile",
     icon: "M7 2h10v20H7zM11 18h2",
     tools: [
       ["Flutter", "flutter/flutter-original"], ["Dart", "dart/dart-original"],
@@ -55,7 +55,7 @@ const GROUPS: { category: string; icon: string; tools: Tool[] }[] = [
     ],
   },
   {
-    category: "Herramientas de desarrollo",
+    catKey: "cats.tools",
     icon: "M14 6a4 4 0 0 0 5 5l-9 9-4-4 9-9z",
     tools: [
       ["Git", "git/git-original"], ["GitHub", "github/github-original"],
@@ -65,7 +65,7 @@ const GROUPS: { category: string; icon: string; tools: Tool[] }[] = [
     ],
   },
   {
-    category: "Diseño gráfico y 3D",
+    catKey: "cats.design",
     icon: "M12 19l7-7 3 3-7 7zM18 13l-2-8L2 2l3 14 8 2zM2 2l8 8",
     tools: [
       ["Photoshop", "photoshop/photoshop-original"], ["Illustrator", "illustrator/illustrator-plain"],
@@ -76,7 +76,7 @@ const GROUPS: { category: string; icon: string; tools: Tool[] }[] = [
     ],
   },
   {
-    category: "Ciberseguridad y pentesting",
+    catKey: "cats.cyber",
     icon: "M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z",
     tools: [
       ["Nmap", ""], ["Wireshark", "si:wireshark"],
@@ -89,20 +89,20 @@ const GROUPS: { category: string; icon: string; tools: Tool[] }[] = [
   },
 ];
 
-type System = { name: string; use: string; url: string; logo: string };
+type System = { name: string; useKey?: string; use?: string; url: string; logo: string };
 
 const MAIN_SYSTEMS: (System & { key: string[] })[] = [
-  { key: ["arch", "omarchy", "endeavour"], name: "Arch Linux + Omarchy", use: "Escritorio principal", url: "https://omarchy.org", logo: "si:archlinux" },
-  { key: ["debian"], name: "Debian", use: "Servidores", url: "https://www.debian.org", logo: "debian/debian-original" },
-  { key: ["ubuntu"], name: "Ubuntu", use: "Desarrollo", url: "https://ubuntu.com", logo: "ubuntu/ubuntu-original" },
-  { key: ["parrot"], name: "Parrot OS", use: "Pentesting", url: "https://parrotsec.org", logo: "si:parrotsecurity" },
-  { key: ["kali"], name: "Kali Linux", use: "Pentesting", url: "https://www.kali.org", logo: "si:kalilinux" },
-  { key: ["fedora"], name: "Fedora", use: "Desarrollo", url: "https://fedoraproject.org", logo: "si:fedora" },
-  { key: ["mint"], name: "Linux Mint", use: "Escritorio", url: "https://linuxmint.com", logo: "si:linuxmint" },
-  { key: ["windows"], name: "Windows", use: "Ofimática y diseño", url: "https://www.microsoft.com/windows", logo: "windows11/windows11-original" },
-  { key: ["macos"], name: "macOS", use: "Escritorio", url: "https://www.apple.com/macos", logo: "si:apple" },
-  { key: ["android"], name: "Android", use: "Móviles", url: "https://www.android.com", logo: "si:android" },
-  { key: ["ios"], name: "iOS", use: "Móviles", url: "https://www.apple.com/ios", logo: "si:apple" },
+  { key: ["arch", "omarchy", "endeavour"], name: "Arch Linux + Omarchy", useKey: "use.mainDesktop", url: "https://omarchy.org", logo: "si:archlinux" },
+  { key: ["debian"], name: "Debian", useKey: "use.servers", url: "https://www.debian.org", logo: "debian/debian-original" },
+  { key: ["ubuntu"], name: "Ubuntu", useKey: "use.development", url: "https://ubuntu.com", logo: "ubuntu/ubuntu-original" },
+  { key: ["parrot"], name: "Parrot OS", useKey: "use.pentesting", url: "https://parrotsec.org", logo: "si:parrotsecurity" },
+  { key: ["kali"], name: "Kali Linux", useKey: "use.pentesting", url: "https://www.kali.org", logo: "si:kalilinux" },
+  { key: ["fedora"], name: "Fedora", useKey: "use.development", url: "https://fedoraproject.org", logo: "si:fedora" },
+  { key: ["mint"], name: "Linux Mint", useKey: "use.desktop", url: "https://linuxmint.com", logo: "si:linuxmint" },
+  { key: ["windows"], name: "Windows", useKey: "use.office", url: "https://www.microsoft.com/windows", logo: "windows11/windows11-original" },
+  { key: ["macos"], name: "macOS", useKey: "use.desktop", url: "https://www.apple.com/macos", logo: "si:apple" },
+  { key: ["android"], name: "Android", useKey: "use.mobile", url: "https://www.android.com", logo: "si:android" },
+  { key: ["ios"], name: "iOS", useKey: "use.mobile", url: "https://www.apple.com/ios", logo: "si:apple" },
 ];
 
 // Conserva los sistemas de OS_LIST que no estén ya arriba
@@ -173,7 +173,7 @@ export default function Skills() {
 
         <div className="grid gap-4 md:grid-cols-2">
           {GROUPS.map((group) => (
-            <div key={group.category} className="rounded-lg border border-line bg-surface p-5">
+            <div key={group.catKey} className="rounded-lg border border-line bg-surface p-5">
               <h3 className="flex items-center gap-2 font-display text-sm font-bold text-ink">
                 <svg
                   aria-hidden="true"
@@ -189,7 +189,7 @@ export default function Skills() {
                 >
                   <path d={group.icon} />
                 </svg>
-                {group.category}
+                {tr(group.catKey)}
               </h3>
               <ul className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3">
                 {group.tools.map(([name, logo]) => (
@@ -219,7 +219,7 @@ export default function Skills() {
                 >
                   <Logo name={os.name} logo={os.logo} size={32} />
                   <span className="text-sm font-semibold text-ink">{os.name}</span>
-                  <span className="text-xs text-muted">{os.use}</span>
+                  <span className="text-xs text-muted">{os.useKey ? tr(os.useKey) : os.use}</span>
                 </a>
               </li>
             ))}

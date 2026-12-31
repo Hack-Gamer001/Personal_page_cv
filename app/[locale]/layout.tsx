@@ -44,12 +44,15 @@ export default async function LocaleLayout({
 }) {
   const { locale } = await params;
   
-  if (!locales.includes(locale as any)) {
+  if (!(locales as readonly string[]).includes(locale)) {
     notFound();
   }
   
   setRequestLocale(locale);
-  const messages = await getMessages();
+  // locale EXPLÍCITO: sin él, el cache() de React comparte la configuración
+  // entre páginas durante el SSG y Vercel resolvía todos los idiomas como "es"
+  // (la primera página generada, es, "envenenaba" la caché).
+  const messages = await getMessages({ locale });
   const tCommon = await getTranslations({ locale, namespace: "common" });
 
   return (

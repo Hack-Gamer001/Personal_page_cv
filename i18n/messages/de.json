@@ -9,7 +9,32 @@
     "downloadCV": "CV herunterladen",
     "contactMe": "Kontakt aufnehmen",
     "github": "GitHub",
-    "linkedin": "LinkedIn"
+    "linkedin": "LinkedIn",
+    "services": {
+      "web": {
+        "title": "Web und Dashboards",
+        "text": "Seiten, Panels und Verwaltungssysteme"
+      },
+      "apps": {
+        "title": "Anwendungen",
+        "text": "Android-Apps mit GPS und Aufzeichnungen"
+      },
+      "infra": {
+        "title": "Infrastruktur",
+        "text": "Virtuelle Maschinen, Dienste und Netzwerke"
+      }
+    },
+    "ficha": {
+      "location": "Standort",
+      "track": "Laufbahn",
+      "trackValue": "Schafft seit dem 15. Lebensjahr · Freelance und Praktika an der DTI UAC",
+      "focus": "Schwerpunkt",
+      "focusValue": "Full Stack · Infrastruktur · Angewandte KI",
+      "system": "System",
+      "systemValue": "Arch Linux mit Omarchy"
+    },
+    "degree": "Systemtechnik-Bachelor (UAC)",
+    "mainTech": "Wichtigste Technologien"
   },
   "profile": {
     "sectionTitle": "Professionelles Profil",
@@ -22,12 +47,108 @@
     "experience": "Erfahrung",
     "education": "Ausbildung",
     "specialties": "Spezialisierungen",
-    "achievements": "Hervorragende Leistungen"
+    "achievements": "Hervorragende Leistungen",
+    "areas": {
+      "fs": {
+        "title": "Full-Stack-Entwicklung",
+        "text": "Web-Anwendungen und Verwaltungssysteme — von der Datenbank bis zur Oberfläche."
+      },
+      "infra": {
+        "title": "Infrastruktur und DevOps",
+        "text": "Virtualisierung, Netzwerkdienste, Container und Prozessautomatisierung."
+      },
+      "mobile": {
+        "title": "Mobile Anwendungen",
+        "text": "Android-Apps mit Geolokalisierung und Datenanbindung."
+      },
+      "ai": {
+        "title": "KI und Computer Vision",
+        "text": "Bilderkennung und -klassifizierung mit lokal betriebenen Modellen."
+      },
+      "cyber": {
+        "title": "Cybersicherheit",
+        "text": "Netzwerkanalyse und Sicherheitstests in autorisierten und Laborumgebungen."
+      },
+      "design": {
+        "title": "Grafikdesign und 3D",
+        "text": "Visuelle Identität, Motion Graphics, Modellierung und immersive Umgebungen."
+      }
+    },
+    "achievement": {
+      "1": "Entwicklung von Verwaltungssystemen und E-Commerce für lokale Kunden.",
+      "2": "Erstellung nativer Android-Apps mit Kotlin und Java.",
+      "3": "Verarbeitung von über 27.000 Bildern mit Qwen2.5-VL-7B.",
+      "4": "40 % weniger manueller Aufwand in 8 DTI-Prozessen durch Automatisierung."
+    },
+    "exp": {
+      "1": {
+        "period": "Okt 2025 – Jan 2026",
+        "role": "Praktikant für IT-Infrastruktur und Automatisierung",
+        "org": "Direktion für Informationstechnologie — Universidad Andina del Cusco",
+        "h": {
+          "1": "Automatisierungs-Workflows mit n8n und Google Apps Script: 40 % weniger manueller Aufwand in 8 wiederkehrenden Verwaltungsprozessen.",
+          "2": "Betrieb von 5+ Diensten mit Docker und Nginx als Reverse-Proxy für das Deployment von Web-Anwendungen.",
+          "3": "Integrationen zwischen 4 Systemen der Einrichtung über REST-APIs und Node.js mit MySQL.",
+          "4": "Technischer Bericht mit 8 Vorschlägen zur Technologieverbesserung, inklusive Zeitplänen und Machbarkeitsanalyse."
+        }
+      },
+      "2": {
+        "period": "2022 – 2025",
+        "role": "Unabhängiger Softwareentwickler und Kreativberater",
+        "org": "Freelance — Cusco, Peru",
+        "h": {
+          "1": "10+ Verwaltungssysteme und E-Commerce-Lösungen mit Java, Laravel, React und PostgreSQL für lokale Kunden.",
+          "2": "3+ native Android-Apps mit Kotlin, REST-APIs und persistentem SQLite-Speicher.",
+          "3": "MVC-Architekturen in 5+ Sprachen (Java, PHP, Python, C#, JavaScript) mit Blick auf langfristige Wartbarkeit.",
+          "4": "Produktion von kommerziellem Audiovisuellem mit After Effects, Premiere Pro und Photoshop."
+        }
+      }
+    },
+    "edu": {
+      "degree": "Systemtechnik",
+      "thesis": "Abschlussarbeit: Fahrzeugerkennung mit YOLO und Qwen2.5-VL zur Analyse städtischen Verkehrs; Infrastruktur aus 7 VMs mit Proxmox VE (DNS, E-Mail, Web, VoIP und Monitoring)."
+    },
+    "metric": {
+      "1": {
+        "label": "VMs auf Proxmox VE",
+        "source": "Lebenslauf · Virtualisierte Infrastruktur"
+      },
+      "2": {
+        "label": "mit Qwen2.5-VL klassifizierte Bilder",
+        "source": "Lebenslauf · Visuelle Klassifizierung"
+      },
+      "3": {
+        "label": "weniger manueller Aufwand in 8 Prozessen (DTI UAC)",
+        "source": "Lebenslauf · Erfahrung"
+      },
+      "4": {
+        "label": "als Freelance gelieferte Verwaltungssysteme",
+        "source": "Lebenslauf · Erfahrung"
+      }
+    }
   },
   "skills": {
     "sectionTitle": "Fähigkeiten",
     "subtitle": "Entwicklung, Grafikdesign und Cybersicherheit. Betriebssysteme verlinken auf ihre offizielle Website.",
-    "operatingSystems": "Betriebssysteme"
+    "operatingSystems": "Betriebssysteme",
+    "cats": {
+      "lenguajes": "Sprachen",
+      "frontend": "Frontend",
+      "backend": "Backend und Datenbanken",
+      "mobile": "Mobile Anwendungen",
+      "tools": "Entwicklungswerkzeuge",
+      "design": "Grafikdesign und 3D",
+      "cyber": "Cybersicherheit und Pentesting"
+    },
+    "use": {
+      "mainDesktop": "Haupt-Desktop",
+      "servers": "Server",
+      "development": "Entwicklung",
+      "pentesting": "Pentesting",
+      "desktop": "Desktop",
+      "office": "Büro und Design",
+      "mobile": "Mobil"
+    }
   },
   "projects": {
     "title": "Projekte",
@@ -43,19 +164,160 @@
     "web": "Web",
     "apps": "Apps",
     "systems": "Systeme",
-    "design3D": "3D und Design"
+    "design3D": "3D und Design",
+    "solutionsTitle": "Lösungen, die ich umgesetzt habe",
+    "works": {
+      "1": {
+        "title": "Unternehmens-Webseiten",
+        "desc": "Responsive Websites für Handy und Desktop zur Präsentation von Unternehmen, Dienstleistungen und Marken.",
+        "f": {
+          "1": "Responsive Design",
+          "2": "Kontaktformulare",
+          "3": "Basis-SEO"
+        }
+      },
+      "2": {
+        "title": "Admin-Dashboards",
+        "desc": "Panels zur Visualisierung von Kennzahlen und zur Verwaltung von Organisationsdaten.",
+        "f": {
+          "1": "Diagramme",
+          "2": "Berichte",
+          "3": "Benutzerrollen"
+        }
+      },
+      "3": {
+        "title": "Mobile Anwendungen",
+        "desc": "Apps mit klaren Oberflächen, einfacher Navigation und Datenbank-Anbindung.",
+        "f": {
+          "1": "Android",
+          "2": "Anmeldung",
+          "3": "Datenbank"
+        }
+      },
+      "4": {
+        "title": "GPS- und Karten-Apps",
+        "desc": "Lösungen, die Nutzer oder Sehenswürdigkeiten orten und Routen auf der Karte anzeigen.",
+        "f": {
+          "1": "Geolokalisierung",
+          "2": "Routen",
+          "3": "Marker"
+        }
+      },
+      "5": {
+        "title": "Interaktive Menüs",
+        "desc": "Digitale Speisekarten, um Produkte auf jedem Gerät nach Kategorie zu durchsuchen.",
+        "f": {
+          "1": "Kategorien",
+          "2": "Bilder und Preise",
+          "3": "QR-Zugang"
+        }
+      },
+      "6": {
+        "title": "Erfassungssysteme",
+        "desc": "Systeme zur Erfassung, Abfrage und Aktualisierung von Daten zu Personen, Produkten oder Aktivitäten.",
+        "f": {
+          "1": "Datenvalidierung",
+          "2": "Suche",
+          "3": "Export"
+        }
+      },
+      "7": {
+        "title": "3D-Projekte",
+        "desc": "Dimensionale Szenen und Objekte zur Visualisierung von Ideen, Räumen und Produkten.",
+        "f": {
+          "1": "Blender",
+          "2": "Materials",
+          "3": "Rendering"
+        }
+      },
+      "8": {
+        "title": "Objektmodellierung",
+        "desc": "Erstellung digitaler Modelle mit Augenmerk auf Proportionen, Details und finale Präsentation.",
+        "f": {
+          "1": "Modellierung",
+          "2": "Texturen",
+          "3": "Beleuchtung"
+        }
+      }
+    },
+    "item": {
+      "1": {
+        "title": "Virtualisierte Netzwerk-Infrastruktur für Unternehmen",
+        "h": {
+          "1": "7 VMs bereitgestellt: DNS/BIND9, Postfix/Dovecot-Mailserver, Apache mit SNI, FreePBX-VoIP, Zabbix-Monitoring und Tailscale-VPN als Subnet-Router.",
+          "2": "TrueNAS-Scale-Speicher mit ZFS RAIDZ1 für einen Home-Production-Server.",
+          "3": "Dynamischer GPU-Passthrough einer RTX 5080 an eine Windows-11-VM über libvirt-Hooks unter Arch Linux."
+        }
+      },
+      "2": {
+        "title": "Fahrzeugerkennung — städtischer Verkehr (UAC-Abschlussarbeit)",
+        "h": {
+          "1": "Echtzeit-Erkennungssystem mit YOLO und Qwen2.5-VL zur mehrklassigen Fahrzeugklassifizierung mit operativer Genauigkeit unter realen Verkehrsbedingungen.",
+          "2": "Komplette Pipeline mit OpenCV, die automatisierte Berichte zum Verkehrsfluss erzeugt."
+        }
+      },
+      "3": {
+        "title": "Visuelle Klassifizierung mit multimodalem LLM",
+        "h": {
+          "1": "Klassifizierung von 27.000+ Bildern mit lokalem Qwen2.5-VL-7B über SMB-Speicher auf TrueNAS.",
+          "2": "Kategoriespezifisches Prompt-Engineering mit halbüberwachter Qualitätskontrolle."
+        }
+      },
+      "4": {
+        "title": "Ökosystem für generative KI und Konversations-Agenten",
+        "h": {
+          "1": "Agenten und Chatbots mit lokalen LLMs über LM Studio und Ollama, ohne Abhängigkeit von externen APIs.",
+          "2": "Pipeline zur Bild- und Videogenerierung mit Stable Diffusion und ComfyUI.",
+          "3": "YOLO-Modell, mit eigenem Dataset trainiert zur Identifizierung von Obstsorten."
+        }
+      },
+      "5": {
+        "title": "Immersive VR- und AR-Umgebungen",
+        "h": {
+          "1": "3D-Umgebungsmodellierung in Blender, optimiert für Meta Quest 3 mit 6 Freiheitsgraden.",
+          "2": "VR-Erlebnisse in Unity mit C#, Szenenverwaltung und Controller-Interaktion."
+        }
+      },
+      "6": {
+        "title": "Professionelles Portfolio mit Drittanbieter-Integrationen",
+        "h": {
+          "1": "Portfolio mit Next.js und TypeScript, deployt über CI/CD von GitHub zu Vercel.",
+          "2": "Integration mit GitHub-API, Behance-Embeds und dynamischen Zertifizierungen über die Google-Drive-API."
+        }
+      }
+    },
+    "repoLoadFailed": "Die Repositories konnten derzeit nicht geladen werden.",
+    "noPreview": "Keine Vorschau",
+    "behanceWork": {
+      "1": "Bearbeitung — Einladung Sportspiele",
+      "2": "Edit mit Modellierung und Reflectionen",
+      "3": "Foto-Edit Sonnenuntergang",
+      "4": "Gwen-Stacy-Edit",
+      "5": "Privates 3D-Edit"
+    }
   },
   "certifications": {
     "certifications": "Zertifizierungen",
     "loadedFromDrive": "geladen aus Google Drive.",
-    "loadFailed": "Zertifikate konnten zu diesem Zeitpunkt nicht geladen werden."
+    "loadFailed": "Zertifikate konnten zu diesem Zeitpunkt nicht geladen werden.",
+    "noPreview": "Keine Vorschau",
+    "view": "Ansehen",
+    "close": "Schließen",
+    "loading": "Zertifikat wird geladen…",
+    "fileCount": "{count, plural, one {# Datei} other {# Dateien}}",
+    "statusLine": "{total, plural, one {# Zertifizierung} other {# Zertifizierungen}} in {cats, plural, one {# Kategorie} other {# Kategorien}} — geladen aus Google Drive.",
+    "checkFolder": "Zertifizierungen konnten gerade nicht geladen werden. Prüfe, ob der Drive-Ordner öffentlich ist, oder siehe direkt:",
+    "openFolder": "Ordner in Google Drive öffnen",
+    "viewCertAria": "Zertifikatsansicht",
+    "viewFileAria": "{name} ansehen"
   },
   "contact": {
     "sectionTitle": "Kontakt",
     "availability": "Verfügbar für Anstellung und Freelance-Projekte",
     "cvDownload": "CV herunterladen",
     "respond": "Ich antworte per E-Mail oder WhatsApp; für formelle Anfragen über LinkedIn.",
-    "availableNow": "Jetzt verfügbar"
+    "availableNow": "Jetzt verfügbar",
+    "email": "E-Mail"
   },
   "nav": {
     "inicio": "Start",

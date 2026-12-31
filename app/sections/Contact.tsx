@@ -33,10 +33,11 @@ function BrandIcon({ slug, color }: { slug: string; color: string }) {
   );
 }
 
+// Las marcas no se traducen; solo "Correo" usa una clave de i18n
 const SOCIALS = [
   { label: "GitHub", href: LINKS.github, icon: <Github className={iconMotion} aria-hidden="true" /> },
   { label: "LinkedIn", href: LINKS.linkedin, icon: <Linkedin className={iconMotion} aria-hidden="true" /> },
-  { label: "Correo", href: `mailto:${PROFILE.email}`, icon: <Mail className={iconMotion} aria-hidden="true" /> },
+  { labelKey: "email", href: `mailto:${PROFILE.email}`, icon: <Mail className={iconMotion} aria-hidden="true" /> },
   { label: "WhatsApp", href: LINKS.whatsapp, icon: <BrandIcon slug="whatsapp" color="25D366" /> },
   { label: "Discord", href: LINKS.discord, icon: <BrandIcon slug="discord" color="5865F2" /> },
 ];
@@ -51,6 +52,7 @@ const TEXTS: Record<string, string> = {
   cvDownload: "Descargar CV",
   respond: "Respondo por correo o WhatsApp; para oportunidades formales, LinkedIn.",
   availableNow: "Disponible ahora",
+  email: "Correo",
 };
 
 export default function Contact() {
@@ -76,8 +78,7 @@ export default function Contact() {
         <div className="grid gap-6 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <p className="max-w-prose text-base leading-relaxed text-muted">
-              {tr("availability")} Respondo por correo o WhatsApp; para oportunidades
-              formales, LinkedIn.
+              {tr("availability")} {tr("respond")}
             </p>
             <p className="mt-4 flex items-center gap-2 text-sm font-medium text-status">
               <span aria-hidden="true" className="relative flex h-2 w-2">
@@ -95,9 +96,9 @@ export default function Contact() {
               </a>
 
               {SOCIALS.map((s) => (
-                <a key={s.label} href={s.href} {...externalProps(s.href)} className={outlineButton}>
+                <a key={s.href} href={s.href} {...externalProps(s.href)} className={outlineButton}>
                   {s.icon}
-                  {s.label}
+                  {"label" in s ? s.label : tr(s.labelKey)}
                   <ArrowUpRight
                     aria-hidden="true"
                     className="ml-auto h-4 w-4 -translate-x-2 opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100"
@@ -110,9 +111,9 @@ export default function Contact() {
 
           <ul className="space-y-3 lg:col-span-7">
             {CHANNELS.map((c) => (
-              <li key={c.label}>
+              <li key={c.href}>
                 <a href={c.href} {...externalProps(c.href)} className={outlineButton}>
-                  <span className="w-24 shrink-0">{c.label}</span>
+                  <span className="w-24 shrink-0">{c.label === "Correo" ? tr("email") : c.label}</span>
                   <span className="min-w-0 flex-1 break-all font-normal text-brand">{c.value}</span>
                   <ArrowUpRight
                     aria-hidden="true"

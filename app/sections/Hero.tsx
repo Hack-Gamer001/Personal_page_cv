@@ -17,17 +17,18 @@ const STACK = [
   ["Arch Linux", "https://cdn.simpleicons.org/archlinux"],
 ];
 
+// Los textos viven en i18n/messages/*.json (namespace hero.*)
 const SERVICES = [
-  { title: "Web y dashboards", text: "Páginas, paneles y sistemas de gestión", Icon: Globe },
-  { title: "Aplicaciones", text: "Apps Android, con GPS y registros", Icon: AppWindow },
-  { title: "Infraestructura", text: "Máquinas virtuales, servicios y redes", Icon: Server },
+  { id: "web", Icon: Globe },
+  { id: "apps", Icon: AppWindow },
+  { id: "infra", Icon: Server },
 ];
 
 const FICHA = [
-  ["Ubicación", PROFILE.location],
-  ["Trayectoria", "Creando desde los 15 años · Freelance y prácticas en DTI UAC"],
-  ["Enfoque", "Full stack · Infraestructura · IA aplicada"],
-  ["Sistema", "Arch Linux con Omarchy"],
+  { labelKey: "ficha.location", value: PROFILE.location },
+  { labelKey: "ficha.track", valueKey: "ficha.trackValue" },
+  { labelKey: "ficha.focus", valueKey: "ficha.focusValue" },
+  { labelKey: "ficha.system", valueKey: "ficha.systemValue" },
 ];
 
 const secondary =
@@ -104,7 +105,7 @@ export default function Hero() {
             </a>
           </div>
 
-          <ul className="animate-fade-up mt-8 flex flex-wrap gap-2" style={delay(400)} aria-label="Tecnologías principales">
+          <ul className="animate-fade-up mt-8 flex flex-wrap gap-2" style={delay(400)} aria-label={tr("mainTech")}>
             {STACK.map(([name, src]) => (
               <li key={name} className="flex items-center gap-2 rounded-md border border-line bg-surface px-3 py-1.5 text-xs font-medium text-ink">
                 <span className="rounded bg-white p-0.5">
@@ -125,14 +126,14 @@ export default function Hero() {
               </span>
               <div>
                 <p className="text-sm font-bold text-ink">{tr("name")} {tr("surname")}</p>
-                <p className="font-mono text-xs text-muted">Bachiller en Ingeniería de Sistemas, UAC</p>
+                <p className="font-mono text-xs text-muted">{tr("degree")}</p>
               </div>
             </div>
             <dl className="divide-y divide-line">
-              {FICHA.map(([label, value]) => (
-                <div key={label} className="grid grid-cols-[7rem_1fr] gap-4 px-5 py-3.5">
-                  <dt className="text-sm font-semibold text-ink">{label}</dt>
-                  <dd className="text-sm text-muted">{value}</dd>
+              {FICHA.map(({ labelKey, value, valueKey }) => (
+                <div key={labelKey} className="grid grid-cols-[7rem_1fr] gap-4 px-5 py-3.5">
+                  <dt className="text-sm font-semibold text-ink">{tr(labelKey)}</dt>
+                  <dd className="text-sm text-muted">{valueKey ? tr(valueKey) : value}</dd>
                 </div>
               ))}
             </dl>
@@ -150,16 +151,16 @@ export default function Hero() {
         </div>
 
         <ul className="grid gap-4 sm:grid-cols-3 lg:col-span-12">
-          {SERVICES.map(({ title, text, Icon }) => (
-            <li key={title}>
+          {SERVICES.map(({ id, Icon }) => (
+            <li key={id}>
               <a
                 href="#proyectos"
                 className="flex h-full items-center gap-4 rounded-xl border border-line bg-surface p-4 transition-all duration-200 hover:-translate-y-1 hover:border-brand"
               >
                 <Icon aria-hidden="true" className="h-6 w-6 shrink-0 text-brand" />
                 <span>
-                  <span className="block text-sm font-bold text-ink">{title}</span>
-                  <span className="block text-xs text-muted">{text}</span>
+                  <span className="block text-sm font-bold text-ink">{tr(`services.${id}.title`)}</span>
+                  <span className="block text-xs text-muted">{tr(`services.${id}.text`)}</span>
                 </span>
               </a>
             </li>

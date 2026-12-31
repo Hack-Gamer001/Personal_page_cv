@@ -9,7 +9,32 @@
     "downloadCV": "下载简历",
     "contactMe": "联系我",
     "github": "GitHub",
-    "linkedin": "LinkedIn"
+    "linkedin": "LinkedIn",
+    "services": {
+      "web": {
+        "title": "网站与仪表板",
+        "text": "网站、面板与管理系统"
+      },
+      "apps": {
+        "title": "应用程序",
+        "text": "安卓应用，含 GPS 与记录"
+      },
+      "infra": {
+        "title": "基础设施",
+        "text": "虚拟机、服务与网络"
+      }
+    },
+    "ficha": {
+      "location": "所在地",
+      "track": "经历",
+      "trackValue": "15岁起开始创作 · 自由职业及 UAC DTI 实习",
+      "focus": "专注方向",
+      "focusValue": "全栈 · 基础设施 · 应用AI",
+      "system": "系统",
+      "systemValue": "Arch Linux 与 Omarchy"
+    },
+    "degree": "系统工程学士（UAC）",
+    "mainTech": "主要技术"
   },
   "profile": {
     "sectionTitle": "职业简介",
@@ -22,12 +47,108 @@
     "experience": "工作经验",
     "education": "教育背景",
     "specialties": "专业领域",
-    "achievements": "主要成就"
+    "achievements": "主要成就",
+    "areas": {
+      "fs": {
+        "title": "全栈开发",
+        "text": "Web应用与管理系统，涵盖从数据库到界面的全流程。"
+      },
+      "infra": {
+        "title": "基础设施与DevOps",
+        "text": "虚拟化、网络服务、容器与流程自动化。"
+      },
+      "mobile": {
+        "title": "移动应用",
+        "text": "具备地理定位与数据连接的安卓应用。"
+      },
+      "ai": {
+        "title": "人工智能与计算机视觉",
+        "text": "使用本地运行模型进行图像检测与分类。"
+      },
+      "cyber": {
+        "title": "网络安全",
+        "text": "在授权环境与实验环境中进行网络分析与安全测试。"
+      },
+      "design": {
+        "title": "平面设计与3D",
+        "text": "视觉识别、动态图形、建模与沉浸式环境。"
+      }
+    },
+    "achievement": {
+      "1": "为本地客户开发管理系统与电子商务。",
+      "2": "使用 Kotlin 和 Java 开发原生安卓应用。",
+      "3": "使用 Qwen2.5-VL-7B 处理超过 27,000 张图像。",
+      "4": "通过自动化将 DTI 8 个流程的人工负担减少 40%。"
+    },
+    "exp": {
+      "1": {
+        "period": "2025年10月 – 2026年1月",
+        "role": "IT基础设施与自动化实习生",
+        "org": "信息技术处 — Universidad Andina del Cusco",
+        "h": {
+          "1": "使用 n8n 和 Google Apps Script 的自动化工作流：8 个常规行政流程的人工负担减少 40%。",
+          "2": "使用 Docker 和 Nginx 反向代理管理 5 个以上服务，用于 Web 应用部署。",
+          "3": "通过 REST API 和 Node.js + MySQL 集成 4 个机构系统。",
+          "4": "技术报告：8 项技术改进提案，含时间表与可行性分析。"
+        }
+      },
+      "2": {
+        "period": "2022 – 2025",
+        "role": "独立软件开发与创意顾问",
+        "org": "自由职业 — 秘鲁库斯科",
+        "h": {
+          "1": "为本地客户交付 10+ 管理与电商系统（Java、Laravel、React、PostgreSQL）。",
+          "2": "3 个以上原生安卓应用（Kotlin、REST API、SQLite 持久化存储）。",
+          "3": "5 种以上语言的 MVC 架构（Java、PHP、Python、C#、JavaScript），注重长期维护。",
+          "4": "使用 After Effects、Premiere Pro 和 Photoshop 制作商业视听内容。"
+        }
+      }
+    },
+    "edu": {
+      "degree": "系统工程",
+      "thesis": "毕业论文：使用 YOLO 与 Qwen2.5-VL 进行城市交通车辆检测；基于 Proxmox VE 的 7 台虚拟机基础设施（DNS、邮件、Web、VoIP 与监控）。"
+    },
+    "metric": {
+      "1": {
+        "label": "Proxmox VE 上的虚拟机",
+        "source": "简历 · 虚拟化基础设施"
+      },
+      "2": {
+        "label": "使用 Qwen2.5-VL 分类的图像",
+        "source": "简历 · 视觉分类"
+      },
+      "3": {
+        "label": "8 个流程中减少的人工负担（DTI UAC）",
+        "source": "简历 · 工作经验"
+      },
+      "4": {
+        "label": "以自由职业交付的管理系统",
+        "source": "简历 · 工作经验"
+      }
+    }
   },
   "skills": {
     "sectionTitle": "技能",
     "subtitle": "开发、平面设计与网络安全。操作系统链接至其官方网站。",
-    "operatingSystems": "操作系统"
+    "operatingSystems": "操作系统",
+    "cats": {
+      "lenguajes": "编程语言",
+      "frontend": "前端",
+      "backend": "后端与数据库",
+      "mobile": "移动应用",
+      "tools": "开发工具",
+      "design": "平面设计与3D",
+      "cyber": "网络安全与渗透测试"
+    },
+    "use": {
+      "mainDesktop": "主力桌面",
+      "servers": "服务器",
+      "development": "开发",
+      "pentesting": "渗透测试",
+      "desktop": "桌面",
+      "office": "办公与设计",
+      "mobile": "移动端"
+    }
   },
   "projects": {
     "title": "项目",
@@ -43,19 +164,160 @@
     "web": "网站",
     "apps": "应用",
     "systems": "系统",
-    "design3D": "3D与设计"
+    "design3D": "3D与设计",
+    "solutionsTitle": "我构建过的解决方案",
+    "works": {
+      "1": {
+        "title": "企业网站",
+        "desc": "适配手机与电脑的响应式网站，用于展示业务、服务与品牌。",
+        "f": {
+          "1": "响应式设计",
+          "2": "联系表单",
+          "3": "基础 SEO"
+        }
+      },
+      "2": {
+        "title": "管理仪表板",
+        "desc": "用于可视化指标和管理组织信息的仪表板。",
+        "f": {
+          "1": "图表",
+          "2": "报告",
+          "3": "用户角色"
+        }
+      },
+      "3": {
+        "title": "移动应用",
+        "desc": "界面清晰、导航简单、可连接数据库的应用。",
+        "f": {
+          "1": "Android",
+          "2": "登录",
+          "3": "数据库"
+        }
+      },
+      "4": {
+        "title": "GPS 与地图应用",
+        "desc": "定位用户或兴趣点并在地图上显示路线的解决方案。",
+        "f": {
+          "1": "地理定位",
+          "2": "路线",
+          "3": "标记"
+        }
+      },
+      "5": {
+        "title": "互动菜单",
+        "desc": "可从任何设备按类别浏览产品的数字菜单。",
+        "f": {
+          "1": "分类",
+          "2": "图片与价格",
+          "3": "扫码访问"
+        }
+      },
+      "6": {
+        "title": "记录系统",
+        "desc": "用于登记、查询和更新人员、产品或活动数据的系统。",
+        "f": {
+          "1": "数据验证",
+          "2": "搜索",
+          "3": "导出"
+        }
+      },
+      "7": {
+        "title": "3D 项目",
+        "desc": "用于可视化创意、空间和产品的三维场景与模型。",
+        "f": {
+          "1": "Blender",
+          "2": "材质",
+          "3": "渲染"
+        }
+      },
+      "8": {
+        "title": "物体建模",
+        "desc": "注重比例、细节与最终呈现的数字模型创建。",
+        "f": {
+          "1": "建模",
+          "2": "纹理",
+          "3": "光照"
+        }
+      }
+    },
+    "item": {
+      "1": {
+        "title": "企业虚拟化网络基础设施",
+        "h": {
+          "1": "部署 7 台虚拟机：DNS/BIND9、Postfix/Dovecot 邮件服务器、带 SNI 的 Apache、FreePBX VoIP、Zabbix 监控及作为子网路由器的 Tailscale VPN。",
+          "2": "用于家庭生产服务器的 TrueNAS Scale 存储（ZFS RAIDZ1）。",
+          "3": "在 Arch Linux 上通过 libvirt hooks 将 RTX 5080 动态直通至 Windows 11 虚拟机。"
+        }
+      },
+      "2": {
+        "title": "车辆检测 — 城市交通（UAC 毕业论文）",
+        "h": {
+          "1": "基于 YOLO 与 Qwen2.5-VL 的实时检测系统，在真实交通下实现多类别车辆分类的作业级精度。",
+          "2": "基于 OpenCV 的完整流水线，自动生成车流量报告。"
+        }
+      },
+      "3": {
+        "title": "多模态大模型视觉分类",
+        "h": {
+          "1": "在 TrueNAS 的 SMB 存储上使用本地 Qwen2.5-VL-7B 分类 27,000+ 张图像。",
+          "2": "按类别的提示词工程与半监督质量控制。"
+        }
+      },
+      "4": {
+        "title": "生成式 AI 生态与对话智能体",
+        "h": {
+          "1": "通过 LM Studio 和 Ollama 使用本地大模型构建智能体与聊天机器人，不依赖外部 API。",
+          "2": "使用 Stable Diffusion 和 ComfyUI 的图像与视频生成流水线。",
+          "3": "使用自建数据集训练的 YOLO 模型，用于水果品种识别。"
+        }
+      },
+      "5": {
+        "title": "沉浸式虚拟与增强现实环境",
+        "h": {
+          "1": "在 Blender 中建模、针对 Meta Quest 3 与六自由度优化的 3D 环境。",
+          "2": "Unity + C# 的 VR 体验：场景管理与控制器交互。"
+        }
+      },
+      "6": {
+        "title": "含第三方集成的专业作品集",
+        "h": {
+          "1": "基于 Next.js 与 TypeScript 的作品集，通过 CI/CD 从 GitHub 部署到 Vercel。",
+          "2": "集成 GitHub API、Behance 嵌入以及通过 Google Drive API 动态加载证书。"
+        }
+      }
+    },
+    "repoLoadFailed": "当前无法加载仓库。",
+    "noPreview": "无预览",
+    "behanceWork": {
+      "1": "编辑 — 运动会邀请函",
+      "2": "编辑 — 建模与反射",
+      "3": "摄影编辑 — 日落",
+      "4": "编辑 — Gwen Stacy",
+      "5": "个人 3D 编辑"
+    }
   },
   "certifications": {
     "certifications": "证书",
     "loadedFromDrive": "已从 Google Drive 加载。",
-    "loadFailed": "当前无法加载证书。"
+    "loadFailed": "当前无法加载证书。",
+    "noPreview": "无缩略图",
+    "view": "查看",
+    "close": "关闭",
+    "loading": "证书加载中…",
+    "fileCount": "{count} 个文件",
+    "statusLine": "已从 Google Drive 加载 {total} 个认证，分 {cats} 个类别。",
+    "checkFolder": "当前无法加载证书。请确认 Drive 文件夹为公开，或直接前往查看：",
+    "openFolder": "在 Google Drive 中打开文件夹",
+    "viewCertAria": "证书查看",
+    "viewFileAria": "查看 {name}"
   },
   "contact": {
     "sectionTitle": "联系方式",
     "availability": "可受雇及承接自由职业项目",
     "cvDownload": "下载简历",
     "respond": "通过邮件或 WhatsApp 回复；正式职位请通过 LinkedIn。",
-    "availableNow": "目前可接手"
+    "availableNow": "目前可接手",
+    "email": "电子邮件"
   },
   "nav": {
     "inicio": "首页",

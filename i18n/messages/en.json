@@ -9,7 +9,32 @@
     "downloadCV": "Download CV",
     "contactMe": "Contact me",
     "github": "GitHub",
-    "linkedin": "LinkedIn"
+    "linkedin": "LinkedIn",
+    "services": {
+      "web": {
+        "title": "Web and dashboards",
+        "text": "Pages, panels and management systems"
+      },
+      "apps": {
+        "title": "Applications",
+        "text": "Android apps, with GPS and records"
+      },
+      "infra": {
+        "title": "Infrastructure",
+        "text": "Virtual machines, services and networks"
+      }
+    },
+    "ficha": {
+      "location": "Location",
+      "track": "Background",
+      "trackValue": "Creating since age 15 · Freelance and internships at DTI UAC",
+      "focus": "Focus",
+      "focusValue": "Full stack · Infrastructure · Applied AI",
+      "system": "System",
+      "systemValue": "Arch Linux with Omarchy"
+    },
+    "degree": "Systems Engineering Bachelor (UAC)",
+    "mainTech": "Main technologies"
   },
   "profile": {
     "sectionTitle": "Professional profile",
@@ -22,12 +47,108 @@
     "experience": "Experience",
     "education": "Education",
     "specialties": "Specialties",
-    "achievements": "Notable achievements"
+    "achievements": "Notable achievements",
+    "areas": {
+      "fs": {
+        "title": "Full stack development",
+        "text": "Web apps and management systems, from the database to the interface."
+      },
+      "infra": {
+        "title": "Infrastructure and DevOps",
+        "text": "Virtualization, network services, containers and process automation."
+      },
+      "mobile": {
+        "title": "Mobile apps",
+        "text": "Android apps with geolocation and data connectivity."
+      },
+      "ai": {
+        "title": "AI and computer vision",
+        "text": "Image detection and classification with locally run models."
+      },
+      "cyber": {
+        "title": "Cybersecurity",
+        "text": "Network analysis and security testing in authorized and lab environments."
+      },
+      "design": {
+        "title": "Graphic design and 3D",
+        "text": "Visual identity, motion graphics, modeling and immersive environments."
+      }
+    },
+    "achievement": {
+      "1": "Development of management systems and e-commerce for local clients.",
+      "2": "Creation of native Android apps with Kotlin and Java.",
+      "3": "Processing of 27,000+ images with Qwen2.5-VL-7B.",
+      "4": "40% reduction of manual workload in 8 DTI processes through automation."
+    },
+    "exp": {
+      "1": {
+        "period": "Oct 2025 – Jan 2026",
+        "role": "IT infrastructure and automation intern",
+        "org": "Information Technologies Directorate — Universidad Andina del Cusco",
+        "h": {
+          "1": "Automation workflows with n8n and Google Apps Script: 40% less manual workload across 8 recurring administrative processes.",
+          "2": "Management of 5+ services with Docker and Nginx as reverse proxy for web app deployment.",
+          "3": "Integrations between 4 institutional systems via REST APIs and Node.js with MySQL.",
+          "4": "Technical report with 8 technology improvement proposals, including schedules and feasibility analysis."
+        }
+      },
+      "2": {
+        "period": "2022 – 2025",
+        "role": "Independent software developer and creative consultant",
+        "org": "Freelance — Cusco, Peru",
+        "h": {
+          "1": "10+ management systems and e-commerce sites with Java, Laravel, React and PostgreSQL for local clients.",
+          "2": "3+ native Android apps with Kotlin, REST APIs and persistent SQLite storage.",
+          "3": "MVC architectures in 5+ languages (Java, PHP, Python, C#, JavaScript) oriented to long-term maintenance.",
+          "4": "Production of commercial audiovisual content with After Effects, Premiere Pro and Photoshop."
+        }
+      }
+    },
+    "edu": {
+      "degree": "Systems Engineering",
+      "thesis": "Thesis: vehicle detection with YOLO and Qwen2.5-VL for urban traffic analysis; infrastructure of 7 VMs with Proxmox VE (DNS, mail, web, VoIP and monitoring)."
+    },
+    "metric": {
+      "1": {
+        "label": "VMs on Proxmox VE",
+        "source": "CV · Virtualized infrastructure"
+      },
+      "2": {
+        "label": "images classified with Qwen2.5-VL",
+        "source": "CV · Visual classification"
+      },
+      "3": {
+        "label": "less manual workload in 8 processes (DTI UAC)",
+        "source": "CV · Experience"
+      },
+      "4": {
+        "label": "management systems delivered as freelance",
+        "source": "CV · Experience"
+      }
+    }
   },
   "skills": {
     "sectionTitle": "Skills",
     "subtitle": "Development, graphic design and cybersecurity. Operating systems link to their official site.",
-    "operatingSystems": "Operating systems"
+    "operatingSystems": "Operating systems",
+    "cats": {
+      "lenguajes": "Languages",
+      "frontend": "Frontend",
+      "backend": "Backend and databases",
+      "mobile": "Mobile apps",
+      "tools": "Development tools",
+      "design": "Graphic design and 3D",
+      "cyber": "Cybersecurity and pentesting"
+    },
+    "use": {
+      "mainDesktop": "Main desktop",
+      "servers": "Servers",
+      "development": "Development",
+      "pentesting": "Pentesting",
+      "desktop": "Desktop",
+      "office": "Office and design",
+      "mobile": "Mobile"
+    }
   },
   "projects": {
     "title": "Projects",
@@ -43,19 +164,160 @@
     "web": "Web",
     "apps": "Apps",
     "systems": "Systems",
-    "design3D": "3D and design"
+    "design3D": "3D and design",
+    "solutionsTitle": "Solutions I have built",
+    "works": {
+      "1": {
+        "title": "Corporate websites",
+        "desc": "Sites responsive for phone and desktop to present businesses, services and brands.",
+        "f": {
+          "1": "Responsive design",
+          "2": "Contact forms",
+          "3": "Basic SEO"
+        }
+      },
+      "2": {
+        "title": "Admin dashboards",
+        "desc": "Panels to visualize indicators and manage an organization's information.",
+        "f": {
+          "1": "Charts",
+          "2": "Reports",
+          "3": "User roles"
+        }
+      },
+      "3": {
+        "title": "Mobile apps",
+        "desc": "Apps with clear interfaces, simple navigation and database connectivity.",
+        "f": {
+          "1": "Android",
+          "2": "Login",
+          "3": "Database"
+        }
+      },
+      "4": {
+        "title": "GPS and maps apps",
+        "desc": "Solutions that locate users or points of interest and show routes on the map.",
+        "f": {
+          "1": "Geolocation",
+          "2": "Routes",
+          "3": "Markers"
+        }
+      },
+      "5": {
+        "title": "Interactive menus",
+        "desc": "Digital menus to explore products by category from any device.",
+        "f": {
+          "1": "Categories",
+          "2": "Images and prices",
+          "3": "QR access"
+        }
+      },
+      "6": {
+        "title": "Record systems",
+        "desc": "Systems to register, query and update data about people, products or activities.",
+        "f": {
+          "1": "Data validation",
+          "2": "Search",
+          "3": "Export"
+        }
+      },
+      "7": {
+        "title": "3D projects",
+        "desc": "Three-dimensional scenes and pieces to visualize ideas, spaces and products.",
+        "f": {
+          "1": "Blender",
+          "2": "Materials",
+          "3": "Rendering"
+        }
+      },
+      "8": {
+        "title": "Object modeling",
+        "desc": "Creation of digital models with care for proportions, detail and final presentation.",
+        "f": {
+          "1": "Modeling",
+          "2": "Textures",
+          "3": "Lighting"
+        }
+      }
+    },
+    "item": {
+      "1": {
+        "title": "Enterprise virtualized network infrastructure",
+        "h": {
+          "1": "7 VMs deployed: DNS/BIND9, Postfix/Dovecot mail server, Apache with SNI, FreePBX VoIP, Zabbix monitoring and Tailscale VPN as subnet router.",
+          "2": "TrueNAS Scale storage with ZFS RAIDZ1 for a home production server.",
+          "3": "Dynamic GPU passthrough of an RTX 5080 to a Windows 11 VM via libvirt hooks on Arch Linux."
+        }
+      },
+      "2": {
+        "title": "Vehicle detection — urban traffic (UAC thesis)",
+        "h": {
+          "1": "Real-time detection system with YOLO and Qwen2.5-VL for multiclass vehicle classification with operational accuracy under real traffic.",
+          "2": "Complete pipeline with OpenCV that generates automated vehicle-flow reports."
+        }
+      },
+      "3": {
+        "title": "Visual classification with multimodal LLM",
+        "h": {
+          "1": "Classification of 27,000+ images with local Qwen2.5-VL-7B over SMB storage on TrueNAS.",
+          "2": "Per-category prompt engineering with semi-supervised quality control."
+        }
+      },
+      "4": {
+        "title": "Generative AI ecosystem and conversational agents",
+        "h": {
+          "1": "Agents and chatbots with local LLMs via LM Studio and Ollama, without dependency on external APIs.",
+          "2": "Image and video generation pipelines with Stable Diffusion and ComfyUI.",
+          "3": "YOLO model trained with a custom dataset to identify fruit varieties."
+        }
+      },
+      "5": {
+        "title": "Immersive virtual and augmented reality environments",
+        "h": {
+          "1": "3D environment modeling in Blender optimized for Meta Quest 3 with 6 degrees of freedom.",
+          "2": "VR experiences in Unity with C#, scene management and controller interaction."
+        }
+      },
+      "6": {
+        "title": "Professional portfolio with third-party integrations",
+        "h": {
+          "1": "Portfolio with Next.js and TypeScript, deployed via CI/CD from GitHub to Vercel.",
+          "2": "Integration with GitHub API, Behance embeds and dynamic certifications via Google Drive API."
+        }
+      }
+    },
+    "repoLoadFailed": "Repositories could not be loaded at this time.",
+    "noPreview": "No preview",
+    "behanceWork": {
+      "1": "Editing — Sports Games Invitation",
+      "2": "Edit with modeling and reflections",
+      "3": "Sunset photo edit",
+      "4": "Gwen Stacy edit",
+      "5": "Personal 3D edit"
+    }
   },
   "certifications": {
     "certifications": "Certifications",
     "loadedFromDrive": "loaded from Google Drive.",
-    "loadFailed": "Failed to load certifications at this time."
+    "loadFailed": "Failed to load certifications at this time.",
+    "noPreview": "No preview",
+    "view": "View",
+    "close": "Close",
+    "loading": "Loading certificate…",
+    "fileCount": "{count, plural, one {# file} other {# files}}",
+    "statusLine": "{total, plural, one {# certification} other {# certifications}} in {cats, plural, one {# category} other {# categories}} — loaded from Google Drive.",
+    "checkFolder": "Certifications could not be loaded right now. Check that the Drive folder is public or review it directly:",
+    "openFolder": "Open folder in Google Drive",
+    "viewCertAria": "Certificate view",
+    "viewFileAria": "View {name}"
   },
   "contact": {
     "sectionTitle": "Contact",
     "availability": "Available for employment and freelance projects",
     "cvDownload": "Download CV",
     "respond": "I respond by email or WhatsApp; for formal opportunities, LinkedIn.",
-    "availableNow": "Available now"
+    "availableNow": "Available now",
+    "email": "Email"
   },
   "nav": {
     "inicio": "Home",

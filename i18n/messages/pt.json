@@ -9,7 +9,32 @@
     "downloadCV": "Baixar CV",
     "contactMe": "Contate-me",
     "github": "GitHub",
-    "linkedin": "LinkedIn"
+    "linkedin": "LinkedIn",
+    "services": {
+      "web": {
+        "title": "Web e dashboards",
+        "text": "Páginas, painéis e sistemas de gestão"
+      },
+      "apps": {
+        "title": "Aplicativos",
+        "text": "Apps Android, com GPS e registros"
+      },
+      "infra": {
+        "title": "Infraestrutura",
+        "text": "Máquinas virtuais, serviços e redes"
+      }
+    },
+    "ficha": {
+      "location": "Localização",
+      "track": "Trajetória",
+      "trackValue": "Criando desde os 15 anos · Freelance e estágios na DTI UAC",
+      "focus": "Foco",
+      "focusValue": "Full stack · Infraestrutura · IA aplicada",
+      "system": "Sistema",
+      "systemValue": "Arch Linux com Omarchy"
+    },
+    "degree": "Bacharel em Engenharia de Sistemas, UAC",
+    "mainTech": "Principais tecnologias"
   },
   "profile": {
     "sectionTitle": "Perfil profissional",
@@ -22,12 +47,108 @@
     "experience": "Experiência",
     "education": "Formação",
     "specialties": "Especialidades",
-    "achievements": "Conquistas destacadas"
+    "achievements": "Conquistas destacadas",
+    "areas": {
+      "fs": {
+        "title": "Desenvolvimento full stack",
+        "text": "Aplicações web e sistemas de gestão, do banco de dados à interface."
+      },
+      "infra": {
+        "title": "Infraestrutura e DevOps",
+        "text": "Virtualização, serviços de rede, containers e automação de processos."
+      },
+      "mobile": {
+        "title": "Aplicativos móveis",
+        "text": "Apps Android com geolocalização e conexão a dados."
+      },
+      "ai": {
+        "title": "IA e visão computacional",
+        "text": "Detecção e classificação de imagens com modelos executados localmente."
+      },
+      "cyber": {
+        "title": "Cibersegurança",
+        "text": "Análise de redes e testes de segurança em ambientes autorizados e de laboratório."
+      },
+      "design": {
+        "title": "Design gráfico e 3D",
+        "text": "Identidade visual, motion graphics, modelagem e ambientes imersivos."
+      }
+    },
+    "achievement": {
+      "1": "Desenvolvimento de sistemas de gestão e e-commerce para clientes locais.",
+      "2": "Criação de aplicativos Android nativos com Kotlin e Java.",
+      "3": "Processamento de mais de 27.000 imagens com Qwen2.5-VL-7B.",
+      "4": "Redução de 40% da carga manual em 8 processos da DTI com automação."
+    },
+    "exp": {
+      "1": {
+        "period": "Out 2025 – Jan 2026",
+        "role": "Estagiário de infraestrutura de TI e automação",
+        "org": "Direção de Tecnologias da Informação — Universidad Andina del Cusco",
+        "h": {
+          "1": "Workflows de automação com n8n e Google Apps Script: 40% menos carga manual em 8 processos administrativos recorrentes.",
+          "2": "Gestão de 5+ serviços com Docker e Nginx como reverse proxy para deploy de aplicações web.",
+          "3": "Integrações entre 4 sistemas institucionais via REST APIs e Node.js com MySQL.",
+          "4": "Relatório técnico com 8 propostas de melhoria tecnológica, com cronogramas e análise de viabilidade."
+        }
+      },
+      "2": {
+        "period": "2022 – 2025",
+        "role": "Desenvolvedor de software independente e consultor creativo",
+        "org": "Freelance — Cusco, Peru",
+        "h": {
+          "1": "10+ sistemas de gestão e e-commerce com Java, Laravel, React e PostgreSQL para clientes locais.",
+          "2": "3+ aplicativos Android nativos com Kotlin, REST APIs e armazenamento SQLite persistente.",
+          "3": "Arquiteturas MVC em 5+ linguagens (Java, PHP, Python, C#, JavaScript) voltadas a manutenção de longo prazo.",
+          "4": "Produção de conteúdo audiovisual comercial com After Effects, Premiere Pro e Photoshop."
+        }
+      }
+    },
+    "edu": {
+      "degree": "Engenharia de Sistemas",
+      "thesis": "Tese: detecção veicular com YOLO e Qwen2.5-VL para análise de tráfego urbano; infraestrutura de 7 VMs com Proxmox VE (DNS, e-mail, web, VoIP e monitoramento)."
+    },
+    "metric": {
+      "1": {
+        "label": "VMs no Proxmox VE",
+        "source": "CV · Infraestrutura virtualizada"
+      },
+      "2": {
+        "label": "imagens classificadas com Qwen2.5-VL",
+        "source": "CV · Classificação visual"
+      },
+      "3": {
+        "label": "menos carga manual em 8 processos (DTI UAC)",
+        "source": "CV · Experiência"
+      },
+      "4": {
+        "label": "sistemas de gestão entregues como freelance",
+        "source": "CV · Experiência"
+      }
+    }
   },
   "skills": {
     "sectionTitle": "Habilidades",
     "subtitle": "Desenvolvimento, design gráfico e cibersegurança. Os sistemas operativos têm link para o site oficial.",
-    "operatingSystems": "Sistemas operacionais"
+    "operatingSystems": "Sistemas operacionais",
+    "cats": {
+      "lenguajes": "Linguagens",
+      "frontend": "Frontend",
+      "backend": "Backend e bancos de dados",
+      "mobile": "Aplicativos móveis",
+      "tools": "Ferramentas de desenvolvimento",
+      "design": "Design gráfico e 3D",
+      "cyber": "Cibersegurança e pentest"
+    },
+    "use": {
+      "mainDesktop": "Desktop principal",
+      "servers": "Servidores",
+      "development": "Desenvolvimento",
+      "pentesting": "Pentest",
+      "desktop": "Desktop",
+      "office": "Escritório e design",
+      "mobile": "Móveis"
+    }
   },
   "projects": {
     "title": "Projetos",
@@ -43,19 +164,160 @@
     "web": "Web",
     "apps": "Apps",
     "systems": "Sistemas",
-    "design3D": "3D e design"
+    "design3D": "3D e design",
+    "solutionsTitle": "Soluções que construí",
+    "works": {
+      "1": {
+        "title": "Sites corporativos",
+        "desc": "Sites adaptáveis a celular e computador para apresentar negócios, serviços e marcas.",
+        "f": {
+          "1": "Design responsivo",
+          "2": "Formulários de contato",
+          "3": "SEO básico"
+        }
+      },
+      "2": {
+        "title": "Dashboards administrativos",
+        "desc": "Painéis para visualizar indicadores e gestionar informações de uma organização.",
+        "f": {
+          "1": "Gráficos",
+          "2": "Relatórios",
+          "3": "Funções de usuário"
+        }
+      },
+      "3": {
+        "title": "Aplicativos móveis",
+        "desc": "Apps com interfaces claras, navegação simples e conexão com banco de dados.",
+        "f": {
+          "1": "Android",
+          "2": "Login",
+          "3": "Banco de dados"
+        }
+      },
+      "4": {
+        "title": "Apps com GPS e mapas",
+        "desc": "Soluções que localizam usuários ou pontos de interesse e mostram rotas no mapa.",
+        "f": {
+          "1": "Geolocalização",
+          "2": "Rotas",
+          "3": "Marcadores"
+        }
+      },
+      "5": {
+        "title": "Menus interativos",
+        "desc": "Cartas digitais para explorar produtos por categoria em qualquer dispositivo.",
+        "f": {
+          "1": "Categorias",
+          "2": "Imagens e preços",
+          "3": "Acesso por QR"
+        }
+      },
+      "6": {
+        "title": "Sistemas de registro",
+        "desc": "Sistemas para registrar, consultar e atualizar dados de pessoas, produtos ou atividades.",
+        "f": {
+          "1": "Validação de dados",
+          "2": "Busca",
+          "3": "Exportação"
+        }
+      },
+      "7": {
+        "title": "Projetos 3D",
+        "desc": "Cenas e peças tridimensionais para visualizar ideias, espaços e produtos.",
+        "f": {
+          "1": "Blender",
+          "2": "Materiais",
+          "3": "Renderização"
+        }
+      },
+      "8": {
+        "title": "Modelagem de objetos",
+        "desc": "Criação de modelos digitais com cuidado em proporções, detalhe e apresentação final.",
+        "f": {
+          "1": "Modelagem",
+          "2": "Texturas",
+          "3": "Iluminação"
+        }
+      }
+    },
+    "item": {
+      "1": {
+        "title": "Infraestrutura de rede virtualizada empresarial",
+        "h": {
+          "1": "7 VMs implantadas: DNS/BIND9, servidor de e-mail Postfix/Dovecot, Apache com SNI, VoIP FreePBX, monitoramento Zabbix e VPN Tailscale como subnet router.",
+          "2": "Armazenamento TrueNAS Scale com ZFS RAIDZ1 para servidor de produção em casa.",
+          "3": "Passthrough dinâmico de GPU RTX 5080 para VM Windows 11 via hooks do libvirt no Arch Linux."
+        }
+      },
+      "2": {
+        "title": "Detecção veicular — tráfego urbano (tese UAC)",
+        "h": {
+          "1": "Sistema de detecção em tempo real com YOLO e Qwen2.5-VL para classificação multiclasse de veículos com precisão operativa sob tráfego real.",
+          "2": "Pipeline completo com OpenCV que gera relatórios automatizados de fluxo veicular."
+        }
+      },
+      "3": {
+        "title": "Classificação visual com LLM multimodal",
+        "h": {
+          "1": "Classificação de 27.000+ imagens com Qwen2.5-VL-7B local sobre armazenamento SMB no TrueNAS.",
+          "2": "Engenharia de prompts por categoria com controle de qualidade semissupervisionado."
+        }
+      },
+      "4": {
+        "title": "Ecossistema de IA generativa e agentes conversacionais",
+        "h": {
+          "1": "Agentes e chatbots com LLMs locais via LM Studio e Ollama, sem dependência de APIs externas.",
+          "2": "Pipelines de geração de imagem e vídeo com Stable Diffusion e ComfyUI.",
+          "3": "Modelo YOLO treinado com dataset próprio para identificação de variedades de fruta."
+        }
+      },
+      "5": {
+        "title": "Ambientes imersivos de realidade virtual e aumentada",
+        "h": {
+          "1": "Modelagem de ambientes 3D no Blender otimizados para Meta Quest 3 com 6 graus de liberdade.",
+          "2": "Experiências VR em Unity com C#, gestão de cenas e interação com controladores."
+        }
+      },
+      "6": {
+        "title": "Portfólio profissional com integrações de terceiros",
+        "h": {
+          "1": "Portfólio com Next.js e TypeScript, implantado via CI/CD de GitHub para Vercel.",
+          "2": "Integração com GitHub API, embeds do Behance e certificações dinâmicas via Google Drive API."
+        }
+      }
+    },
+    "repoLoadFailed": "Não foi possível carregar os repositórios neste momento.",
+    "noPreview": "Sem visualização prévia",
+    "behanceWork": {
+      "1": "Edição — Convite Jogos Desportivos",
+      "2": "Edit com modelagem e reflexos",
+      "3": "Edit fotográfico pôr do sol",
+      "4": "Edit Gwen Stacy",
+      "5": "Edit 3D pessoal"
+    }
   },
   "certifications": {
     "certifications": "Certificações",
     "loadedFromDrive": "carregados do Google Drive.",
-    "loadFailed": "Não foi possível carregar as certificações neste momento."
+    "loadFailed": "Não foi possível carregar as certificações neste momento.",
+    "noPreview": "Sem vista",
+    "view": "Ver",
+    "close": "Fechar",
+    "loading": "Carregando certificado…",
+    "fileCount": "{count, plural, one {# arquivo} other {# arquivos}}",
+    "statusLine": "{total, plural, one {# certificação} other {# certificações}} em {cats, plural, one {# categoria} other {# categorias}} — carregadas do Google Drive.",
+    "checkFolder": "Não foi possível carregar as certificações neste momento. Verifique se a pasta do Drive é pública ou acesse diretamente:",
+    "openFolder": "Abrir pasta no Google Drive",
+    "viewCertAria": "Visualização do certificado",
+    "viewFileAria": "Ver {name}"
   },
   "contact": {
     "sectionTitle": "Contato",
     "availability": "Disponível para emprego e projetos freelance",
     "cvDownload": "Baixar CV",
     "respond": "Respondo por e-mail ou WhatsApp; para oportunidades formais, LinkedIn.",
-    "availableNow": "Disponível agora"
+    "availableNow": "Disponível agora",
+    "email": "E-mail"
   },
   "nav": {
     "inicio": "Início",

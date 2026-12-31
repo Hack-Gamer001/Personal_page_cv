@@ -18,7 +18,12 @@ export interface DriveCategory {
   files: DriveFile[];
 }
 
-const FOLDER_ID = process.env["NEXT_PUBLIC_DRIVE_FOLDER_ID"] ?? "";
+// El ID de la carpeta pública no es secreto (se muestra en el propio sitio como
+// enlace a Drive). Se usa como respaldo para que las certificaciones funcionen
+// aunque la variable de entorno falte en Vercel; NEXT_PUBLIC_DRIVE_FOLDER_ID
+// tiene prioridad si está definida.
+const FOLDER_ID =
+  process.env["NEXT_PUBLIC_DRIVE_FOLDER_ID"] || "1DoR0cgFRpsaf3S7hTnFIh7jFDlymJSks";
 
 function getApiKey(): string | undefined {
   return process.env["GOOGLE_API_KEY"] ?? process.env["NEXT_PUBLIC_GOOGLE_API_KEY"];
@@ -41,6 +46,8 @@ async function fetchFolderContents(folderId: string, apiKey: string): Promise<Dr
 export async function getDriveCategories(): Promise<DriveCategory[]> {
   const apiKey = getApiKey();
   if (!apiKey || !FOLDER_ID) {
+    // Log diagnóstico intencional: aparece en los logs de build/runtime de Vercel
+    // eslint-disable-next-line no-console
     console.warn(
       `[drive] Sin credenciales: GOOGLE_API_KEY/NEXT_PUBLIC_GOOGLE_API_KEY=${apiKey ? "ok" : "FALTA"}, NEXT_PUBLIC_DRIVE_FOLDER_ID=${FOLDER_ID ? "ok" : "FALTA"}. Verifica las variables de entorno en Vercel.`
     );
@@ -73,6 +80,7 @@ export async function getDriveCategories(): Promise<DriveCategory[]> {
     return categories;
   } catch (error) {
     // El log aparece en Vercel (build/runtime) para diagnosticar fallos reales de la API
+    // eslint-disable-next-line no-console
     console.error("[drive] Error al cargar certificaciones desde Google Drive:", error);
     return [];
   }

@@ -9,7 +9,32 @@
     "downloadCV": "CVをダウンロード",
     "contactMe": "お問い合わせ",
     "github": "GitHub",
-    "linkedin": "LinkedIn"
+    "linkedin": "LinkedIn",
+    "services": {
+      "web": {
+        "title": "Webとダッシュボード",
+        "text": "ページ、ダッシュボード、管理システム"
+      },
+      "apps": {
+        "title": "アプリケーション",
+        "text": "GPSと記録対応のAndroidアプリ"
+      },
+      "infra": {
+        "title": "インフラ",
+        "text": "仮想マシン、サービス、ネットワーク"
+      }
+    },
+    "ficha": {
+      "location": "所在地",
+      "track": "経歴",
+      "trackValue": "15歳から制作 · フリーランスとDTI UACでの実務",
+      "focus": "方向性",
+      "focusValue": "フルスタック・インフラ・応用AI",
+      "system": "システム",
+      "systemValue": "Arch Linux + Omarchy"
+    },
+    "degree": "システム工学学士（UAC）",
+    "mainTech": "主な技術"
   },
   "profile": {
     "sectionTitle": "プロファイル",
@@ -22,12 +47,108 @@
     "experience": "実務経験",
     "education": "学歴",
     "specialties": "専門分野",
-    "achievements": "主な実績"
+    "achievements": "主な実績",
+    "areas": {
+      "fs": {
+        "title": "フルスタック開発",
+        "text": "データベースからUIまで、Webアプリと管理システム。"
+      },
+      "infra": {
+        "title": "インフラとDevOps",
+        "text": "仮想化、ネットワークサービス、コンテナ、業務自動化。"
+      },
+      "mobile": {
+        "title": "モバイルアプリ",
+        "text": "位置情報とデータ接続対応のAndroidアプリ。"
+      },
+      "ai": {
+        "title": "AIとコンピュータビジョン",
+        "text": "ローカル実行モデルによる画像検出・分類。"
+      },
+      "cyber": {
+        "title": "サイバーセキュリティ",
+        "text": "許可された環境およびラボでのネットワーク分析とセキュリティテスト。"
+      },
+      "design": {
+        "title": "グラフィックデザインと3D",
+        "text": "ビジュアルアイデンティティ、モーショングラフィックス、モデリング、没入型環境。"
+      }
+    },
+    "achievement": {
+      "1": "地元クライアント向けの管理システムとEC開発。",
+      "2": "KotlinとJavaによるネイティブAndroidアプリ開発。",
+      "3": "Qwen2.5-VL-7Bで27,000枚以上の画像を処理。",
+      "4": "自動化によりDTIの8プロセスの手作業を40%削減。"
+    },
+    "exp": {
+      "1": {
+        "period": "2025年10月〜2026年1月",
+        "role": "ITインフラ・自動化実務生",
+        "org": "情報技術部 — Universidad Andina del Cusco",
+        "h": {
+          "1": "n8nとGoogle Apps Scriptによる自動化：定型的な管理業務8プロセスの手作業を40%削減。",
+          "2": "DockerとNginx（リバースプロキシ）で5以上のサービスを管理し、Webアプリをデプロイ。",
+          "3": "REST APIとNode.js + MySQLで4つの組織システムを統合。",
+          "4": "技術レポート：8つの技術改善提案（スケジュールと実現性分析付き）。"
+        }
+      },
+      "2": {
+        "period": "2022 – 2025",
+        "role": "独立ソフトウェア開発者・クリエイティブコンサル",
+        "org": "フリーランス — ペルー、クスコ",
+        "h": {
+          "1": "Java・Laravel・React・PostgreSQLで地元クライアント向け10以上の管理システムとECを構築。",
+          "2": "Kotlin・REST API・SQLite永続ストレージによるネイティブAndroidアプリ3つ以上。",
+          "3": "5以上の言語（Java・PHP・Python・C#・JavaScript）での長期保守を見据えたMVCアーキテクチャ。",
+          "4": "After Effects・Premiere Pro・Photoshopによる商用動画・ビジュアル制作。"
+        }
+      }
+    },
+    "edu": {
+      "degree": "システム工学",
+      "thesis": "卒業研究：YOLOとQwen2.5-VLによる都市交通の車両検出；Proxmox VE上の7 VM基盤（DNS・メール・Web・VoIP・監視）。"
+    },
+    "metric": {
+      "1": {
+        "label": "Proxmox VE上のVM",
+        "source": "履歴書 · 仮想化インフラ"
+      },
+      "2": {
+        "label": "Qwen2.5-VLで分類した画像",
+        "source": "履歴書 · 視覚分類"
+      },
+      "3": {
+        "label": "8プロセスの手作業削減（DTI UAC）",
+        "source": "履歴書 · 経験"
+      },
+      "4": {
+        "label": "フリーランスとして納品した管理システム",
+        "source": "履歴書 · 経験"
+      }
+    }
   },
   "skills": {
     "sectionTitle": "スキル",
     "subtitle": "開発、グラフィックデザイン、サイバーセキュリティ。各OSは公式サイトへリンクします。",
-    "operatingSystems": "オペレーティングシステム"
+    "operatingSystems": "オペレーティングシステム",
+    "cats": {
+      "lenguajes": "言語",
+      "frontend": "フロントエンド",
+      "backend": "バックエンドとデータベース",
+      "mobile": "モバイルアプリ",
+      "tools": "開発ツール",
+      "design": "グラフィックデザインと3D",
+      "cyber": "サイバーセキュリティとペネトレーションテスト"
+    },
+    "use": {
+      "mainDesktop": "メインデスクトップ",
+      "servers": "サーバー",
+      "development": "開発",
+      "pentesting": "ペネトレーションテスト",
+      "desktop": "デスクトップ",
+      "office": "オフィス・デザイン",
+      "mobile": "モバイル"
+    }
   },
   "projects": {
     "title": "プロジェクト",
@@ -43,19 +164,160 @@
     "web": "Web",
     "apps": "アプリ",
     "systems": "システム",
-    "design3D": "3D・デザイン"
+    "design3D": "3D・デザイン",
+    "solutionsTitle": "私が構築したソリューション",
+    "works": {
+      "1": {
+        "title": "コーポレートサイト",
+        "desc": "スマホとPCに対応し、ビジネス・サービス・ブランドを紹介するサイト。",
+        "f": {
+          "1": "レスポンシブデザイン",
+          "2": "お問い合わせフォーム",
+          "3": "基本SEO"
+        }
+      },
+      "2": {
+        "title": "管理ダッシュボード",
+        "desc": "指標の可視化と組織情報の管理を行うダッシュボード。",
+        "f": {
+          "1": "グラフ",
+          "2": "レポート",
+          "3": "ユーザーロール"
+        }
+      },
+      "3": {
+        "title": "モバイルアプリ",
+        "desc": "わかりやすいUI、シンプルなナビゲーション、DB接続を備えたアプリ。",
+        "f": {
+          "1": "Android",
+          "2": "ログイン",
+          "3": "データベース"
+        }
+      },
+      "4": {
+        "title": "GPS・マップアプリ",
+        "desc": "ユーザーや施設を特定し、地図上にルートを表示するソリューション。",
+        "f": {
+          "1": "位置情報",
+          "2": "ルート",
+          "3": "マーカー"
+        }
+      },
+      "5": {
+        "title": "インタラクティブメニュー",
+        "desc": "どの端末からでもカテゴリ別に商品を見られるデジタルメニュー。",
+        "f": {
+          "1": "カテゴリ",
+          "2": "画像と価格",
+          "3": "QRアクセス"
+        }
+      },
+      "6": {
+        "title": "記録システム",
+        "desc": "人物・商品・活動のデータを登録・検索・更新するシステム。",
+        "f": {
+          "1": "データ検証",
+          "2": "検索",
+          "3": "エクスポート"
+        }
+      },
+      "7": {
+        "title": "3Dプロジェクト",
+        "desc": "アイデア・空間・製品を可視化する3Dシーンとモデル。",
+        "f": {
+          "1": "Blender",
+          "2": "マテリアル",
+          "3": "レンダリング"
+        }
+      },
+      "8": {
+        "title": "オブジェクトモデリング",
+        "desc": "比率・ディテール・見せ所にこだわったデジタルモデルの制作。",
+        "f": {
+          "1": "モデリング",
+          "2": "テクスチャ",
+          "3": "ライティング"
+        }
+      }
+    },
+    "item": {
+      "1": {
+        "title": "企業向け仮想化ネットワークインフラ",
+        "h": {
+          "1": "7台のVMを構築：DNS/BIND9、Postfix/Dovecotメールサーバー、SNI付きApache、FreePBX VoIP、Zabbix監視、サブネットルーターとしてのTailscale VPN。",
+          "2": "ホーム本番サーバー用のTrueNAS Scaleストレージ（ZFS RAIDZ1）。",
+          "3": "Arch Linux上でlibvirtフックを使いRTX 5080をWindows 11 VMへ動的パススルー。"
+        }
+      },
+      "2": {
+        "title": "車両検出 — 都市交通（UAC卒業研究）",
+        "h": {
+          "1": "YOLOとQwen2.5-VLによるリアルタイム検出システム。実交通下で多クラス車両分類を実用精度で実行。",
+          "2": "OpenCVによる全パイプラインで交通流レポートを自動生成。"
+        }
+      },
+      "3": {
+        "title": "マルチモーダルLLMによる視覚分類",
+        "h": {
+          "1": "TrueNASのSMBストレージ上でローカルQwen2.5-VL-7Bにより27,000枚以上を分類。",
+          "2": "カテゴリ別のプロンプトエンジニアリングと半教師あり品質管理。"
+        }
+      },
+      "4": {
+        "title": "生成AIエコシステムと会話エージェント",
+        "h": {
+          "1": "LM StudioとOllamaによるローカルLLMでエージェントとチャットボット。外部API依存なし。",
+          "2": "Stable DiffusionとComfyUIによる画像・動画生成パイプライン。",
+          "3": "自作データセットで学習したYOLOモデルで果物の品種を識別。"
+        }
+      },
+      "5": {
+        "title": "没入型VR・AR環境",
+        "h": {
+          "1": "Blenderで6自由度のMeta Quest 3に最適化した3D環境をモデリング。",
+          "2": "UnityとC#によるVR体験。シーン管理とコントローラー操作。"
+        }
+      },
+      "6": {
+        "title": "サードパーティ統合付きプロフェッショナルポートフォリオ",
+        "h": {
+          "1": "Next.jsとTypeScriptのポートフォリオ。GitHubからCI/CDでVercelへデプロイ。",
+          "2": "GitHub API、Behance埋め込み、Google Drive APIによる動的な資格情報の統合。"
+        }
+      }
+    },
+    "repoLoadFailed": "現在、リポジトリを読み込めません。",
+    "noPreview": "プレビューなし",
+    "behanceWork": {
+      "1": "エディット — スポーツ大会の招待状",
+      "2": "モデリングと反射のエディット",
+      "3": "夕焼けの写真エディット",
+      "4": "グウェン・ステイシーのエディット",
+      "5": "个人的な3Dエディット"
+    }
   },
   "certifications": {
     "certifications": "認証・資格",
     "loadedFromDrive": "Google Driveから読み込み済み。",
-    "loadFailed": "現在、認証情報を読み込めません。"
+    "loadFailed": "現在、認証情報を読み込めません。",
+    "noPreview": "サムネイルなし",
+    "view": "表示",
+    "close": "閉じる",
+    "loading": "証明書を読み込み中…",
+    "fileCount": "{count}件",
+    "statusLine": "Google Driveから認証 {total} 件（{cats} カテゴリ）を読み込み済み。",
+    "checkFolder": "現在、証明書を読み込めません。Driveフォルダが公開されているか確認するか、直接ご確認ください：",
+    "openFolder": "Google Driveでフォルダを開く",
+    "viewCertAria": "証明書ビュー",
+    "viewFileAria": "{name} を表示"
   },
   "contact": {
     "sectionTitle": "お問い合わせ",
     "availability": "雇用およびフリーランス案件に対応可能",
     "cvDownload": "CVをダウンロード",
     "respond": "メールまたはWhatsAppで対応します。正式な求人はLinkedInまで。",
-    "availableNow": "現在対応可能"
+    "availableNow": "現在対応可能",
+    "email": "メール"
   },
   "nav": {
     "inicio": "ホーム",
