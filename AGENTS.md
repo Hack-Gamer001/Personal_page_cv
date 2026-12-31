@@ -48,6 +48,14 @@ npm start                    # http://localhost:3000 (no dejar en segundo plano)
 - 2026-12-26: añadidas `.opencode/instructions/design.md` (reglas anti-slop siempre activas) y `.opencode/opencode.json` (`instructions`).
 - 2026-12-26: **Rediseño completo ejecutado y verificado.** Tema oscuro profesional "ficha técnica de un sistema" (paper `#F8FAFC`, ink `#0F172A`, brand slate `#334155`), display Bricolage Grotesque + cuerpo Inter. Single-page con 6 anclas (`#inicio`, `#perfil`, `#habilidades`, `#proyectos`, `#certificaciones`, `#contacto`), todo server-rendered; único componente cliente: `components/Portfolio.tsx` (menú móvil). GitHub y Drive fetch server-side con revalidate y fallback estático (`app/lib/github.ts`, `app/lib/drive.ts`). Métricas reales del CV con fuente declarada en `app/lib/content.ts`. Eliminados gsap, @splinetool/*, @tailwindcss/postcss y los componentes muertos (Home, SplitText, SplineViewer, SplineTarjeta1, types). Documentación completa en `docs/rediseno/` (00-auditoría, 01-diseno, 02-informe, 03-auditoria-final + 22 capturas). Auditoría AntiSlopUI final: **PASS 0 P0 / 0 HIGH**; type-check, lint y build verdes; 0 errores de consola en 360/768/1440 px.
 
+## Acceso a Vercel (para agentes)
+
+- Token de Vercel guardado en `~/.vercel-token` (fuera del repo; NUNCA commitear el valor). Scope: limitado al proyecto.
+- Uso: `Authorization: Bearer $(cat ~/.vercel-token)` contra `https://api.vercel.com`, o `VERCEL_TOKEN=$(cat ~/.vercel-token) npx vercel ...`.
+- Equipo: `team_As7UIN9D1ueLromQMWcfKKbM` (slug `hack-gamer001s-projects`). Proyecto: `personal-page-cv`.
+- Endpoints útiles: env vars `GET/POST/DELETE /v10/projects/personal-page-cv/env?teamId=...` (los valores `sensitive` no se pueden leer, solo reemplazar); logs de build `GET /v3/deployments/{dpl_id}/events?teamId=...` (el texto viene en el campo `text`); deployments `GET /v6/deployments?teamId=...&limit=N`.
+- 2026-12-31: causa raíz de certificaciones vacías en Vercel = `GOOGLE_API_KEY` inválida (HTTP 401 en el build). Reemplazada vía API por la clave verificada de `.env.local`; `NEXT_PUBLIC_DRIVE_FOLDER_ID` también reescrita con los 3 scopes.
+
 ## Pendientes
 
 - ~~Ejecutar el rediseño completo~~ ✅ Hecho 2026-12-26 (ver `docs/rediseno/02-informe.md`).
