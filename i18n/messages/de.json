@@ -1,6 +1,6 @@
 {
   "hero": {
-    "available": "Für Beschäftigung und Freelancer-Projekte verfügbar",
+    "available": "Verfügbar für Anstellung und Freelance-Projekte",
     "name": "Wilbert Junior",
     "surname": "Cárdenas Alejo",
     "role": "Full-Stack-Entwickler und Infrastruktur",
@@ -13,8 +13,8 @@
   },
   "profile": {
     "sectionTitle": "Professionelles Profil",
-    "heroTitle": "Bachelor of Science in Systems Engineering: software, infrastructure and IA.",
-    "heroP1": "Ich begann im Alter von 15 Jahren mit der Erstellung von Technologie, mit kleinen Aufträgen von selbst. Seitdem habe ich Tools und Erfahrung hinzugefügt und entwickle seit über 6 Jahren Projekte und Dienstleistungen, zu denen meine vorprofessional Praktika an der UAC gehören.",
+    "heroTitle": "Bachelor der Systemtechnik: Software, Infrastruktur und KI.",
+    "heroP1": "Ich habe mit 15 Jahren damit begonnen, mit kleinen eigenen Auftragen erste technische Projekte umzusetzen. Seitdem habe ich kontinuierlich Werkzeuge und Erfahrung gesammelt und entwickle seit über sechs Jahren Projekte und Dienstleistungen, ergänzt um meine vorberuflichen Praktika an der DTI der UAC.",
     "heroP2": "Ich entwickle Webseiten, Dashboards, Mobile-Anwendungen und Verwaltungssysteme und konfiguriere die Infrastruktur, in der sie laufen: Virtuelle Maschinen, Container und Netzwerkdienste. Ich automatisiere Prozesse, wende KI auf Bilder an und bilde mich weiter in Cybersicherheit.",
     "heroP3": "Ich ergänze den technischen Teil mit Grafikdesign und 3D-Modellierung, damit jede Lösung gut funktioniert und auch gut aussieht. Ich stehe für Job-Möglichkeiten und Freelancer-Projekte zur Verfügung.",
     "viewProjects": "Projekte anzeigen",
@@ -27,14 +27,14 @@
   "skills": {
     "sectionTitle": "Fähigkeiten",
     "subtitle": "Entwicklung, Grafikdesign und Cybersicherheit. Betriebssysteme verlinken auf ihre offizielle Website.",
-    "operatingSysteme": "Betriebssysteme"
+    "operatingSystems": "Betriebssysteme"
   },
   "projects": {
     "title": "Projekte",
     "subtitle": "Webseiten, Anwendungen, Systeme, Infrastruktur, angewandte KI und 3D-Design.",
     "viewCode": "Code",
     "viewSite": "Website anzeigen",
-    "private": "Privaten",
+    "private": "Privat",
     "github": "GitHub-Repository",
     "viewProfile": "Profil anzeigen",
     "behance": "Design auf Behance",
@@ -52,9 +52,25 @@
   },
   "contact": {
     "sectionTitle": "Kontakt",
-    "availability": "Für Beschäftigung und Freelancer-Projekte verfügbar",
+    "availability": "Verfügbar für Anstellung und Freelance-Projekte",
     "cvDownload": "CV herunterladen",
-    "respond": "Ich antworte per E-Mail oder WhatsApp; für formelle Gelegenheiten, LinkedIn.",
+    "respond": "Ich antworte per E-Mail oder WhatsApp; für formelle Anfragen über LinkedIn.",
     "availableNow": "Jetzt verfügbar"
+  },
+  "nav": {
+    "inicio": "Start",
+    "perfil": "Profil",
+    "habilidades": "Fähigkeiten",
+    "proyectos": "Projekte",
+    "certificaciones": "Zertifikate",
+    "contacto": "Kontakt",
+    "irInicio": "Zum Start",
+    "navPrincipal": "Hauptnavigation",
+    "abrirMenu": "Menü öffnen",
+    "cerrarMenu": "Menü schließen",
+    "navMovil": "Mobile-Navigation"
+  },
+  "common": {
+    "saltarContenido": "Zum Inhalt springen"
   }
 }

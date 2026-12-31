@@ -26,7 +26,7 @@
   },
   "skills": {
     "sectionTitle": "Habilidades",
-    "subtitle": "Desenvolvimento, design gráfico e cibersegurança. Os sistemas operacionais linkam ao seu site oficial.",
+    "subtitle": "Desenvolvimento, design gráfico e cibersegurança. Os sistemas operativos têm link para o site oficial.",
     "operatingSystems": "Sistemas operacionais"
   },
   "projects": {
@@ -56,5 +56,21 @@
     "cvDownload": "Baixar CV",
     "respond": "Respondo por e-mail ou WhatsApp; para oportunidades formais, LinkedIn.",
     "availableNow": "Disponível agora"
+  },
+  "nav": {
+    "inicio": "Início",
+    "perfil": "Perfil",
+    "habilidades": "Habilidades",
+    "proyectos": "Projetos",
+    "certificaciones": "Certificações",
+    "contacto": "Contato",
+    "irInicio": "Ir para o início",
+    "navPrincipal": "Navegação principal",
+    "abrirMenu": "Abrir menu",
+    "cerrarMenu": "Fechar menu",
+    "navMovil": "Navegação móvel"
+  },
+  "common": {
+    "saltarContenido": "Pular para o conteúdo"
   }
 }

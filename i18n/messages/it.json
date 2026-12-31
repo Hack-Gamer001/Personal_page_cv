@@ -46,9 +46,9 @@
     "design3D": "Design 3D"
   },
   "certifications": {
-    "certificazioni": "Certificazioni",
     "loadedFromDrive": "caricati da Google Drive.",
-    "loadFailed": "Impossibile caricare le certificazioni al momento."
+    "loadFailed": "Impossibile caricare le certificazioni al momento.",
+    "certifications": "Certificazioni"
   },
   "contact": {
     "sectionTitle": "Contatto",
@@ -56,5 +56,21 @@
     "cvDownload": "Scarica CV",
     "respond": "Rispondo via e-mail o WhatsApp; per opportunità formali, LinkedIn.",
     "availableNow": "Disponibile adesso"
+  },
+  "nav": {
+    "inicio": "Home",
+    "perfil": "Profilo",
+    "habilidades": "Competenze",
+    "proyectos": "Progetti",
+    "certificaciones": "Certificazioni",
+    "contacto": "Contatti",
+    "irInicio": "Vai alla home",
+    "navPrincipal": "Navigazione principale",
+    "abrirMenu": "Apri menu",
+    "cerrarMenu": "Chiudi menu",
+    "navMovil": "Navigazione mobile"
+  },
+  "common": {
+    "saltarContenido": "Vai al contenuto"
   }
 }

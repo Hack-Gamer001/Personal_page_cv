@@ -1,0 +1,76 @@
+{
+  "hero": {
+    "available": "可受雇及承接自由职业项目",
+    "name": "Wilbert Junior",
+    "surname": "Cárdenas Alejo",
+    "role": "全栈开发与基础设施工程师",
+    "description": "我构建网站、应用程序和管理系统，并配置它们运行所在的服务器。帮助企业与机构梳理并自动化工作流程。",
+    "viewProjects": "查看项目",
+    "downloadCV": "下载简历",
+    "contactMe": "联系我",
+    "github": "GitHub",
+    "linkedin": "LinkedIn"
+  },
+  "profile": {
+    "sectionTitle": "职业简介",
+    "heroTitle": "系统工程学士：软件、基础设施与人工智能。",
+    "heroP1": "我从15岁开始用技术做小项目。此后不断积累工具和经验，至今已超过6年，从事项目和服务开发，并在UAC的DTI完成毕业前实习。",
+    "heroP2": "我开发网站、仪表板、移动应用和管理系统，并配置其运行所需的基础设施：虚拟机、容器和网络服务。我也做流程自动化、将人工智能应用于图像，并持续学习网络安全。",
+    "heroP3": "我用平面设计和3D建模补充技术部分，让每个解决方案既好用又美观。欢迎工作机会和自由职业项目。",
+    "viewProjects": "查看项目",
+    "contactMe": "联系我",
+    "experience": "工作经验",
+    "education": "教育背景",
+    "specialties": "专业领域",
+    "achievements": "主要成就"
+  },
+  "skills": {
+    "sectionTitle": "技能",
+    "subtitle": "开发、平面设计与网络安全。操作系统链接至其官方网站。",
+    "operatingSystems": "操作系统"
+  },
+  "projects": {
+    "title": "项目",
+    "subtitle": "网站、应用程序、系统、基础设施、应用人工智能与3D设计。",
+    "viewCode": "代码",
+    "viewSite": "查看网站",
+    "private": "私有",
+    "github": "GitHub 仓库",
+    "viewProfile": "查看主页",
+    "behance": "Behance 设计",
+    "viewPortfolio": "查看作品集",
+    "all": "全部",
+    "web": "网站",
+    "apps": "应用",
+    "systems": "系统",
+    "design3D": "3D与设计"
+  },
+  "certifications": {
+    "certifications": "证书",
+    "loadedFromDrive": "已从 Google Drive 加载。",
+    "loadFailed": "当前无法加载证书。"
+  },
+  "contact": {
+    "sectionTitle": "联系方式",
+    "availability": "可受雇及承接自由职业项目",
+    "cvDownload": "下载简历",
+    "respond": "通过邮件或 WhatsApp 回复；正式职位请通过 LinkedIn。",
+    "availableNow": "目前可接手"
+  },
+  "nav": {
+    "inicio": "首页",
+    "perfil": "简介",
+    "habilidades": "技能",
+    "proyectos": "项目",
+    "certificaciones": "认证",
+    "contacto": "联系",
+    "irInicio": "回到首页",
+    "navPrincipal": "主导航",
+    "abrirMenu": "打开菜单",
+    "cerrarMenu": "关闭菜单",
+    "navMovil": "移动导航"
+  },
+  "common": {
+    "saltarContenido": "跳到内容"
+  }
+}

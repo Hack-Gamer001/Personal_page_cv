@@ -56,5 +56,21 @@
     "cvDownload": "Descargar CV",
     "respond": "Respondo por correo o WhatsApp; para oportunidades formales, LinkedIn.",
     "availableNow": "Disponible ahora"
+  },
+  "nav": {
+    "inicio": "Inicio",
+    "perfil": "Perfil",
+    "habilidades": "Habilidades",
+    "proyectos": "Proyectos",
+    "certificaciones": "Certificaciones",
+    "contacto": "Contacto",
+    "irInicio": "Ir al inicio",
+    "navPrincipal": "Navegación principal",
+    "abrirMenu": "Abrir menú",
+    "cerrarMenu": "Cerrar menú",
+    "navMovil": "Navegación móvil"
+  },
+  "common": {
+    "saltarContenido": "Saltar al contenido"
   }
 }

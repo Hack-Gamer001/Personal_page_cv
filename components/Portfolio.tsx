@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useTranslations } from "next-intl";
 import { Award, FolderGit2, Github, Home, Linkedin, Mail, Menu, User, Wrench, X } from "lucide-react";
 
 import Hero from "@/app/sections/Hero";
@@ -13,13 +14,14 @@ import { LINKS } from "@/app/lib/content";
 import type { GithubRepo } from "@/app/lib/github";
 import type { DriveCategory } from "@/app/lib/drive";
 
+// Los id coinciden con las claves del namespace "nav" en los mensajes
 const TABS = [
-  { id: "inicio", label: "Inicio", icon: Home },
-  { id: "perfil", label: "Perfil", icon: User },
-  { id: "habilidades", label: "Habilidades", icon: Wrench },
-  { id: "proyectos", label: "Proyectos", icon: FolderGit2 },
-  { id: "certificaciones", label: "Certificaciones", icon: Award },
-  { id: "contacto", label: "Contacto", icon: Mail },
+  { id: "inicio", icon: Home },
+  { id: "perfil", icon: User },
+  { id: "habilidades", icon: Wrench },
+  { id: "proyectos", icon: FolderGit2 },
+  { id: "certificaciones", icon: Award },
+  { id: "contacto", icon: Mail },
 ] as const;
 
 type TabId = (typeof TABS)[number]["id"];
@@ -33,6 +35,7 @@ interface PortfolioProps {
 
 /** Navegación por pestañas sincronizada con la dirección (#seccion). */
 export default function Portfolio({ repos, categories, totalCerts, folderUrl }: PortfolioProps) {
+  const t = useTranslations("nav");
   const [activeTab, setActiveTab] = useState<TabId>("inicio");
   const [menuOpen, setMenuOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
@@ -75,7 +78,7 @@ export default function Portfolio({ repos, categories, totalCerts, folderUrl }: 
   };
 
   const links = (mobile: boolean) =>
-    TABS.map(({ id, label, icon: Icon }) => {
+    TABS.map(({ id, icon: Icon }) => {
       const active = activeTab === id;
       return (
         <a
@@ -88,7 +91,7 @@ export default function Portfolio({ repos, categories, totalCerts, folderUrl }: 
           } ${active ? "bg-brand/15 text-accent" : "text-muted hover:bg-raised hover:text-ink"}`}
         >
           <Icon className="h-4 w-4" aria-hidden="true" />
-          {label}
+          {t(id)}
         </a>
       );
     });
@@ -99,7 +102,7 @@ export default function Portfolio({ repos, categories, totalCerts, folderUrl }: 
     <div className="flex min-h-screen flex-col bg-paper text-ink">
       <header className="sticky top-0 z-40 border-b border-line bg-paper/85 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
-          <a href="#inicio" className="flex items-center gap-3 rounded-md p-1" aria-label="Ir al inicio">
+          <a href="#inicio" className="flex items-center gap-3 rounded-md p-1" aria-label={t("irInicio")}>
             <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-to-br from-brand to-accent font-display text-sm font-bold text-white shadow-lg shadow-brand/25">
               WC
             </span>
@@ -108,7 +111,7 @@ export default function Portfolio({ repos, categories, totalCerts, folderUrl }: 
             </span>
           </a>
 
-          <nav aria-label="Navegación principal" className="hidden items-center gap-1 lg:flex">
+          <nav aria-label={t("navPrincipal")} className="hidden items-center gap-1 lg:flex">
             {links(false)}
           </nav>
 
@@ -118,12 +121,20 @@ export default function Portfolio({ repos, categories, totalCerts, folderUrl }: 
             onClick={() => setMenuOpen((open) => !open)}
             aria-expanded={menuOpen}
             aria-controls="menu-movil"
-            aria-label={menuOpen ? "Cerrar menú" : "Abrir menú"}
+            aria-label={menuOpen ? t("cerrarMenu") : t("abrirMenu")}
             className="rounded-md p-2 text-muted hover:text-ink lg:hidden"
           >
             {menuOpen ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
           </button>
         </div>
+
+        {menuOpen && (
+          <div id="menu-movil" className="animate-fade-in border-t border-line bg-surface lg:hidden">
+            <nav aria-label={t("navMovil")} className="mx-auto grid max-w-6xl gap-1 px-4 py-3 sm:px-6">
+              {links(true)}
+            </nav>
+          </div>
+        )}
       </header>
 
       <main id="contenido" className="flex-1">

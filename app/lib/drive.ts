@@ -40,7 +40,12 @@ async function fetchFolderContents(folderId: string, apiKey: string): Promise<Dr
 
 export async function getDriveCategories(): Promise<DriveCategory[]> {
   const apiKey = getApiKey();
-  if (!apiKey || !FOLDER_ID) return [];
+  if (!apiKey || !FOLDER_ID) {
+    console.warn(
+      `[drive] Sin credenciales: GOOGLE_API_KEY/NEXT_PUBLIC_GOOGLE_API_KEY=${apiKey ? "ok" : "FALTA"}, NEXT_PUBLIC_DRIVE_FOLDER_ID=${FOLDER_ID ? "ok" : "FALTA"}. Verifica las variables de entorno en Vercel.`
+    );
+    return [];
+  }
 
   try {
     const items = await fetchFolderContents(FOLDER_ID, apiKey);
@@ -66,7 +71,9 @@ export async function getDriveCategories(): Promise<DriveCategory[]> {
     }
 
     return categories;
-  } catch {
+  } catch (error) {
+    // El log aparece en Vercel (build/runtime) para diagnosticar fallos reales de la API
+    console.error("[drive] Error al cargar certificaciones desde Google Drive:", error);
     return [];
   }
 }

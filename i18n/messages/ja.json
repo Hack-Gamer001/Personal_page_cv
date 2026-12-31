@@ -1,60 +1,76 @@
 {
   "hero": {
-    "available": "就職とフリーランスプロジェクト利用可能",
+    "available": "正社員・フリーランス案件に対応可能",
     "name": "Wilbert Junior",
     "surname": "Cárdenas Alejo",
-    "role": "フルスタック開発者とインフラ",
-    "description": "ウェブページ、アプリケーションとシステム管理を構築し、動作するサーバーを構成します。ビジネスと機関が仕事を整理して自動化するのを助けます。",
-    "viewProjects": "プロジェクトを表示",
+    "role": "フルスタック開発者 / インフラ",
+    "description": "Webサイト、アプリケーション、管理システムを構築し、それらが動くサーバーの構築も担当します。企業や団体の業務整理と自動化を支援します。",
+    "viewProjects": "プロジェクトを見る",
     "downloadCV": "CVをダウンロード",
-    "contactMe": "私に連絡",
+    "contactMe": "お問い合わせ",
     "github": "GitHub",
     "linkedin": "LinkedIn"
   },
   "profile": {
-    "sectionTitle": "プロフェッショナルプロフィール",
-    "heroTitle": "システム工学学位: ソフトウェア、インフラとAI。",
-    "heroP1": "15歳で技術を始めました、小さな trabajos por mi cuenta. その後ツールと経験を積み、6年以上プロジェクトとサービスを開発してきました、私のpre-プロフェッショナル実務DTI UACが追加されました。",
-    "heroP2": "ウェブページ、ダッシュボード、モバイルアプリケーションとシステム管理を作成し、それらが動作するインフラを構成します:仮想マシン、コンテナとネットワークサービス。私はプロセスを自動化し、画像にAIを適用し、cybersecurityで勉強を続けます。",
-    "heroP3": "技術的な部分をグラフィックデザインと3Dモデリングで補完し、すべてのソリューションがよく機能し、またよく見えるようにします。仕事の機会とフリーランスプロジェクトに利用可能です。",
-    "viewProjects": "プロジェクトを表示",
-    "contactMe": "私に連絡",
-    "experience": "経験",
-    "education": "教育",
-    "specialties": "専門性",
-    "achievements": "顕著な達成"
+    "sectionTitle": "プロファイル",
+    "heroTitle": "システム工学学士：ソフトウェア、インフラ、AI。",
+    "heroP1": "15歳のとき、個人で小さな仕事から技術によるものづくりを始めました。以来、ツールと経験を積み、6年以上にわたりプロジェクトとサービスの開発を続けています。さらにUACのDTIでの実務訓練も経験しています。",
+    "heroP2": "Webサイト、ダッシュボード、モバイルアプリ、管理システムを開発し、それらが動く基盤（仮想マシン、コンテナ、ネットワークサービス）を構築します。業務の自動化、画像へのAI適用も行い、サイバーセキュリティも学習中です。",
+    "heroP3": "テクニカルな部分だけでなく、グラフィックデザインと3Dモデリングで補完し、どのソリューションも機能面と見た目の両立を心がけています。正社員の機会とフリーランス案件の両方に対応可能です。",
+    "viewProjects": "プロジェクトを見る",
+    "contactMe": "お問い合わせ",
+    "experience": "実務経験",
+    "education": "学歴",
+    "specialties": "専門分野",
+    "achievements": "主な実績"
   },
   "skills": {
     "sectionTitle": "スキル",
-    "subtitle": "開発、グラフィックデザインとサイバーセキュリティ。オペレーティングシステムは公式サイトにリンクします。",
+    "subtitle": "開発、グラフィックデザイン、サイバーセキュリティ。各OSは公式サイトへリンクします。",
     "operatingSystems": "オペレーティングシステム"
   },
   "projects": {
     "title": "プロジェクト",
-    "subtitle": "ウェブページ、アプリケーション、システム、インフラストラクチャ、適用されたAIと3Dデザイン。",
+    "subtitle": "Webサイト、アプリ、システム、インフラ、応用AI、3Dデザイン。",
     "viewCode": "コード",
-    "viewSite": "サイトを表示",
-    "private": "プライベート",
-    "github": "GitHub",
-    "viewProfile": "プロフィールを表示",
-    "behance": "Behanceでのデザイン",
-    "viewPortfolio": "ポートフォリオを表示",
+    "viewSite": "サイトを見る",
+    "private": "非公開",
+    "github": "GitHubリポジトリ",
+    "viewProfile": "プロフィールを見る",
+    "behance": "Behanceのデザイン",
+    "viewPortfolio": "ポートフォリオを見る",
     "all": "すべて",
-    "web": "ウェブ",
+    "web": "Web",
     "apps": "アプリ",
     "systems": "システム",
-    "design3D": "3Dとデザイン"
+    "design3D": "3D・デザイン"
   },
   "certifications": {
-    "certifications": "認証",
-    "loadedFromDrive": "Google Driveから読み込まれました。",
-    "loadFailed": "この時点で認証をロードできませんでした。"
+    "certifications": "認証・資格",
+    "loadedFromDrive": "Google Driveから読み込み済み。",
+    "loadFailed": "現在、認証情報を読み込めません。"
   },
   "contact": {
-    "sectionTitle": "連絡先",
-    "availability": "就職とフリーランスプロジェクト利用可能",
+    "sectionTitle": "お問い合わせ",
+    "availability": "雇用およびフリーランス案件に対応可能",
     "cvDownload": "CVをダウンロード",
-    "respond": "私は電子メールまたはWhatsAppで応答します。正式な機会についてはLinkedIn。",
-    "availableNow": "今すぐ利用可能"
+    "respond": "メールまたはWhatsAppで対応します。正式な求人はLinkedInまで。",
+    "availableNow": "現在対応可能"
+  },
+  "nav": {
+    "inicio": "ホーム",
+    "perfil": "プロフィール",
+    "habilidades": "スキル",
+    "proyectos": "プロジェクト",
+    "certificaciones": "認定証",
+    "contacto": "お問い合わせ",
+    "irInicio": "ホームへ",
+    "navPrincipal": "メインナビゲーション",
+    "abrirMenu": "メニューを開く",
+    "cerrarMenu": "メニューを閉じる",
+    "navMovil": "モバイルナビゲーション"
+  },
+  "common": {
+    "saltarContenido": "コンテンツへスキップ"
   }
 }
