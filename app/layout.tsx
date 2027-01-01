@@ -43,3 +43,5 @@ export const metadata = {
   title: "Wilbert Cárdenas - Portfolio",
   description: "System Engineer | DevOps | AI | Full Stack",
 };
+
+// Force new chunk hashes: cache bust for WhatsApp handle
