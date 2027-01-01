@@ -96,13 +96,10 @@ export default function LanguageSelector({ onChange }: LanguageSelectorProps) {
 
       // Navegar al nuevo locale con recarga completa
       // Esto es necesario porque NextIntlClientProvider recibe el locale del servidor
+      // localePrefix: "always" en middleware requiere el prefijo en TODOS los locales
       const hash = typeof window !== "undefined" ? window.location.hash : "";
       
-      if (nextLocale === "es") {
-        window.location.href = hash ? `/${hash}` : "/";
-      } else {
-        window.location.href = `/${nextLocale}${hash ? `/${hash}` : ""}`;
-      }
+      window.location.href = `/${nextLocale}${hash ? `/${hash}` : ""}`;
     },
     [onChange]
   );
