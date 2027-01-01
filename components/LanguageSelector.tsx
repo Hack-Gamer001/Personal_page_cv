@@ -1,16 +1,14 @@
 // LanguageSelector - selector de idioma con banderas y tooltips
-// - Muestra la bandera y nombre del idioma actual
-// - Al hacer click, dispata evento 'localeChange' que el padre (layout) escucha
-// - Usa localStorage para persistir la elección
 "use client";
 
 import { useState, useEffect } from "react";
+import { useRouter } from "next/navigation";
 
 export default function LanguageSelector() {
-  // Estado: leer locale de localStorage o default a 'es'
   const [locale, setLocale] = useState<string>("es");
+  const router = useRouter();
 
-  // Al montar en el cliente, leer localStorage
+  // Leer localStorage en el cliente
   useEffect(() => {
     if (typeof window !== "undefined") {
       const stored = localStorage.getItem("locale") || "es";
@@ -18,14 +16,6 @@ export default function LanguageSelector() {
     }
   }, []);
 
-  // Guardar en localStorage cuando cambie
-  useEffect(() => {
-    if (typeof window !== "undefined" && locale) {
-      localStorage.setItem("locale", locale);
-    }
-  }, [locale]);
-
-  // Definiciones de idiomas
   const locales: string[] = ["es", "en", "pt", "de", "it", "ru", "zh", "ja"];
   const localeNames: Record<string, string> = {
     es: "Español",
@@ -54,14 +44,17 @@ export default function LanguageSelector() {
 
   const handleClick = () => {
     const i = locales.indexOf(current);
-    const n = locales[(i + 1) % locales.length];
-    if (n) {
-      setLocale(n);
-      // Dispatch event para que el padre se entere
-      if (typeof window !== "undefined") {
-        const ev = new Event("localeChange", { bubbles: true });
-        window.dispatchEvent(ev);
-      }
+    const nextLocale = locales[(i + 1) % locales.length];
+    
+    if (nextLocale) {
+      // Guardar en localStorage
+      localStorage.setItem("locale", nextLocale);
+      setLocale(nextLocale);
+      
+      // Redirigir a la nueva URL con el locale
+      // Mantener la parte actual del hash (pestaña)
+      const hash = window.location.hash || "";
+      router.replace(`/${nextLocale}${hash}`);
     }
   };
 
