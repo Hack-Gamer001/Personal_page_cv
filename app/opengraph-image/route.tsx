@@ -17,6 +17,8 @@ const texts = {
   ja: { name: "Wilbert", surname: "Cárdenас", role: "DevOps, AIを活用, Full Stack" },
 }
 
+export const runtime = 'nodejs';
+
 export async function GET(request: Request) {
   const url = new URL(request.url)
   const searchParams = new URLSearchParams(url.search)
