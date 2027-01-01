@@ -7,10 +7,9 @@ export default createMiddleware({
   localePrefix: "always",
 });
 
-// Exclude static files from middleware to serve them directly
-// This includes PDF files, images, fonts, and any other static assets
+// Exclude static files with extensions (like .pdf, .ico, etc.)
 export const config = {
   matcher: [
-    "/((?!api|_next/static|_next/image|favicon\\.ico|cv/).*)",
+    "/((?!api|_next/static|_next/image|favicon\\.ico|.*\\..*|/cv/).*)",
   ],
 };
