@@ -1,8 +1,8 @@
 "use client";
 
-import { useTranslations } from "next-intl";
+import { useTranslations, useLocale } from "next-intl";
 import { AppWindow, ArrowRight, Download, Github, Globe, Linkedin, Mail, Server } from "lucide-react";
-import { PROFILE, LINKS } from "@/app/lib/content";
+import { PROFILE, LINKS, CV_FILES } from "@/app/lib/content";
 
 /** Inicio: propuesta de valor, servicios, acciones, tecnologías y ficha. */
 
@@ -53,6 +53,11 @@ const TEXTS: Record<string, string> = {
 
 export default function Hero() {
   const t = useTranslations("hero");
+  const locale = useLocale();
+  
+  // URL del CV según el idioma actual
+  const cvUrl = CV_FILES[locale] || "/cv/CV_Wilbert_Cardenas_DevOps_AI_IT_es.pdf";
+  
   const tr = (key: string) => {
     try {
       return t(key);
@@ -95,7 +100,7 @@ export default function Hero() {
               {tr("viewProjects")}
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
             </a>
-            <a href={LINKS.cv} download className={secondary}>
+            <a href={cvUrl} download={cvUrl.split("/").pop()} className={secondary}>
               <Download className="h-4 w-4" aria-hidden="true" />
               {tr("downloadCV")}
             </a>

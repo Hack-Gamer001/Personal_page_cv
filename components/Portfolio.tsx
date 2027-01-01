@@ -100,41 +100,68 @@ export default function Portfolio({ repos, categories, totalCerts, folderUrl }: 
   const footerLink = "flex items-center gap-1.5 rounded-md transition-colors hover:text-accent";
 
   return (
-    <div className="flex min-h-screen flex-col bg-paper text-ink">
-      <header className="sticky top-0 z-40 border-b border-line bg-paper/85 backdrop-blur-md">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
-          <a href="#inicio" className="flex items-center gap-3 rounded-md p-1" aria-label={t("irInicio")}>
-            <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-to-br from-brand to-accent font-display text-sm font-bold text-white shadow-lg shadow-brand/25">
-              WC
-            </span>
-            <span className="hidden font-display text-sm font-bold text-ink sm:block lg:hidden xl:block">
-              Wilbert Cárdenas
-            </span>
-          </a>
-
-          <nav aria-label={t("navPrincipal")} className="hidden items-center gap-1 lg:flex">
-            {links(false)}
-          </nav>
-
-          <button
-            ref={menuButtonRef}
-            type="button"
-            onClick={() => setMenuOpen((open) => !open)}
-            aria-expanded={menuOpen}
-            aria-controls="menu-movil"
-            aria-label={menuOpen ? t("cerrarMenu") : t("abrirMenu")}
-            className="rounded-md p-2 text-muted hover:text-ink lg:hidden"
-          >
-            {menuOpen ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
-          </button>
-
-          <LanguageSelector />
+  <div className="flex min-h-screen flex-col bg-paper text-ink">
+    {/* Menú móvil - Next.js recommended pattern */}
+    <div id="menu-movil" className="fixed inset-0 z-50 bg-black/50 transition-opacity lg:hidden">
+      {menuOpen && (
+        <div 
+          className="absolute right-0 top-0 z-50 mx-4 mt-16 w-64 max-w-[80%] rounded-xl border border-line bg-surface p-4 shadow-xl"
+          onClick={(e) => {
+            e.stopPropagation();
+            setMenuOpen(false);
+          }}
+        >
+          <div className="space-y-2">
+            {TABS.map(({ id, icon: Icon }) => (
+              <a
+                key={id}
+                href={`#${id}`}
+                onClick={() => setMenuOpen(false)}
+                className="flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium text-ink hover:bg-raised"
+              >
+                <Icon className="h-5 w-5" />
+                {t(id)}
+              </a>
+            ))}
+          </div>
         </div>
-      </header>
+      )}
+    </div>
 
-      <main id="contenido" className="tab-enter">
-        {content[activeTab]}
-      </main>
+    <header className="sticky top-0 z-40 border-b border-line bg-paper/85 backdrop-blur-md">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
+        <a href="#inicio" className="flex items-center gap-3 rounded-md p-1" aria-label={t("irInicio")}>
+          <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-to-br from-brand to-accent font-display text-sm font-bold text-white shadow-lg shadow-brand/25">
+            WC
+          </span>
+          <span className="hidden font-display text-sm font-bold text-ink sm:block lg:hidden xl:block">
+            Wilbert Cárdenas
+          </span>
+        </a>
+
+        <nav aria-label={t("navPrincipal")} className="hidden items-center gap-1 lg:flex">
+          {links(false)}
+        </nav>
+
+        <button
+          ref={menuButtonRef}
+          type="button"
+          onClick={() => setMenuOpen((open) => !open)}
+          aria-expanded={menuOpen}
+          aria-controls="menu-movil"
+          aria-label={menuOpen ? t("cerrarMenu") : t("abrirMenu")}
+          className="rounded-md p-2 text-muted hover:text-ink lg:hidden"
+        >
+          {menuOpen ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
+        </button>
+
+        <LanguageSelector />
+      </div>
+    </header>
+
+    <main id="contenido" className="tab-enter">
+      {content[activeTab]}
+    </main>
 
       <footer className="border-t border-line bg-surface/40">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-4 py-6 text-sm text-muted sm:flex-row sm:px-6">
