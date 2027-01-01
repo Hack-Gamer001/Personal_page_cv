@@ -7,6 +7,9 @@ export default createMiddleware({
   localePrefix: "always",
 });
 
+// Exclude static files with extensions (like .pdf, .ico, etc.)
 export const config = {
-  matcher: ["/((?!api|_next|_vercel|.*\\..*).*)"],
+  matcher: [
+    "/((?!api|_next/static|_next/image|favicon\\.ico|.*\\..*|/cv/).*)",
+  ],
 };
