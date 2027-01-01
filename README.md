@@ -201,3 +201,4 @@ Si descubres una vulnerabilidad de seguridad, por favor contáctame a través de
 <dir align="center">
 <sub>Desarrollado por Wilbert Cárdenas • Cusco, Perú 🇵🇪 • [Contacto](https://www.linkedin.com/in/wilbert-j001/)</sub>
 </dir>
+ 
