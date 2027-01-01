@@ -50,6 +50,8 @@ const SOCIALS = [
   { label: "Discord", href: LINKS.discord, icon: <BrandIcon slug="discord" color="5865F2" /> },
 ];
 
+// Force fresh chunk: WhatsApp handle @___W___Hack
+
 const externalProps = (href: string) =>
   href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {};
 
