@@ -86,6 +86,9 @@ jobs:
           git config user.name "GitHub Actions"
           git config user.email "actions@github.com"
           
+          # Pull latest changes first
+          git pull --rebase origin main || true
+          
           # Create public/cv directory if it doesn't exist
           mkdir -p public/cv
           
