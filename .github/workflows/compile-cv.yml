@@ -33,7 +33,7 @@ jobs:
           
           # Check if PDF was created and rename with correct suffix
           if [ -f "CV_Wilbert_Cardenas_DevOps_AI_IT.pdf" ]; then
-            cp CV_Wilbert_Cardenas_DevOps_AI_IT.pdf CV_Wilbert_Cardenas_DevOps_AI_IT_es.pdf
+            mv CV_Wilbert_Cardenas_DevOps_AI_IT.pdf CV_Wilbert_Cardenas_DevOps_AI_IT_es.pdf
             echo "Successfully compiled Spanish CV: CV_Wilbert_Cardenas_DevOps_AI_IT_es.pdf"
           else
             echo "Warning: Spanish CV compilation may have failed"
