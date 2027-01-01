@@ -86,9 +86,6 @@ jobs:
           git config user.name "GitHub Actions"
           git config user.email "actions@github.com"
           
-          # Pull latest changes first
-          git pull --rebase origin main || true
-          
           # Create public/cv directory if it doesn't exist
           mkdir -p public/cv
           
@@ -101,9 +98,13 @@ jobs:
             fi
           done
           
-          # Commit all changes (including cv/ renamed files and public/cv/ copies)
+          # Stage all changes first (so pull --rebase can work)
           git add cv/CV_Wilbert_Cardenas_DevOps_AI_IT_*.pdf public/cv/CV_Wilbert_Cardenas_DevOps_AI_IT_*.pdf 2>/dev/null || true
           
+          # Pull latest changes with rebase (works because changes are staged)
+          git pull --rebase origin main || true
+          
+          # Commit all changes
           if git diff --cached --quiet; then
             echo "No changes to commit"
           else
