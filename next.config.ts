@@ -25,6 +25,13 @@ const nextConfig: NextConfig = {
           { key: "Permissions-Policy", value: "geolocation=(), microphone=(), camera=()" },
         ],
       },
+      // Cache bust for static assets - force fresh chunks on WhatsApp handle update
+      {
+        source: "/_next/static/:path*",
+        headers: [
+          { key: "Cache-Control", value: "public, max-age=0, must-revalidate" },
+        ],
+      },
     ];
   },
 
@@ -36,6 +43,8 @@ const nextConfig: NextConfig = {
 
   reactStrictMode: true,
   productionBrowserSourceMaps: false,
+  // Force new build ID for cache bust
+  generateBuildId: () => `build-${Date.now()}`,
 };
 
 export default withNextIntl(nextConfig);
