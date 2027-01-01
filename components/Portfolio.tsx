@@ -132,15 +132,23 @@ export default function Portfolio({ repos, categories, totalCerts, folderUrl }: 
       </div>
     </header>
 
-    {/* Menú móvil - Next.js recommended pattern */}
+    {/* Menú móvil - Portal pattern: overlay + panel fuera del flujo normal */}
     {menuOpen && (
       <>
+        {/* Overlay que cubre toda la pantalla y cierra al click */}
         <div 
-          id="menu-movil"
-          className="fixed inset-0 z-50 bg-black/50 transition-opacity lg:hidden"
+          id="menu-movil-overlay"
+          className="fixed inset-0 z-50 bg-black/50 lg:hidden"
           onClick={() => setMenuOpen(false)}
+          aria-hidden="true"
         />
-        <div className="fixed right-0 top-16 z-50 mx-4 mt-16 w-64 max-w-[80%] rounded-xl border border-line bg-surface p-4 shadow-xl lg:hidden">
+        {/* Panel del menú - posicionado debajo del header (h-16 = 64px) */}
+        <nav 
+          id="menu-movil"
+          className="fixed right-0 top-16 z-50 mx-4 w-64 max-w-[80%] rounded-xl border border-line bg-surface p-4 shadow-xl lg:hidden"
+          role="navigation"
+          aria-label={t("navPrincipal")}
+        >
           <div className="space-y-2">
             {TABS.map(({ id, icon: Icon }) => (
               <a
@@ -154,11 +162,11 @@ export default function Portfolio({ repos, categories, totalCerts, folderUrl }: 
               </a>
             ))}
           </div>
-        </div>
+        </nav>
       </>
     )}
 
-    <main id="contenido" className="tab-enter">
+    <main id="contenido" className="tab-enter flex-1">
       {content[activeTab]}
     </main>
 

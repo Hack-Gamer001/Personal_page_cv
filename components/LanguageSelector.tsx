@@ -60,7 +60,7 @@ export default function LanguageSelector({ onChange }: LanguageSelectorProps) {
     }
   }, []);
 
-  // Ocultar guía después de 15 segundos
+  // Cerrar guía después de 15 segundos
   useEffect(() => {
     if (!showGuide) return;
     const timer = setTimeout(() => {
@@ -111,11 +111,7 @@ export default function LanguageSelector({ onChange }: LanguageSelectorProps) {
   return (
     <div 
       ref={dropdownRef} 
-      style={{ 
-        position: "relative", 
-        display: "inline-block",
-        zIndex: 1 
-      }}
+      className="relative inline-block"
     >
       {/* Botón principal */}
       <button
@@ -123,111 +119,48 @@ export default function LanguageSelector({ onChange }: LanguageSelectorProps) {
           setOpen(!open);
           setShowGuide(false);
         }}
-        style={{
-          display: "inline-flex",
-          alignItems: "center",
-          gap: "4px",
-          padding: "6px 10px",
-          backgroundColor: "var(--bg, #F8FAFC)",
-          border: "1px solid var(--border, #D1D5DB)",
-          borderRadius: "999px",
-          fontSize: "11px",
-          color: "var(--color, #334155)",
-          cursor: "pointer",
-          fontWeight: "600",
-          position: "relative",
-        }}
+        className="inline-flex items-center gap-1 rounded-full bg-surface border border-line px-2.5 py-1 text-xs font-medium text-ink transition-colors hover:bg-raised"
       >
-        <span style={{ width: "20px", textAlign: "center", fontSize: "16px" }}>
+        <span className="w-5 text-center text-sm">
           {showGuide ? "..." : "⤷"}
         </span>
-        <span style={{ width: "20px", textAlign: "center", fontSize: "14px" }}>
-          {showGuide ? "" : flag}
-        </span>
-        <span>{showGuide ? "Idioma" : name}</span>
+        <span className="text-base">{showGuide ? "" : flag}</span>
+        <span className={showGuide ? "hidden" : ""}>{showGuide ? "Idioma" : name}</span>
       </button>
 
       {/* Guía animada - solo se muestra si showGuide y no open */}
       {showGuide && !open && (
         <div 
-          style={{
-            position: "absolute",
-            top: "110%",
-            right: "0",
-            animation: "fadeInOut 1s ease-in-out infinite",
-            pointerEvents: "none",
-            zIndex: 99,
-          }}
+          className="absolute top-[-6px] right-[-10px] pointer-events-none"
+          style={{ animation: "fadeInOut 1s ease-in-out infinite" }}
         >
-          <div style={{
-            display: "flex",
-            alignItems: "center",
-            gap: "6px",
-            background: "var(--bg, #F8FAFC)",
-            border: "1px solid #3B82F6",
-            borderRadius: "8px",
-            padding: "6px 10px",
-            boxShadow: "0 4px 6px -1px rgba(59, 130, 246, 0.3)",
-            fontSize: "10px",
-            color: "var(--color, #334155)",
-            maxWidth: "140px",
-            wordBreak: "break-word",
-          }}>
-            <span style={{ fontWeight: "600", color: "#3B82F6" }}>i</span>
+          <div className="flex items-center gap-1.5 rounded-md bg-surface border border-brand px-2 py-0.5 text-xs shadow-sm shadow-brand/20 text-ink">
+            <span className="font-semibold text-brand">i</span>
             <span>Idioma</span>
           </div>
           {/* Flecha */}
-          <div style={{
-            position: "absolute",
-            top: "-6px",
-            left: "50%",
-            transform: "translateX(-50%)",
-            border: "6px solid transparent",
-            borderBottomColor: "#3B82F6",
-          }} />
+          <div className="absolute -top-2 left-1/2 -translate-x-1/2 border-[6px] border-transparent border-t-brand" />
         </div>
       )}
 
       {/* Dropdown */}
       {open && (
         <div
-          style={{
-            position: "absolute",
-            top: "110%",
-            right: "0",
-            backgroundColor: "var(--bg, #F8FAFC)",
-            border: "1px solid var(--border, #D1D5DB)",
-            borderRadius: "8px",
-            boxShadow: "0 4px 6px -1px rgba(0, 0, 0, 0.1)",
-            padding: "4px 0",
-            zIndex: 100,
-            minWidth: "180px",
-          }}
+          className="absolute top-right w-40 rounded-md border border-line bg-surface p-1 shadow-md"
+          style={{ top: "110%", right: 0 }}
         >
-          <div style={{ fontSize: "11px", color: "var(--color, #334155)", padding: "4px 12px" }}>
+          <div className="px-2 py-1 text-xs text-muted">
             Selecciona el idioma:
             {LOCALIZATION_CODES.map((l) => (
               <button
                 key={l}
                 onClick={() => handleSelect(l)}
-                style={{
-                  width: "100%",
-                  padding: "8px 12px",
-                  display: "flex",
-                  alignItems: "center",
-                  gap: "8px",
-                  background: "none",
-                  border: "none",
-                  cursor: "pointer",
-                  textAlign: "left",
-                  fontSize: "12px",
-                  borderRadius: "6px",
-                  transition: "background-color 0.2s",
-                  opacity: l === currentLocale ? 0.5 : 1,
-                }}
                 disabled={l === currentLocale}
+                className={`w-full rounded px-2 py-1.5 text-left text-sm transition-colors ${
+                  l === currentLocale ? "opacity-50 cursor-not-allowed" : "hover:bg-raised"
+                }`}
               >
-                <span style={{ fontSize: "16px" }}>{localeFlags[l]}</span>
+                <span className="text-base">{localeFlags[l]}</span>
                 {localeNames[l]}
               </button>
             ))}
