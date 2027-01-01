@@ -98,11 +98,12 @@ jobs:
             fi
           done
           
-          # Commit changes
-          if git diff --quiet; then
+          # Commit all changes (including cv/ renamed files and public/cv/ copies)
+          git add cv/CV_Wilbert_Cardenas_DevOps_AI_IT_*.pdf public/cv/CV_Wilbert_Cardenas_DevOps_AI_IT_*.pdf 2>/dev/null || true
+          
+          if git diff --cached --quiet; then
             echo "No changes to commit"
           else
-            git add public/cv/*.pdf
             git commit -m "docs: add compiled CV PDF files [skip ci]"
             git push
           fi
