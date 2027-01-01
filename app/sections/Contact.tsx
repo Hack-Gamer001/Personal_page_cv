@@ -50,8 +50,10 @@ const SOCIALS = [
   { label: "Discord", href: LINKS.discord, icon: <BrandIcon slug="discord" color="5865F2" /> },
 ];
 
-// Force fresh chunk: WhatsApp handle @___W___Hack (deploy trigger 2027-01-01T22:00)
-// Comment to force new chunk hashes for Vercel CDN refresh
+// Force fresh chunk: WhatsApp handle @___W___Hack (deploy trigger 2027-01-01T22:05)
+// Build ID changed to force Vercel CDN refresh
+// This comment ensures new chunk hashes are generated
+export const WHATSAPP_HANDLE_VERSION = "2027-01-01T22:05";
 
 const externalProps = (href: string) =>
   href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {};
@@ -69,6 +71,9 @@ const TEXTS: Record<string, string> = {
 export default function Contact() {
   const t = useTranslations("contact");
   const locale = useLocale();
+  
+  // Force inclusion of version constant in bundle to change chunk hash
+  void WHATSAPP_HANDLE_VERSION;
   
   // URL directa al PDF del idioma actual en public/cv/
   const cvUrl = CV_FILES[locale] || "/cv/CV_Wilbert_Cardenas_DevOps_AI_IT_es.pdf";
