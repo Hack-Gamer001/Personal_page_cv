@@ -2,6 +2,9 @@ import js from '@eslint/js';
 import tseslint from 'typescript-eslint';
 import reactHooks from 'eslint-plugin-react-hooks';
 
+// Import Next.js ESLint config - it's an array of config objects
+import nextJs from 'eslint-config-next';
+
 export default [
   // Ignores globales: artefactos de build y archivos fuera del proyecto TS.
   {
@@ -28,6 +31,8 @@ export default [
       'react-hooks/exhaustive-deps': 'warn',
     },
   },
+  // Spread the Next.js config array
+  ...nextJs,
   {
     languageOptions: {
       ecmaVersion: 2022,
@@ -47,6 +52,7 @@ export default [
       '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_' }],
       '@typescript-eslint/no-explicit-any': 'warn',
       '@typescript-eslint/strict-boolean-expressions': 'off',
+      '@typescript-eslint/require-await': 'off',
       'no-console': 'warn',
     },
   },

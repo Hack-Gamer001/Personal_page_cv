@@ -2,7 +2,7 @@
 
 import { useTranslations, useLocale } from "next-intl";
 import { ArrowUpRight, Download, Github, Linkedin, Mail } from "lucide-react";
-import { PROFILE, CHANNELS, LINKS, CV_FILES } from "@/app/lib/content";
+import { PROFILE, CHANNELS, LINKS } from "@/app/lib/content";
 
 /** Contacto: botones animados por canal y lista de canales. */
 
@@ -28,8 +28,16 @@ function Shine() {
 
 function BrandIcon({ slug, color }: { slug: string; color: string }) {
   return (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img src={`https://cdn.simpleicons.org/${slug}/${color}`} alt="" width={20} height={20} className={iconMotion} />
+    // Usar next/image o reemplazar con un SVG si es posible
+    // <img> es necesario aquí porque cargamos iconos de dominios externos
+    <img 
+      src={`https://cdn.simpleicons.org/${slug}/${color}`} 
+      alt="" 
+      width={20} 
+      height={20} 
+      className={iconMotion}
+      loading="lazy"
+    />
   );
 }
 
@@ -55,10 +63,24 @@ const TEXTS: Record<string, string> = {
   email: "Correo",
 };
 
+// Mapeo de locale a archivo PDF
+const CV_FILES: Record<string, string> = {
+  es: "CV_Wilbert_Cardenas_DevOps_AI_IT_es.pdf",
+  en: "CV_Wilbert_Cardenas_DevOps_AI_IT_en.pdf",
+  pt: "CV_Wilbert_Cardenas_DevOps_AI_IT_pt.pdf",
+  de: "CV_Wilbert_Cardenas_DevOps_AI_IT_de.pdf",
+  it: "CV_Wilbert_Cardenas_DevOps_AI_IT_it.pdf",
+  ru: "CV_Wilbert_Cardenas_DevOps_AI_IT_ru.pdf",
+  zh: "CV_Wilbert_Cardenas_DevOps_AI_IT_zh.pdf",
+  ja: "CV_Wilbert_Cardenas_DevOps_AI_IT_ja.pdf",
+};
+
 export default function Contact() {
   const t = useTranslations("contact");
   const locale = useLocale();
-  const cvFile = CV_FILES[locale] || LINKS.cv;
+  
+  // URL del endpoint API para descargar el CV del idioma actual
+  const cvUrl = `/api/cv?locale=${locale}`;
   
   const tr = (key: string) => {
     try {
@@ -92,7 +114,7 @@ export default function Contact() {
             </p>
 
             <div className="mt-6 grid gap-3 sm:grid-cols-2">
-              <a href={cvFile} download className={`${baseButton} btn-glow justify-center text-white sm:col-span-2`}>
+              <a href={cvUrl} download={CV_FILES[locale] || "CV.pdf"} className={`${baseButton} btn-glow justify-center text-white sm:col-span-2`}>
                 <Download className="h-5 w-5 group-hover:animate-bounce motion-reduce:animate-none" aria-hidden="true" />
                 {tr("cvDownload")}
                 <Shine />

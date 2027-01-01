@@ -1,30 +1,61 @@
 // LanguageSelector - selector de idioma con dropdown de lista
-// Incluye animación de guía para nuevos usuarios
+// Usa next-intl para el manejo correcto de locales
 "use client";
 
-import { useState, useEffect, useRef, useCallback } from "react";
+import { useCallback, useEffect, useState, useRef } from "react";
+import { useLocale } from "next-intl";
+import { useRouter } from "next/navigation";
 
-export default function LanguageSelector() {
-  const [locale, setLocale] = useState<string>("es");
+// Lista de idiomas soportados
+const LOCALIZATION_CODES = ["es", "en", "pt", "de", "it", "ru", "zh", "ja"] as const;
+type Locale = (typeof LOCALIZATION_CODES)[number];
+
+// Nombres de idiomas
+const localeNames: Record<string, string> = {
+  es: "Español",
+  en: "English",
+  pt: "Português",
+  de: "Deutsch",
+  it: "Italiano",
+  ru: "Русский",
+  zh: "中文",
+  ja: "日本語",
+};
+
+// Bandera emoji por idioma
+const localeFlags: Record<string, string> = {
+  es: "🇪🇸",
+  en: "🇬🇧",
+  pt: "🇧🇷",
+  de: "🇩🇪",
+  it: "🇮🇹",
+  ru: "🇷🇺",
+  zh: "🇨🇳",
+  ja: "🇯🇵",
+};
+
+interface LanguageSelectorProps {
+  onChange?: (locale: Locale) => void;
+}
+
+export default function LanguageSelector({ onChange }: LanguageSelectorProps) {
   const [open, setOpen] = useState(false);
   const [showGuide, setShowGuide] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
   const hasShownGuideRef = useRef(false);
+  const router = useRouter();
 
-  // Leer localStorage en el cliente
+  // Usar el locale actual de next-intl
+  const locale = useLocale() as Locale;
+
+  // Leer localStorage en el cliente solo para la guía
   useEffect(() => {
     if (typeof window !== "undefined") {
-      const stored = localStorage.getItem("locale") || "es";
-      setLocale(stored);
-      
-      // Mostrar guía solo si es la primera vez que visita
       const visitCount = parseInt(localStorage.getItem("visitCount") || "0");
       if (visitCount === 0 && !hasShownGuideRef.current) {
         hasShownGuideRef.current = true;
         setShowGuide(true);
       }
-      
-      // Incrementar contador
       localStorage.setItem("visitCount", (visitCount + 1).toString());
     }
   }, []);
@@ -38,48 +69,6 @@ export default function LanguageSelector() {
     return () => clearTimeout(timer);
   }, [showGuide]);
 
-  const locales: string[] = ["es", "en", "pt", "de", "it", "ru", "zh", "ja"];
-  const localeNames: Record<string, string> = {
-    es: "Español",
-    en: "English",
-    pt: "Português",
-    de: "Deutsch",
-    it: "Italiano",
-    ru: "Русский",
-    zh: "中文",
-    ja: "日本語",
-  };
-  const localeFlags: Record<string, string> = {
-    es: "🇪🇸",
-    en: "🇬🇧",
-    pt: "🇧🇷",
-    de: "🇩🇪",
-    it: "🇮🇹",
-    ru: "🇷🇺",
-    zh: "🇨🇳",
-    ja: "🇯🇵",
-  };
-
-  const currentLocale = locale;
-  const flag = localeFlags[currentLocale] || "🇪🇸";
-  const name = localeNames[currentLocale] || "Español";
-
-  const handleSelect = useCallback((nextLocale: string) => {
-    // Guardar en localStorage
-    localStorage.setItem("locale", nextLocale);
-    setLocale(nextLocale);
-    setOpen(false);
-    setShowGuide(false);
-    
-    // Actualizar la URL sin recargar (usando history API)
-    const hash = window.location.hash || "";
-    window.history.replaceState({}, "", `/${nextLocale}${hash}`);
-    
-    // Disparar evento para que el layout sepa que el locale cambió
-    const event = new CustomEvent("localeChanged", { detail: nextLocale });
-    window.dispatchEvent(event);
-  }, []);
-
   // Cerrar dropdown al hacer click afuera
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -90,6 +79,34 @@ export default function LanguageSelector() {
     document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
+
+  const handleSelect = useCallback(
+    (nextLocale: Locale) => {
+      // Guardar en localStorage para persistencia
+      if (typeof window !== "undefined") {
+        localStorage.setItem("locale", nextLocale);
+      }
+
+      // Cerrar dropdown
+      setOpen(false);
+      setShowGuide(false);
+
+      // Notificar al padre si hay callback
+      if (onChange) {
+        onChange(nextLocale);
+      }
+
+      // Usar el router de Next.js para navegar al idioma correcto
+      const hash = typeof window !== "undefined" ? window.location.hash : "";
+      const path = locale === "es" ? "/" : `/${nextLocale}`;
+      router.push(path + hash);
+    },
+    [locale, onChange, router]
+  );
+
+  const currentLocale = locale;
+  const flag = localeFlags[currentLocale] || "🇪🇸";
+  const name = localeNames[currentLocale] || "Español";
 
   return (
     <div 
@@ -189,7 +206,7 @@ export default function LanguageSelector() {
         >
           <div style={{ fontSize: "11px", color: "var(--color, #334155)", padding: "4px 12px" }}>
             Selecciona el idioma:
-            {locales.map((l) => (
+            {LOCALIZATION_CODES.map((l) => (
               <button
                 key={l}
                 onClick={() => handleSelect(l)}
@@ -206,7 +223,9 @@ export default function LanguageSelector() {
                   fontSize: "12px",
                   borderRadius: "6px",
                   transition: "background-color 0.2s",
+                  opacity: l === currentLocale ? 0.5 : 1,
                 }}
+                disabled={l === currentLocale}
               >
                 <span style={{ fontSize: "16px" }}>{localeFlags[l]}</span>
                 {localeNames[l]}
