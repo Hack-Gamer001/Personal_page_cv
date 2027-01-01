@@ -96,10 +96,17 @@ export default function LanguageSelector({ onChange }: LanguageSelectorProps) {
         onChange(nextLocale);
       }
 
-      // Usar el router de Next.js para navegar al idioma correcto
+      // Navegar al nuevo locale
+      // middleware config: localePrefix: "always" - todas las rutas llevan locale
       const hash = typeof window !== "undefined" ? window.location.hash : "";
-      const path = locale === "es" ? "/" : `/${nextLocale}`;
-      router.push(path + hash);
+      
+      // Si el locale actual es el predeterminado (es) y vamos a otro idioma
+      if (locale === "es") {
+        router.push(`/${nextLocale}${hash}`);
+      } else {
+        // Si ya estamos en un locale no-es, navegamos directamente al nuevo
+        router.push(`/${nextLocale}${hash}`);
+      }
     },
     [locale, onChange, router]
   );
@@ -115,11 +122,12 @@ export default function LanguageSelector({ onChange }: LanguageSelectorProps) {
     >
       {/* Botón principal */}
       <button
-        onClick={() => {
+        onClick={(e) => {
+          e.stopPropagation(); // Evita que cierre el menú móvil
           setOpen(!open);
           setShowGuide(false);
         }}
-        className="inline-flex items-center gap-1 rounded-full bg-surface border border-line px-2.5 py-1 text-xs font-medium text-ink transition-colors hover:bg-raised"
+        className="inline-flex items-center gap-1 rounded-full bg-surface border border-line px-2.5 py-1 text-xs font-medium text-ink transition-colors hover:bg-raised z-[100]"
       >
         <span className="w-5 text-center text-sm">
           {showGuide ? "..." : "⤷"}
@@ -146,15 +154,17 @@ export default function LanguageSelector({ onChange }: LanguageSelectorProps) {
       {/* Dropdown */}
       {open && (
         <div
-          className="absolute top-right w-40 rounded-md border border-line bg-surface p-1 shadow-md"
-          style={{ top: "110%", right: 0 }}
+          className="absolute top-[-2px] right-[-2px] w-40 rounded-md border border-line bg-surface p-1 shadow-md z-[100]"
         >
           <div className="px-2 py-1 text-xs text-muted">
             Selecciona el idioma:
             {LOCALIZATION_CODES.map((l) => (
               <button
                 key={l}
-                onClick={() => handleSelect(l)}
+                onClick={(e) => {
+                  e.stopPropagation(); // Evita que interrumpa el menú móvil
+                  handleSelect(l);
+                }}
                 disabled={l === currentLocale}
                 className={`w-full rounded px-2 py-1.5 text-left text-sm transition-colors ${
                   l === currentLocale ? "opacity-50 cursor-not-allowed" : "hover:bg-raised"

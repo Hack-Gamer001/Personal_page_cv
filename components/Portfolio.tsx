@@ -138,7 +138,7 @@ export default function Portfolio({ repos, categories, totalCerts, folderUrl }: 
         {/* Overlay que cubre toda la pantalla y cierra al click */}
         <div 
           id="menu-movil-overlay"
-          className="fixed inset-0 z-50 bg-black/50 lg:hidden"
+          className="fixed inset-0 z-40 bg-black/50 lg:hidden"
           onClick={() => setMenuOpen(false)}
           aria-hidden="true"
         />
