@@ -1,8 +1,8 @@
 "use client";
 
-import { useTranslations } from "next-intl";
+import { useTranslations, useLocale } from "next-intl";
 import { ArrowUpRight, Download, Github, Linkedin, Mail } from "lucide-react";
-import { PROFILE, CHANNELS, LINKS } from "@/app/lib/content";
+import { PROFILE, CHANNELS, LINKS, CV_FILES } from "@/app/lib/content";
 
 /** Contacto: botones animados por canal y lista de canales. */
 
@@ -57,6 +57,9 @@ const TEXTS: Record<string, string> = {
 
 export default function Contact() {
   const t = useTranslations("contact");
+  const locale = useLocale();
+  const cvFile = CV_FILES[locale] || LINKS.cv;
+  
   const tr = (key: string) => {
     try {
       return t(key);
@@ -89,7 +92,7 @@ export default function Contact() {
             </p>
 
             <div className="mt-6 grid gap-3 sm:grid-cols-2">
-              <a href={LINKS.cv} download className={`${baseButton} btn-glow justify-center text-white sm:col-span-2`}>
+              <a href={cvFile} download className={`${baseButton} btn-glow justify-center text-white sm:col-span-2`}>
                 <Download className="h-5 w-5 group-hover:animate-bounce motion-reduce:animate-none" aria-hidden="true" />
                 {tr("cvDownload")}
                 <Shine />

@@ -23,10 +23,22 @@ export const LINKS = {
   behance: "https://www.behance.net/djmixwtffa20cb",
   whatsapp: "https://wa.me/51975604394",
   discord: "https://discordapp.com/users/745369894492831815",
-  cv: "/cv/CV_Wilbert_Cardenas_DevOps_AI_IT.pdf",
+  cv: "/cv/CV_ES.pdf",
   portfolioRepo: "https://github.com/Hack-Gamer001/Personal_page_cv",
   portfolioLive: "https://personal-page-cv.vercel.app",
 } as const;
+
+// Mapeo de locale a archivo CV
+export const CV_FILES: Record<string, string> = {
+  es: "/cv/CV_ES.pdf",
+  en: "/cv/CV_EN.pdf",
+  pt: "/cv/CV_PT.pdf",
+  de: "/cv/CV_DE.pdf",
+  it: "/cv/CV_IT.pdf",
+  ru: "/cv/CV_RU.pdf",
+  zh: "/cv/CV_ZH.pdf",
+  ja: "/cv/CV_JA.pdf",
+};
 
 /** Métricas verificables del CV (.tex). Sin cifras inventadas. */
 export const METRICS = [

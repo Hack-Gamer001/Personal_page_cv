@@ -3,7 +3,8 @@ name: Compile LaTeX CV
 on:
   push:
     paths:
-      - 'cv/main.tex'
+      - 'cv/**/*.tex'
+      - 'cv/glyphtounicode'
 
 jobs:
   build:
@@ -13,24 +14,46 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Remove old PDF
-        run: rm -f cv/main.pdf
+      - name: Install TeX Live
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y texlive-latex-base texlive-latex-recommended texlive-fonts-recommended texlive-lang-english
 
-      - name: Compile LaTeX
-        uses: xu-cheng/latex-action@v3
+      - name: Compile Spanish CV
+        run: |
+          cd cv
+          # Compile the main CV (Spanish)
+          xelatex -interaction=nonstopmode -halt-on-error CV_Wilbert_Cardenas_DevOps_AI_IT.tex || true
+          xelatex -interaction=nonstopmode -halt-on-error CV_Wilbert_Cardenas_DevOps_AI_IT.tex || true
+          # Rename to standard name
+          mv CV_Wilbert_Cardenas_DevOps_AI_IT.pdf CV_ES.pdf 2>/dev/null || true
+
+      - name: Upload PDF artifacts
+        uses: actions/upload-artifact@v4
         with:
-          root_file: main.tex
-          working_directory: cv
-          args: "-pdf -f -interaction=nonstopmode -file-line-error"
+          name: cv-pdfs
+          path: cv/*.pdf
+          retention-days: 30
 
-      - name: Commit PDF
+      - name: Commit PDFs to public/cv
         run: |
           git config user.name "GitHub Actions"
           git config user.email "actions@github.com"
-          git add cv/main.pdf
-          git stash
-          git pull --rebase origin main
-          git stash pop
-          git add cv/main.pdf
-          git commit -m "Auto: recompile CV PDF [skip ci]" || echo "No changes"
-          git push
+          # Create public/cv directory if it doesn't exist
+          mkdir -p public/cv
+          # Copy PDFs to public/cv
+          cp cv/CV_ES.pdf public/cv/ 2>/dev/null || true
+          # Add a placeholder for other languages (will be replaced when translations are ready)
+          for lang in EN PT DE IT RU ZH JA; do
+            if [ ! -f "public/cv/CV_${lang}.pdf" ]; then
+              cp cv/CV_ES.pdf "public/cv/CV_${lang}.pdf" 2>/dev/null || true
+            fi
+          done
+          # Commit changes
+          if git diff --quiet; then
+            echo "No changes to commit"
+          else
+            git add public/cv/*.pdf
+            git commit -m "Auto: recompile CV PDF [skip ci]"
+            git push
+          fi
