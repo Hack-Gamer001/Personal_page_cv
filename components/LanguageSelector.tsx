@@ -1,5 +1,5 @@
 // LanguageSelector - selector de idioma con dropdown de lista
-// Muestra bandera, nombre actual y lista desplegable con todos los idiomas
+// Incluye animación de guía para nuevos usuarios
 "use client";
 
 import { useState, useEffect, useRef } from "react";
@@ -7,14 +7,39 @@ import { useState, useEffect, useRef } from "react";
 export default function LanguageSelector() {
   const [locale, setLocale] = useState<string>("es");
   const [open, setOpen] = useState(false);
+  const [showGuide, setShowGuide] = useState(true);
   const dropdownRef = useRef<HTMLDivElement>(null);
+  const guideTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
   // Leer localStorage en el cliente
   useEffect(() => {
     if (typeof window !== "undefined") {
       const stored = localStorage.getItem("locale") || "es";
       setLocale(stored);
+      
+      // Mostrar guía solo si es la primera vez que visita
+      // (si no hay otro flag guardado en localStorage)
+      const visitCount = parseInt(localStorage.getItem("visitCount") || "0");
+      if (visitCount === 0) {
+        setShowGuide(true);
+      } else {
+        setShowGuide(false);
+      }
+      
+      // Incrementar contador
+      localStorage.setItem("visitCount", (visitCount + 1).toString());
+      
+      // Ocultar guía después de 10 segundos si no hace click
+      guideTimeoutRef.current = setTimeout(() => {
+        setShowGuide(false);
+      }, 10000);
     }
+    
+    return () => {
+      if (guideTimeoutRef.current) {
+        clearTimeout(guideTimeoutRef.current);
+      }
+    };
   }, []);
 
   const locales: string[] = ["es", "en", "pt", "de", "it", "ru", "zh", "ja"];
@@ -48,6 +73,7 @@ export default function LanguageSelector() {
     localStorage.setItem("locale", nextLocale);
     setLocale(nextLocale);
     setOpen(false);
+    setShowGuide(false);
     
     // Actualizar la URL sin recargar (usando history API)
     const hash = window.location.hash || "";
@@ -69,11 +95,67 @@ export default function LanguageSelector() {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
+  // Animación de guía con esqueleto
+  const renderGuide = () => {
+    if (!showGuide) return null;
+    
+    return (
+      <div
+        style={{
+          position: "absolute",
+          top: "-40px",
+          right: "-30px",
+          animation: "pulse 2s infinite",
+          pointerEvents: "none",
+        }}
+      >
+        <div style={{
+          display: "flex",
+          alignItems: "center",
+          gap: "8px",
+          background: "var(--bg, #F8FAFC)",
+          border: "1px solid #3B82F6",
+          borderRadius: "8px",
+          padding: "6px 10px",
+          boxShadow: "0 0 0 2px rgba(59, 130, 246, 0.5)",
+          fontSize: "11px",
+          color: "var(--color, #334155)",
+          maxWidth: "150px",
+          wordWrap: "break-word",
+          zIndex: 99,
+        }}>
+          <span style={{ fontWeight: "600", color: "#3B82F6" }}>i</span>
+          <span>Cambia el idioma aquí</span>
+        </div>
+        {/* Flecha */}
+        <div style={{
+          position: "absolute",
+          top: "100%",
+          left: "50%",
+          transform: "translateX(-50%)",
+          border: "6px solid transparent",
+          borderTopColor: "#3B82F6",
+        }} />
+        
+        {/* Animación pulse */}
+        <style>{`
+          @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.6; }
+          }
+        `}</style>
+      </div>
+    );
+  };
+
   return (
     <div ref={dropdownRef} style={{ position: "relative", display: "inline-block" }}>
       {/* Botón principal */}
       <button
-        onClick={() => setOpen(!open)}
+        onClick={() => {
+          setOpen(!open);
+          setShowGuide(false);
+        }}
         style={{
           display: "inline-flex",
           alignItems: "center",
@@ -86,16 +168,20 @@ export default function LanguageSelector() {
           color: "var(--color, #334155)",
           cursor: "pointer",
           fontWeight: "600",
+          position: "relative",
         }}
       >
-        <span style={{ width: "20px", textAlign: "center", fontSize: "14px" }} title="Seleccionar idioma">
-          ⤷
+        <span style={{ width: "20px", textAlign: "center", fontSize: "16px" }}>
+          {showGuide ? "..." : "⤷"}
         </span>
-        <span style={{ width: "20px", textAlign: "center", fontSize: "14px" }} title={name}>
-          {flag}
+        <span style={{ width: "20px", textAlign: "center", fontSize: "14px" }}>
+          {showGuide ? "" : flag}
         </span>
-        <span>{name}</span>
+        <span>{showGuide ? "Idioma" : name}</span>
       </button>
+
+      {/* Guía animada */}
+      {renderGuide()}
 
       {/* Dropdown */}
       {open && (
