@@ -62,8 +62,10 @@ npm start                    # http://localhost:3000 (no dejar en segundo plano)
 - ~~Middleware excluyendo PDFs de next-intl~~ ✅ Hecho 2026-12-31 22:28
 - ~~Menú móvil funcionando~~ ✅ Hecho 2026-12-31 23:10 (id="menu-movil" agregado)
 - ~~Descarga CV desde Hero por idioma~~ ✅ Hecho 2026-12-31 23:10 (useLocale + CV_FILES)
+- ~~Selector de idioma funcionando~~ ✅ Hecho 2027-01-01 (window.location.href para recarga completa)
 - 2026-12-31 23:XX: **Fix menú móvil trabas y LanguageSelector**. El menú móvil tenía overlay fijo (`fixed inset-0`) que bloqueaba clics y el LanguageSelector usaba variables CSS no definidas. Arreglos: (1) overlay como elemento separado con click handler directo, (2) menú móvil como `fixed` con `top-16` (debajo del header), (3) LanguageSelector convertido a clases Tailwind sin variables CSS. Deploy verificado en Vercel.
 - 2026-12-31 23:XX:XX: **Fix z-index menú móvil y LanguageSelector en móvil**. El overlay tenía `z-50` y el menú móvil también `z-50`, causando conflictos. El dropdown del LanguageSelector necesitaba interacciones sin bloqueo. Arreglos: (1) overlay bajado a `z-40`, (2) menú móvil mantiene `z-50`, (3) LanguageSelector tiene `z-[100]` en botón, (4) se agregó `stopPropagation()` en handlers para evitar cierres accidentales. Deploy verificado en Vercel.
+- 2027-01-01: **Fix LanguageSelector navegación completa**. `router.push` no recarga la página completa, así que `NextIntlClientProvider` seguía con el locale anterior. Fix: usar `window.location.href` para navegación completa al cambiar idioma. Ahora el cambio de idioma funciona correctamente (PC y móvil) y el CV se descarga en el idioma seleccionado.
 
 <!-- BEGIN:nextjs-agent-rules -->
 
