@@ -1,10 +1,6 @@
 // Open Graph Image generator - returns PNG format (WhatsApp needs PNG, not SVG)
 // 1200x630px (standard OG ratio 1.91:1)
 import { ImageResponse } from '@vercel/og'
-import { Buffer } from 'buffer'
-
-// Inter font as TTF (base64 encoded minimal version)
-const interBold = Buffer.from("d09GMgABAAAAACh8ABEAAAAA3QAAEAAAAeAAAAC/QAABLW2F1tgAAAACdierYXhjb21tZXRkYXRhLm9yZ2FicwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAErQAAAgAAAAAAAAAAAAAAAAAAP//AAEAuQ==", 'base64');
 
 const texts = {
   es: { name: "Wilbert Junior", surname: "Cárdenas Alejo", role: "DevOps, IA Aplicada, Full Stack" },
@@ -53,14 +49,6 @@ export async function GET(request: Request) {
     {
       width: 1200,
       height: 630,
-      fonts: [
-        {
-          name: 'Inter',
-          style: 'normal',
-          weight: 700,
-          data: interBold,
-        },
-      ],
     }
   )
 }
