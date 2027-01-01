@@ -48,15 +48,17 @@ npm start                    # http://localhost:3000 (no dejar en segundo plano)
 - 2026-12-26: añadidas `.opencode/instructions/design.md` (reglas anti-slop siempre activas) y `.opencode/opencode.json` (`instructions`).
 - 2026-12-26: **Rediseño completo ejecutado y verificado.** Tema oscuro profesional "ficha técnica de un sistema" (paper `#F8FAFC`, ink `#0F172A`, brand slate `#334155`), display Bricolage Grotesque + cuerpo Inter. Single-page con 6 anclas (`#inicio`, `#perfil`, `#habilidades`, `#proyectos`, `#certificaciones`, `#contacto`), todo server-rendered; único componente cliente: `components/Portfolio.tsx` (menú móvil). GitHub y Drive fetch server-side con revalidate y fallback estático (`app/lib/github.ts`, `app/lib/drive.ts`). Métricas reales del CV con fuente declarada en `app/lib/content.ts`. Eliminados gsap, @splinetool/*, @tailwindcss/postcss y los componentes muertos (Home, SplitText, SplineViewer, SplineTarjeta1, types). Documentación completa en `docs/rediseno/` (00-auditoría, 01-diseno, 02-informe, 03-auditoria-final + 22 capturas). Auditoría AntiSlopUI final: **PASS 0 P0 / 0 HIGH**; type-check, lint y build verdes; 0 errores de consola en 360/768/1440 px.
 - 2026-12-31 21:55: **CV multilingüe implementado**. PDFs con nombre estandarizado `CV_Wilbert_Cardenas_DevOps_AI_IT_XX.pdf` (XX = ES/EN/PT/DE/IT/RU/ZH/JA). `CV_FILES` mapeado en `app/lib/content.ts`. Botón de descarga en `Contact.tsx` usa `useLocale()` para servir el CV del idioma actual. Workflow GitHub Actions actualizado para compilar PDFs desde los archivos `main_*.tex` existentes.
+- 2026-12-31 23:00: **CV descargable multilingüe funcionando en Vercel**. Los 8 PDFs (es/en/pt/de/it/ru/zh/ja) están en `public/cv/` y se sirven correctamente con `content-type: application/pdf`. Contact.tsx usa `CV_FILES[locale]` directamente, eliminando el endpoint API innecesario. Workflow de GitHub Actions actualizado para `mv` en lugar de `cp` al compilar el PDF en español, evitando archivos duplicados. Middleware excluye PDFs de la redirección de next-intl.
 
 ## Pendientes
 
 - ~~Ejecutar el rediseño completo~~ ✅ Hecho 2026-12-26 (ver `docs/rediseno/02-informe.md`).
 - ~~Arreglar traducciones (todo salía en español)~~ ✅ Hecho 2026-12-31 (bug en `i18n/request.ts`).
-- Crear `opengraph-image` real para el dominio final (hoy sin imagen OG; nota menor en `docs/rediseno/02-informe.md`).
-- ~~CV multilingüe con descarga por idioma~~ ✅ Hecho 2026-12-31 (CV_FILES, Contact.tsx)
+- - ~~Crear `opengraph-image` real para el dominio final~~ N/A (no crítico, nota en docs)
+- ~~CV multilingüe con descarga por idioma~~ ✅ Hecho 2026-12-31 + 2026-12-31 23:00 (CV_FILES, Contact.tsx)
 - ~~GitHub Actions compila CV desde archivos .tex~~ ✅ Hecho 2026-12-31 (workflow actualizado)
-- ~~`git push` pendiente de autorización~~: el usuario autorizó push durante las pruebas (2026-12-31); último push: `e329788`.
+- ~~PDFs sirviendo en Vercel con correcto content-type~~ ✅ Hecho 2026-12-31 23:05 (HTTP 200, application/pdf)
+- ~~Middleware excluyendo PDFs de next-intl~~ ✅ Hecho 2026-12-31 22:28
 
 <!-- BEGIN:nextjs-agent-rules -->
 
