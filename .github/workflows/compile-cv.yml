@@ -6,12 +6,15 @@ on:
       - 'cv/CV_Wilbert_Cardenas_DevOps_AI_IT.tex'
       - 'cv/main_*.tex'
       - 'cv/glyphtounicode'
+      - 'scripts/compile-cv.js'
+  workflow_dispatch:
 
 jobs:
   build:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+
     steps:
       - uses: actions/checkout@v4
 
@@ -28,56 +31,46 @@ jobs:
           xelatex -interaction=nonstopmode -halt-on-error CV_Wilbert_Cardenas_DevOps_AI_IT.tex 2>&1 || true
           xelatex -interaction=nonstopmode -halt-on-error CV_Wilbert_Cardenas_DevOps_AI_IT.tex 2>&1 || true
           
-          # Check if PDF was created
+          # Check if PDF was created and rename with correct suffix
           if [ -f "CV_Wilbert_Cardenas_DevOps_AI_IT.pdf" ]; then
-            echo "Successfully compiled Spanish CV: CV_Wilbert_Cardenas_DevOps_AI_IT.pdf"
-            # Copy as Spanish CV with suffix
             cp CV_Wilbert_Cardenas_DevOps_AI_IT.pdf CV_Wilbert_Cardenas_DevOps_AI_IT_es.pdf
-            echo "Created CV_Wilbert_Cardenas_DevOps_AI_IT_es.pdf"
+            echo "Successfully compiled Spanish CV: CV_Wilbert_Cardenas_DevOps_AI_IT_es.pdf"
           else
             echo "Warning: Spanish CV compilation may have failed"
+            exit 1
           fi
 
       - name: Compile translated CVs from main_*.tex files
         run: |
           cd cv
           
-          # Map of language codes to tex file prefixes
-          declare -A LANG_FILES
-          LANG_FILES["es"]="main_es"
-          LANG_FILES["en"]="main_en"
-          LANG_FILES["pt"]="main_pt"
-          LANG_FILES["de"]="main_de"
-          LANG_FILES["it"]="main_it"
-          LANG_FILES["ru"]="main_ru"
-          LANG_FILES["zh"]="main_zh"
-          LANG_FILES["ja"]="main_ja"
+          # Language code to tex file mapping
+          # en=English, pt=Portuguese, de=German, it=Italian, ru=Russian, zh=Chinese, ja=Japanese
           
-          # Compile each language
-          for lang in es en pt de it ru zh ja; do
+          # Compile each translated language
+          for lang in en pt de it ru zh ja; do
             tex_file="main_${lang}.tex"
             output_pdf="CV_Wilbert_Cardenas_DevOps_AI_IT_${lang}.pdf"
             
-            if [ "$lang" = "es" ]; then
-              # Spanish is already compiled above as CV_ES.pdf
-              if [ -f "CV_Wilbert_Cardenas_DevOps_AI_IT_es.pdf" ]; then
-                echo "Spanish CV already compiled"
+            if [ -f "$tex_file" ]; then
+              echo "Compiling $tex_file -> $output_pdf..."
+              xelatex -interaction=nonstopmode -halt-on-error "$tex_file" 2>&1 || true
+              xelatex -interaction=nonstopmode -halt-on-error "$tex_file" 2>&1 || true
+              
+              # Find and rename the output PDF
+              base_pdf="${tex_file%.tex}.pdf"
+              if [ -f "$base_pdf" ]; then
+                mv "$base_pdf" "$output_pdf"
+                echo "Created $output_pdf"
+              else
+                echo "Warning: Could not find compiled PDF for $lang, using Spanish placeholder"
+                # Use Spanish CV as placeholder for missing translations
+                cp CV_Wilbert_Cardenas_DevOps_AI_IT_es.pdf "$output_pdf"
               fi
             else
-              if [ -f "$tex_file" ]; then
-                echo "Compiling $tex_file -> $output_pdf..."
-                xelatex -interaction=nonstopmode -halt-on-error "$tex_file" 2>&1 || true
-                xelatex -interaction=nonstopmode -halt-on-error "$tex_file" 2>&1 || true
-                
-                # Find and rename the output PDF
-                if [ -f "${tex_file%.tex}.pdf" ]; then
-                  mv "${tex_file%.tex}.pdf" "$output_pdf"
-                  echo "Created $output_pdf"
-                fi
-              else
-                echo "Skipping $lang: $tex_file not found (using Spanish placeholder)"
-                cp CV_Wilbert_Cardenas_DevOps_AI_IT_es.pdf "$output_pdf" 2>/dev/null || true
-              fi
+              echo "Warning: $tex_file not found, using Spanish placeholder for $lang"
+              # Create placeholder from Spanish CV
+              cp CV_Wilbert_Cardenas_DevOps_AI_IT_es.pdf "$output_pdf"
             fi
           done
 
@@ -92,6 +85,7 @@ jobs:
         run: |
           git config user.name "GitHub Actions"
           git config user.email "actions@github.com"
+          
           # Create public/cv directory if it doesn't exist
           mkdir -p public/cv
           
@@ -109,6 +103,6 @@ jobs:
             echo "No changes to commit"
           else
             git add public/cv/*.pdf
-            git commit -m "Auto: recompile CV PDF [skip ci]"
+            git commit -m "docs: add compiled CV PDF files [skip ci]"
             git push
           fi
