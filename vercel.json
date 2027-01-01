@@ -1,4 +1,9 @@
 {
+  "functions": {
+    "api/cv/route": {
+      "runtime": "nodejs20"
+    }
+  },
   "headers": [
     {
       "source": "/api/cv",
