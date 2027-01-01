@@ -14,8 +14,10 @@
 \setCJKmainfont{Noto Sans CJK JP}
 \setmainfont{DejaVu Sans}
 
-\input{glyphtounicode}
-\pdfgentounicode=1
+\ifdefined\pdfglyphtounicode
+  \input{glyphtounicode}
+  \pdfgentounicode=1
+\fi
 
 \definecolor{accentblue}{RGB}{25,95,185}
 \definecolor{graytext}{RGB}{80,80,80}
