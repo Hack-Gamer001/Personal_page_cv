@@ -12,6 +12,7 @@ export const PROFILE = {
   location: "Cusco, Perú",
   email: "WJ918xd@hotmail.com",
   phone: "+51 975 604 394",
+  whatsappHandle: "@___W___Hack",
   availability: "Disponible para proyectos freelance y posiciones full-time.",
   summary:
     "Ingeniero de Sistemas senior con más de 6 años diseñando e implementando infraestructura crítica, pipelines de IA generativa y aplicaciones full stack escalables. Experto en arquitecturas de virtualización con Proxmox VE, orquestación contenerizada (Docker, Kubernetes) y visión computacional con modelos locales (YOLO, Qwen2.5-VL). Integro experiencia técnica con diseño gráfico y modelado 3D para crear soluciones completas desde la capa de red hasta la interfaz de usuario y entornos inmersivos.",
@@ -21,7 +22,7 @@ export const LINKS = {
   github: "https://github.com/Hack-Gamer001",
   linkedin: "https://www.linkedin.com/in/wilbert-j001/",
   behance: "https://www.behance.net/djmixwtffa20cb",
-  whatsapp: "https://wa.me/51975604394",
+  whatsapp: "https://wa.me/@___W___Hack",
   discord: "https://discordapp.com/users/745369894492831815",
   cv: "/cv/CV_Wilbert_Cardenas_DevOps_AI_IT_es.pdf",
   portfolioRepo: "https://github.com/Hack-Gamer001/Personal_page_cv",
@@ -247,7 +248,7 @@ export interface ChannelItem {
 
 export const CHANNELS: readonly ChannelItem[] = [
   { label: "Correo", value: PROFILE.email, href: `mailto:${PROFILE.email}` },
-  { label: "WhatsApp", value: PROFILE.phone, href: LINKS.whatsapp },
+  { label: "WhatsApp", value: PROFILE.whatsappHandle, href: LINKS.whatsapp },
   { label: "LinkedIn", value: "linkedin.com/in/wilbert-j001", href: LINKS.linkedin },
   { label: "GitHub", value: "github.com/Hack-Gamer001", href: LINKS.github },
   { label: "Behance", value: "behance.net/djmixwtffa20cb", href: LINKS.behance },
