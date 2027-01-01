@@ -255,6 +255,8 @@ export const CHANNELS: readonly ChannelItem[] = [
   { label: "Discord", value: "wilbert #001", href: LINKS.discord },
 ] as const;
 
+// Force Vercel cache bust: WhatsApp handle updated to @___W___Hack
+
 export const NAV_SECTIONS = [
   { id: "perfil", label: "Perfil" },
   { id: "habilidades", label: "Habilidades" },
