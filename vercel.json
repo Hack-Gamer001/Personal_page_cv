@@ -19,5 +19,11 @@
         }
       ]
     }
-  ]
+  ],
+  "git": {
+    "enabled": true,
+    "deploymentEnabled": {
+      "main": true
+    }
+  }
 }
