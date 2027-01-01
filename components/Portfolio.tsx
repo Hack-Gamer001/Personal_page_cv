@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Award, FolderGit2, Github, Home, Linkedin, Mail, Menu, User, Wrench, X } from "lucide-react";
+import LanguageSelector from "./LanguageSelector";
 
 import Hero from "@/app/sections/Hero";
 import About from "@/app/sections/About";
@@ -126,21 +127,13 @@ export default function Portfolio({ repos, categories, totalCerts, folderUrl }: 
           >
             {menuOpen ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
           </button>
-        </div>
 
-        {menuOpen && (
-          <div id="menu-movil" className="animate-fade-in border-t border-line bg-surface lg:hidden">
-            <nav aria-label={t("navMovil")} className="mx-auto grid max-w-6xl gap-1 px-4 py-3 sm:px-6">
-              {links(true)}
-            </nav>
-          </div>
-        )}
+          <LanguageSelector />
+        </div>
       </header>
 
-      <main id="contenido" className="flex-1">
-        <div key={activeTab} className="tab-enter">
-          {content[activeTab]}
-        </div>
+      <main id="contenido" className="tab-enter">
+        {content[activeTab]}
       </main>
 
       <footer className="border-t border-line bg-surface/40">
