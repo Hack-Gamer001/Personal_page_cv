@@ -77,8 +77,8 @@ export default function LanguageSelector() {
         style={{
           display: "inline-flex",
           alignItems: "center",
-          gap: "6px",
-          padding: "6px 12px",
+          gap: "4px",
+          padding: "6px 10px",
           backgroundColor: "var(--bg, #F8FAFC)",
           border: "1px solid var(--border, #D1D5DB)",
           borderRadius: "999px",
@@ -88,11 +88,13 @@ export default function LanguageSelector() {
           fontWeight: "600",
         }}
       >
-        <span style={{ width: "20px", textAlign: "center", fontSize: "13px" }} title={name}>
+        <span style={{ width: "20px", textAlign: "center", fontSize: "14px" }} title="Seleccionar idioma">
+          ⤷
+        </span>
+        <span style={{ width: "20px", textAlign: "center", fontSize: "14px" }} title={name}>
           {flag}
         </span>
-        {name}
-        <span style={{ marginLeft: "4px", opacity: 0.6 }}>▼</span>
+        <span>{name}</span>
       </button>
 
       {/* Dropdown */}
@@ -111,7 +113,8 @@ export default function LanguageSelector() {
             minWidth: "180px",
           }}
         >
-          <div style={{ fontSize: "11px", color: "var(--color, #334155)" }}>
+          <div style={{ fontSize: "11px", color: "var(--color, #334155)", padding: "4px 12px" }}>
+            Selecciona el idioma:
             {locales.map((l) => (
               <button
                 key={l}
@@ -127,6 +130,8 @@ export default function LanguageSelector() {
                   cursor: "pointer",
                   textAlign: "left",
                   fontSize: "12px",
+                  borderRadius: "6px",
+                  transition: "background-color 0.2s",
                 }}
               >
                 <span style={{ fontSize: "16px" }}>{localeFlags[l]}</span>
