@@ -2,11 +2,9 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { useRouter } from "next/navigation";
 
 export default function LanguageSelector() {
   const [locale, setLocale] = useState<string>("es");
-  const router = useRouter();
 
   // Leer localStorage en el cliente
   useEffect(() => {
@@ -51,10 +49,14 @@ export default function LanguageSelector() {
       localStorage.setItem("locale", nextLocale);
       setLocale(nextLocale);
       
-      // Redirigir a la nueva URL con el locale
-      // Mantener la parte actual del hash (pestaña)
+      // Actualizar la URL sin recargar (usando history API)
+      // Mantiene el hash actual si existe
       const hash = window.location.hash || "";
-      router.replace(`/${nextLocale}${hash}`);
+      window.history.replaceState({}, "", `/${nextLocale}${hash}`);
+      
+      // Disparar evento para que el layout sepa que el locale cambió
+      const event = new CustomEvent("localeChanged", { detail: nextLocale });
+      window.dispatchEvent(event);
     }
   };
 
