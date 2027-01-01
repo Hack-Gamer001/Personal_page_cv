@@ -4,7 +4,6 @@
 
 import { useCallback, useEffect, useState, useRef } from "react";
 import { useLocale } from "next-intl";
-import { useRouter } from "next/navigation";
 
 // Lista de idiomas soportados
 const LOCALIZATION_CODES = ["es", "en", "pt", "de", "it", "ru", "zh", "ja"] as const;
@@ -43,7 +42,6 @@ export default function LanguageSelector({ onChange }: LanguageSelectorProps) {
   const [showGuide, setShowGuide] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
   const hasShownGuideRef = useRef(false);
-  const router = useRouter();
 
   // Usar el locale actual de next-intl
   const locale = useLocale() as Locale;
@@ -96,15 +94,14 @@ export default function LanguageSelector({ onChange }: LanguageSelectorProps) {
         onChange(nextLocale);
       }
 
-      // Navegar al nuevo locale
+      // Navegar al nuevo locale con recarga completa
+      // Esto es necesario porque NextIntlClientProvider recibe el locale del servidor
       const hash = typeof window !== "undefined" ? window.location.hash : "";
       
-      // Si ya estamos en un locale no-es, navegamos directamente al nuevo
-      // Si estamos en es, navegamos a /es (ruta raíz con locale)
       if (nextLocale === "es") {
-        router.push(hash ? `/${hash}` : "/");
+        window.location.href = hash ? `/${hash}` : "/";
       } else {
-        router.push(`/${nextLocale}${hash ? `/${hash}` : ""}`);
+        window.location.href = `/${nextLocale}${hash ? `/${hash}` : ""}`;
       }
     },
     [onChange]
