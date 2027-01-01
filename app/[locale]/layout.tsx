@@ -69,7 +69,7 @@ export default async function LocaleLayout({
         <meta property="og:url" content="https://personal-page-cv.vercel.app" />
         <meta property="og:type" content="website" />
         <meta property="og:locale" content={locale} />
-        <meta property="og:image" content="/og-image.png" />
+        <meta property="og:image" content="https://personal-page-cv.vercel.app/og-image.png" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={fullName} />
         <meta name="twitter:description" content={description} />
