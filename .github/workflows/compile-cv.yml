@@ -3,7 +3,8 @@ name: Compile LaTeX CV
 on:
   push:
     paths:
-      - 'cv/**/*.tex'
+      - 'cv/CV_Wilbert_Cardenas_DevOps_AI_IT.tex'
+      - 'cv/main_*.tex'
       - 'cv/glyphtounicode'
 
 jobs:
@@ -17,16 +18,45 @@ jobs:
       - name: Install TeX Live
         run: |
           sudo apt-get update
-          sudo apt-get install -y texlive-latex-base texlive-latex-recommended texlive-fonts-recommended texlive-lang-english
+          sudo apt-get install -y texlive-latex-base texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended texlive-lang-english
 
       - name: Compile Spanish CV
         run: |
           cd cv
-          # Compile the main CV (Spanish)
+          # Compile the main CV (Spanish) - run twice for cross-references
           xelatex -interaction=nonstopmode -halt-on-error CV_Wilbert_Cardenas_DevOps_AI_IT.tex || true
           xelatex -interaction=nonstopmode -halt-on-error CV_Wilbert_Cardenas_DevOps_AI_IT.tex || true
-          # Rename to standard name
-          mv CV_Wilbert_Cardenas_DevOps_AI_IT.pdf CV_ES.pdf 2>/dev/null || true
+          
+      - name: Compile language-specific CVs
+        run: |
+          cd cv
+          # Map of language codes to tex file prefixes
+          declare -A LANG_FILES
+          LANG_FILES["es"]="main_es"
+          LANG_FILES["en"]="main_en"
+          LANG_FILES["pt"]="main_pt"
+          LANG_FILES["de"]="main_de"
+          LANG_FILES["it"]="main_it"
+          LANG_FILES["ru"]="main_ru"
+          LANG_FILES["zh"]="main_zh"
+          LANG_FILES["ja"]="main_ja"
+          
+          for lang in es en pt de it ru zh ja; do
+            tex_file="main_${lang}.tex"
+            if [ -f "$tex_file" ]; then
+              echo "Compiling $tex_file -> CV_$(echo $lang | tr '[:lower:]' '[:upper:]').pdf"
+              xelatex -interaction=nonstopmode -halt-on-error "$tex_file" || true
+              xelatex -interaction=nonstopmode -halt-on-error "$tex_file" || true
+              # Map Spanish PDF to CV_ES.pdf
+              if [ "$lang" = "es" ]; then
+                mv CV_Wilbert_Cardenas_DevOps_AI_IT.pdf CV_ES.pdf 2>/dev/null || mv main_es.pdf CV_ES.pdf 2>/dev/null || true
+              else
+                mv main_${lang}.pdf "CV_$(echo $lang | tr '[:lower:]' '[:upper:]').pdf" 2>/dev/null || true
+              fi
+            else
+              echo "Skipping $tex_file (not found)"
+            fi
+          done
 
       - name: Upload PDF artifacts
         uses: actions/upload-artifact@v4
@@ -41,14 +71,24 @@ jobs:
           git config user.email "actions@github.com"
           # Create public/cv directory if it doesn't exist
           mkdir -p public/cv
-          # Copy PDFs to public/cv
-          cp cv/CV_ES.pdf public/cv/ 2>/dev/null || true
-          # Add a placeholder for other languages (will be replaced when translations are ready)
-          for lang in EN PT DE IT RU ZH JA; do
-            if [ ! -f "public/cv/CV_${lang}.pdf" ]; then
-              cp cv/CV_ES.pdf "public/cv/CV_${lang}.pdf" 2>/dev/null || true
+          
+          # Copy available PDFs to public/cv
+          for pdf in cv/CV_*.pdf; do
+            if [ -f "$pdf" ]; then
+              filename=$(basename "$pdf")
+              cp "$pdf" "public/cv/$filename"
+              echo "Copied $pdf to public/cv/"
             fi
           done
+          
+          # Ensure all 8 language PDFs exist (copy from Spanish if missing)
+          for lang in ES EN PT DE IT RU ZH JA; do
+            if [ ! -f "public/cv/CV_${lang}.pdf" ] && [ -f "public/cv/CV_ES.pdf" ]; then
+              cp public/cv/CV_ES.pdf "public/cv/CV_${lang}.pdf"
+              echo "Created placeholder CV_${lang}.pdf from Spanish version"
+            fi
+          done
+          
           # Commit changes
           if git diff --quiet; then
             echo "No changes to commit"
