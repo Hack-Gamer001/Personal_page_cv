@@ -97,18 +97,17 @@ export default function LanguageSelector({ onChange }: LanguageSelectorProps) {
       }
 
       // Navegar al nuevo locale
-      // middleware config: localePrefix: "always" - todas las rutas llevan locale
       const hash = typeof window !== "undefined" ? window.location.hash : "";
       
-      // Si el locale actual es el predeterminado (es) y vamos a otro idioma
-      if (locale === "es") {
-        router.push(`/${nextLocale}${hash}`);
+      // Si ya estamos en un locale no-es, navegamos directamente al nuevo
+      // Si estamos en es, navegamos a /es (ruta raíz con locale)
+      if (nextLocale === "es") {
+        router.push(hash ? `/${hash}` : "/");
       } else {
-        // Si ya estamos en un locale no-es, navegamos directamente al nuevo
-        router.push(`/${nextLocale}${hash}`);
+        router.push(`/${nextLocale}${hash ? `/${hash}` : ""}`);
       }
     },
-    [locale, onChange, router]
+    [onChange]
   );
 
   const currentLocale = locale;
