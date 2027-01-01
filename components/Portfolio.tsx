@@ -101,33 +101,6 @@ export default function Portfolio({ repos, categories, totalCerts, folderUrl }: 
 
   return (
   <div className="flex min-h-screen flex-col bg-paper text-ink">
-    {/* Menú móvil - Next.js recommended pattern */}
-    <div id="menu-movil" className="fixed inset-0 z-50 bg-black/50 transition-opacity lg:hidden">
-      {menuOpen && (
-        <div 
-          className="absolute right-0 top-0 z-50 mx-4 mt-16 w-64 max-w-[80%] rounded-xl border border-line bg-surface p-4 shadow-xl"
-          onClick={(e) => {
-            e.stopPropagation();
-            setMenuOpen(false);
-          }}
-        >
-          <div className="space-y-2">
-            {TABS.map(({ id, icon: Icon }) => (
-              <a
-                key={id}
-                href={`#${id}`}
-                onClick={() => setMenuOpen(false)}
-                className="flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium text-ink hover:bg-raised"
-              >
-                <Icon className="h-5 w-5" />
-                {t(id)}
-              </a>
-            ))}
-          </div>
-        </div>
-      )}
-    </div>
-
     <header className="sticky top-0 z-40 border-b border-line bg-paper/85 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
         <a href="#inicio" className="flex items-center gap-3 rounded-md p-1" aria-label={t("irInicio")}>
@@ -159,25 +132,51 @@ export default function Portfolio({ repos, categories, totalCerts, folderUrl }: 
       </div>
     </header>
 
+    {/* Menú móvil - Next.js recommended pattern */}
+    {menuOpen && (
+      <>
+        <div 
+          id="menu-movil"
+          className="fixed inset-0 z-50 bg-black/50 transition-opacity lg:hidden"
+          onClick={() => setMenuOpen(false)}
+        />
+        <div className="fixed right-0 top-16 z-50 mx-4 mt-16 w-64 max-w-[80%] rounded-xl border border-line bg-surface p-4 shadow-xl lg:hidden">
+          <div className="space-y-2">
+            {TABS.map(({ id, icon: Icon }) => (
+              <a
+                key={id}
+                href={`#${id}`}
+                onClick={() => setMenuOpen(false)}
+                className="flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium text-ink hover:bg-raised"
+              >
+                <Icon className="h-5 w-5" />
+                {t(id)}
+              </a>
+            ))}
+          </div>
+        </div>
+      </>
+    )}
+
     <main id="contenido" className="tab-enter">
       {content[activeTab]}
     </main>
 
-      <footer className="border-t border-line bg-surface/40">
-        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-4 py-6 text-sm text-muted sm:flex-row sm:px-6">
-          <p>© {new Date().getFullYear()} Wilbert Junior Cárdenas Alejo — Cusco, Perú</p>
-          <div className="flex items-center gap-4">
-            <a href={LINKS.github} target="_blank" rel="noopener noreferrer" className={footerLink}>
-              <Github className="h-4 w-4" aria-hidden="true" />
-              GitHub
-            </a>
-            <a href={LINKS.linkedin} target="_blank" rel="noopener noreferrer" className={footerLink}>
-              <Linkedin className="h-4 w-4" aria-hidden="true" />
-              LinkedIn
-            </a>
-          </div>
+    <footer className="border-t border-line bg-surface/40">
+      <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-4 py-6 text-sm text-muted sm:flex-row sm:px-6">
+        <p>© {new Date().getFullYear()} Wilbert Junior Cárdenas Alejo — Cusco, Perú</p>
+        <div className="flex items-center gap-4">
+          <a href={LINKS.github} target="_blank" rel="noopener noreferrer" className={footerLink}>
+            <Github className="h-4 w-4" aria-hidden="true" />
+            GitHub
+          </a>
+          <a href={LINKS.linkedin} target="_blank" rel="noopener noreferrer" className={footerLink}>
+            <Linkedin className="h-4 w-4" aria-hidden="true" />
+            LinkedIn
+          </a>
         </div>
-      </footer>
-    </div>
-  );
+      </div>
+    </footer>
+  </div>
+);
 }
