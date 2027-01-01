@@ -79,8 +79,8 @@ export default function Contact() {
   const t = useTranslations("contact");
   const locale = useLocale();
   
-  // URL del endpoint API para descargar el CV del idioma actual
-  const cvUrl = `/api/cv?locale=${locale}`;
+  // URL directa al PDF del idioma actual en public/cv/
+  const cvUrl = CV_FILES[locale] || "/cv/CV_Wilbert_Cardenas_DevOps_AI_IT_es.pdf";
   
   const tr = (key: string) => {
     try {
