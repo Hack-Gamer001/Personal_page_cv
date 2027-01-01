@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - 'cv/CV_Wilbert_Cardenas_DevOps_AI_IT.tex'
+      - 'cv/main_*.tex'
       - 'cv/glyphtounicode'
 
 jobs:
@@ -19,7 +20,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y texlive-latex-base texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended texlive-lang-english
 
-      - name: Compile Spanish CV
+      - name: Compile Spanish CV (source)
         run: |
           cd cv
           # Compile the main CV (Spanish) - run twice for cross-references
@@ -29,13 +30,56 @@ jobs:
           
           # Check if PDF was created
           if [ -f "CV_Wilbert_Cardenas_DevOps_AI_IT.pdf" ]; then
-            echo "Successfully compiled Spanish CV"
-            # Rename to standard Spanish name
-            cp CV_Wilbert_Cardenas_DevOps_AI_IT.pdf CV_ES.pdf
-            echo "Created CV_ES.pdf"
+            echo "Successfully compiled Spanish CV: CV_Wilbert_Cardenas_DevOps_AI_IT.pdf"
+            # Copy as Spanish CV with suffix
+            cp CV_Wilbert_Cardenas_DevOps_AI_IT.pdf CV_Wilbert_Cardenas_DevOps_AI_IT_es.pdf
+            echo "Created CV_Wilbert_Cardenas_DevOps_AI_IT_es.pdf"
           else
             echo "Warning: Spanish CV compilation may have failed"
           fi
+
+      - name: Compile translated CVs from main_*.tex files
+        run: |
+          cd cv
+          
+          # Map of language codes to tex file prefixes
+          declare -A LANG_FILES
+          LANG_FILES["es"]="main_es"
+          LANG_FILES["en"]="main_en"
+          LANG_FILES["pt"]="main_pt"
+          LANG_FILES["de"]="main_de"
+          LANG_FILES["it"]="main_it"
+          LANG_FILES["ru"]="main_ru"
+          LANG_FILES["zh"]="main_zh"
+          LANG_FILES["ja"]="main_ja"
+          
+          # Compile each language
+          for lang in es en pt de it ru zh ja; do
+            tex_file="main_${lang}.tex"
+            output_pdf="CV_Wilbert_Cardenas_DevOps_AI_IT_${lang}.pdf"
+            
+            if [ "$lang" = "es" ]; then
+              # Spanish is already compiled above as CV_ES.pdf
+              if [ -f "CV_Wilbert_Cardenas_DevOps_AI_IT_es.pdf" ]; then
+                echo "Spanish CV already compiled"
+              fi
+            else
+              if [ -f "$tex_file" ]; then
+                echo "Compiling $tex_file -> $output_pdf..."
+                xelatex -interaction=nonstopmode -halt-on-error "$tex_file" 2>&1 || true
+                xelatex -interaction=nonstopmode -halt-on-error "$tex_file" 2>&1 || true
+                
+                # Find and rename the output PDF
+                if [ -f "${tex_file%.tex}.pdf" ]; then
+                  mv "${tex_file%.tex}.pdf" "$output_pdf"
+                  echo "Created $output_pdf"
+                fi
+              else
+                echo "Skipping $lang: $tex_file not found (using Spanish placeholder)"
+                cp CV_Wilbert_Cardenas_DevOps_AI_IT_es.pdf "$output_pdf" 2>/dev/null || true
+              fi
+            fi
+          done
 
       - name: Upload PDF artifacts
         uses: actions/upload-artifact@v4
@@ -51,17 +95,12 @@ jobs:
           # Create public/cv directory if it doesn't exist
           mkdir -p public/cv
           
-          # Copy Spanish CV to public/cv
-          if [ -f "cv/CV_ES.pdf" ]; then
-            cp cv/CV_ES.pdf public/cv/
-            echo "Copied CV_ES.pdf to public/cv/"
-          fi
-          
-          # Copy to other language placeholders (same content for now)
-          for lang in EN PT DE IT RU ZH JA; do
-            if [ ! -f "public/cv/CV_${lang}.pdf" ] && [ -f "cv/CV_ES.pdf" ]; then
-              cp cv/CV_ES.pdf "public/cv/CV_${lang}.pdf"
-              echo "Created placeholder CV_${lang}.pdf from Spanish version"
+          # Copy available PDFs to public/cv
+          for pdf in cv/CV_Wilbert_Cardenas_DevOps_AI_IT_*.pdf; do
+            if [ -f "$pdf" ]; then
+              filename=$(basename "$pdf")
+              cp "$pdf" "public/cv/$filename"
+              echo "Copied $pdf to public/cv/"
             fi
           done
           

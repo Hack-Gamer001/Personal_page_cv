@@ -23,21 +23,21 @@ export const LINKS = {
   behance: "https://www.behance.net/djmixwtffa20cb",
   whatsapp: "https://wa.me/51975604394",
   discord: "https://discordapp.com/users/745369894492831815",
-  cv: "/cv/CV_ES.pdf",
+  cv: "/cv/CV_Wilbert_Cardenas_DevOps_AI_IT_es.pdf",
   portfolioRepo: "https://github.com/Hack-Gamer001/Personal_page_cv",
   portfolioLive: "https://personal-page-cv.vercel.app",
 } as const;
 
-// Mapeo de locale a archivo CV
+// Mapeo de locale a archivo CV con sufijo de idioma
 export const CV_FILES: Record<string, string> = {
-  es: "/cv/CV_ES.pdf",
-  en: "/cv/CV_EN.pdf",
-  pt: "/cv/CV_PT.pdf",
-  de: "/cv/CV_DE.pdf",
-  it: "/cv/CV_IT.pdf",
-  ru: "/cv/CV_RU.pdf",
-  zh: "/cv/CV_ZH.pdf",
-  ja: "/cv/CV_JA.pdf",
+  es: "/cv/CV_Wilbert_Cardenas_DevOps_AI_IT_es.pdf",
+  en: "/cv/CV_Wilbert_Cardenas_DevOps_AI_IT_en.pdf",
+  pt: "/cv/CV_Wilbert_Cardenas_DevOps_AI_IT_pt.pdf",
+  de: "/cv/CV_Wilbert_Cardenas_DevOps_AI_IT_de.pdf",
+  it: "/cv/CV_Wilbert_Cardenas_DevOps_AI_IT_it.pdf",
+  ru: "/cv/CV_Wilbert_Cardenas_DevOps_AI_IT_ru.pdf",
+  zh: "/cv/CV_Wilbert_Cardenas_DevOps_AI_IT_zh.pdf",
+  ja: "/cv/CV_Wilbert_Cardenas_DevOps_AI_IT_ja.pdf",
 };
 
 /** Métricas verificables del CV (.tex). Sin cifras inventadas. */
