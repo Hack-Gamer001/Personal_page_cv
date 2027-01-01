@@ -1,0 +1,167 @@
+%-------------------------
+% CV ATS - Wilbert Junior Cárdenas Alejo (IT)
+%-------------------------
+\documentclass[letterpaper,10pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage[margin=0.55in]{geometry}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\input{glyphtounicode}
+\pdfgentounicode=1
+
+\definecolor{accentblue}{RGB}{25,95,185}
+\definecolor{graytext}{RGB}{80,80,80}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlist[itemize]{leftmargin=0.18in,itemsep=0pt,topsep=0pt,parsep=0pt}
+
+\titleformat{\section}{\color{accentblue}\bfseries\normalsize\uppercase}{}{0em}{}[\titlerule]
+\titlespacing*{\section}{0pt}{8pt}{5pt}
+
+\newcommand{\cventry}[4]{%
+  \vspace{4pt}\textbf{#1}\hfill\textbf{#2}\par
+  {\small\color{graytext}\textit{#3}\hfill\textit{#4}}\par
+}
+\newcommand{\cvproject}[3]{%
+  \vspace{4pt}\textbf{#1}\hfill\textbf{#2}\par
+  {\small\color{accentblue}\textit{#3}}\par
+}
+\newcommand{\skill}[2]{\textbf{#1:} #2\par\vspace{2pt}}
+
+\begin{document}
+
+%========== HEADER ==========
+\begin{center}
+  {\LARGE\bfseries WILBERT JUNIOR C\'ARDENAS ALEJO}\\[3pt]
+  {\color{accentblue}Sviluppatore Full Stack $\cdot$ DevOps $\cdot$ IA Applicata $\cdot$ Infrastruttura IT}\\[4pt]
+  {\small +51 975 604 394 $|$ \href{mailto:WJ918xd@hotmail.com}{WJ918xd@hotmail.com} $|$ Cusco, Perú}\\[2pt]
+  {\small \href{https://linkedin.com/in/wilbert-j001}{linkedin.com/in/wilbert-j001} $|$
+  \href{https://github.com/Hack-Gamer001}{github.com/Hack-Gamer001}}\\[2pt]
+  {\small \href{https://personal-page-cv.vercel.app}{personal-page-cv.vercel.app} $|$
+  \href{https://behance.net/djmixwtffa20cb}{behance.net/djmixwtffa20cb}}
+\end{center}
+
+%========== PROFILE ==========
+\section{Profilo Professionale}
+Laurea in Ingegneria dei Sistemi che ha iniziato a creare progetti tecnologici a 15 anni,
+con oltre 6 anni di esperienza nello sviluppo di progetti e servizi. Esperienza in applicazioni web e mobile,
+sistemi di gestione, infrastruttura virtualizzata, automazione dei processi e intelligenza artificiale applicata.
+Complementa il lavoro tecnico con design grafico e modellazione 3D. Disponibile per positioni a tempo pieno
+e progetti freelance.
+
+%========== SKILLS ==========
+\section{Competenze Tecniche}
+\skill{Linguaggi}{Python, Java, JavaScript, TypeScript, C, C++, C\#, PHP, Kotlin, Go, Rust, Ruby, Lua, Dart, Swift, Bash, SQL, HTML5, CSS3}
+\skill{Web e Backend}{React, Next.js, Angular, Vue.js, Tailwind CSS, Bootstrap, Node.js, Express, Spring Boot, Laravel, Django, Flask, FastAPI, API REST}
+\skill{Mobile}{Android, Android Studio, Kotlin, Flutter, integrazione GPS e mappe}
+\skill{Database}{MySQL, MariaDB, PostgreSQL, MongoDB, SQLite, Redis, Firebase}
+\skill{Infrastruttura e DevOps}{Proxmox VE, Docker, Kubernetes, Nginx, TrueNAS/ZFS, BIND9, Tailscale, Cloudflare, Vercel, n8n}
+\skill{Sistemi Operativi}{Arch Linux (Omarchy), Debian, Ubuntu, Parrot OS, Kali Linux, Windows, Android}
+\skill{Intelligenza Artificiale}{PyTorch, TensorFlow, OpenCV, YOLO, Qwen2.5-VL, LM Studio, Ollama, Stable Diffusion, ComfyUI, PaddleOCR, LangChain, Hugging Face}
+\skill{Sicurezza Informatica e Reti}{Nmap, Wireshark, Burp Suite, Metasploit, OWASP ZAP, John the Ripper, Hashcat, Hydra, sqlmap, Aircrack-ng, Cisco Packet Tracer, VLAN, Subnetting, SSH, Firewalls}
+\skill{Piatforme per Esercizi di Sicurezza}{Hack The Box, TryHackMe}
+\skill{sur Design, Audiovisivo e 3D}{Photoshop, Illustrator, Premiere Pro, After Effects, Figma, Canva, GIMP, Inkscape, Blender, Unity, Unreal Engine}
+\skill{Tool}{Git, GitHub, VS Code, Neovim, IntelliJ IDEA, Postman, DBeaver, Jupyter}
+
+%========== EXPERIENCE ==========
+\section{Esperienza Professionale}
+
+\cventry{Stage Infrastruttura IT e Automazione}{Oct. 2025 -- Gen. 2026}
+{Dipartimento IT -- Universidad Andina del Cusco}{Cusco, Perú}
+\begin{itemize}
+  \item Ho automatizzato 8 processi amministrativi ricorrenti con n8n e Google Apps Script, riducendo il carico di lavoro manuale del \textbf{40\%}
+  \item Gestisco più di 5 servizi con Docker, utilizzando Nginx come reverse proxy
+  \item Ho integrato 4 sistemi istituzionali con MySQL tramite API REST e Node.js
+  \item Ho redatto un report tecnico con 8 proposte di miglioramento, piani di lavoro e analisi di fattibilità
+\end{itemize}
+
+\cventry{Sviluppatore Software e Consulente Creativo Freelance}{2022 -- 2025}
+{Autonomo}{Cusco, Perú}
+\begin{itemize}
+  \item Ho progettato oltre 10 sistemi di gestione aziendale e piattaforme e-commerce con Java, Laravel, React e PostgreSQL per clienti locali
+  \item Ho sviluppato oltre 3 applicazioni Android native con Kotlin, API REST e SQLite
+  \item Ho applicato l'architettura MVC in progetti con Java, PHP, Python, C\# e JavaScript
+  \item Ho prodotto contenuti audiovisive commerciali con After Effects, Premiere Pro e Photoshop
+\end{itemize}
+
+%========== PROJECTS ==========
+\section{Progetti Principali}
+
+\cvproject{Infrastruttura di Rete Aziendale Virtualizzata}{2024 -- 2025}
+{Proxmox VE, Docker, BIND9, Postfix, Tailscale, TrueNAS/ZFS, Zabbix, FreePBX}
+\begin{itemize}
+  \item Ho implementato 7 macchine virtuali con DNS, posta, web (Apache SNI), VoIP, monitoraggio e VPN
+  \item Ho configurato lo storage TrueNAS Scale con ZFS RAIDZ1 su un server domestico
+  \item Ho implementato il passthrough dinamico di una GPU RTX 5080 a una macchina virtuale Windows 11 tramite hook di libvirt su Arch Linux
+\end{itemize}
+
+\cvproject{Sistema di Rilevamento Veicoli per Traffico Urbano (Progetto di Tesi)}{2025 -- 2026}
+{Python, YOLO, Qwen2.5-VL, OpenCV, Flask}
+\begin{itemize}
+  \item Ho sviluppato una pipeline di rilevamento e classificazione dei veicoli con report di flusso traffico automatizzati
+\end{itemize}
+
+\cvproject{Pipeline di Classificazione Visiva con LLM Multimodale}{2024 -- 2025}
+{Python, Flask, Qwen2.5-VL-7B, pysmb, TrueNAS}
+\begin{itemize}
+  \item Ho classificato più di 27.000 immagini con un modello locale, utilizzando ingegneria dei prompt per categoria e controllo qualità
+\end{itemize}
+
+\cvproject{AI Generativa e Agenti Conversazionali}{2024 -- 2025}
+{LM Studio, Ollama, Stable Diffusion, ComfyUI, YOLO, Python}
+\begin{itemize}
+  \item Ho costruito chatbot e agenti con LLM locali, oltre a pipeline di generazione di immagini e video
+  \item Ho addestrato un modello YOLO personalizzato per identificare varietà di frutta
+\end{itemize}
+
+\cvproject{Sito Web Portfolio Professionale}{2025 -- 2026}
+{Next.js, TypeScript, Tailwind CSS, Vercel, GitHub API, Google Drive API}
+\begin{itemize}
+  \item Ho sviluppato e distribuito un portfolio con CI/CD automatizzato e certificati caricati da Google Drive
+\end{itemize}
+
+\cvproject{Ambienti Immersivi VR/AR}{2023 -- 2025}
+{Blender, Unity, Unreal Engine, Meta Quest 3, C\#}
+\begin{itemize}
+  \item Ho modellato ambienti 3D ottimizzati e sviluppato esperienze VR con controlli interattivi
+\end{itemize}
+
+\vspace{4pt}\textbf{Alti Altri Lavori}\par
+\begin{itemize}
+  \item \textbf{Web:} siti web per aziende, pannelli di amministrazione e biglietti da visita digitali interattivi
+  \item \textbf{Aplicazioni:} app mobile, app basate su GPS e mappe, e sistemi di registrazione dati
+  \item \textbf{3D:} modellazione, texture e rendering di oggetti
+\end{itemize}
+
+%========== EDUCATION ==========
+\section{Educazione}
+\cventry{Laurea in Ingegneria dei Sistemi}{2021 -- 2026}
+{Universidad Andina del Cusco}{Cusco, Perú}
+
+%========== CERTIFICATIONS ==========
+\section{Certificazioni}
+\begin{itemize}
+  \item Google Cybersecurity Professional, Coursera, 9 corsi (2025 -- 2026)
+  \item Analista e Programmatore di Sistemi, Universidad Andina del Cusco (2025)
+  \item Amministratore di Rete, Universidad Andina del Cusco (2025)
+  \item Sicurezza Informatica e Metodologia, Universidad Andina del Cusco (2025)
+  \item Fondamenti dell'IA Generativa, Microsoft Learn (2025)
+  \item Introduzione all'Hacking Etico, Cisco Networking Academy (2024)
+  \item NDG Linux Essentials e Unhatched, Cisco Networking Academy (2023 -- 2024)
+  \item JavaScript e IA Applicata (ONE G7), Alura Latam (2024)
+  \item Fondamenti del Design UI/UX, Great Learning (2024)
+  \item Principiante in Programmazione (ONE G4), Alura Latam (2023)
+\end{itemize}
+
+%========== LANGUAGES ==========
+\section{Lingue}
+Spagnolo (Madrelingua), Portoghese (Avanzato), Inglese (Intermedio),
+Tedesco (Base-intermedio), Giapponese (Base)
+
+\end{document}

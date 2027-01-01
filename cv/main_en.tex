@@ -1,0 +1,167 @@
+%-------------------------
+% CV ATS - Wilbert Junior Cárdenas Alejo (EN)
+%-------------------------
+\documentclass[letterpaper,10pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage[margin=0.55in]{geometry}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\input{glyphtounicode}
+\pdfgentounicode=1
+
+\definecolor{accentblue}{RGB}{25,95,185}
+\definecolor{graytext}{RGB}{80,80,80}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlist[itemize]{leftmargin=0.18in,itemsep=0pt,topsep=0pt,parsep=0pt}
+
+\titleformat{\section}{\color{accentblue}\bfseries\normalsize\uppercase}{}{0em}{}[\titlerule]
+\titlespacing*{\section}{0pt}{8pt}{5pt}
+
+\newcommand{\cventry}[4]{%
+  \vspace{4pt}\textbf{#1}\hfill\textbf{#2}\par
+  {\small\color{graytext}\textit{#3}\hfill\textit{#4}}\par
+}
+\newcommand{\cvproject}[3]{%
+  \vspace{4pt}\textbf{#1}\hfill\textbf{#2}\par
+  {\small\color{accentblue}\textit{#3}}\par
+}
+\newcommand{\skill}[2]{\textbf{#1:} #2\par\vspace{2pt}}
+
+\begin{document}
+
+%========== HEADER ==========
+\begin{center}
+  {\LARGE\bfseries WILBERT JUNIOR C\'ARDENAS ALEJO}\\[3pt]
+  {\color{accentblue}Full Stack Developer $\cdot$ DevOps $\cdot$ Applied AI $\cdot$ IT Infrastructure}\\[4pt]
+  {\small +51 975 604 394 $|$ \href{mailto:WJ918xd@hotmail.com}{WJ918xd@hotmail.com} $|$ Cusco, Perú}\\[2pt]
+  {\small \href{https://linkedin.com/in/wilbert-j001}{linkedin.com/in/wilbert-j001} $|$
+  \href{https://github.com/Hack-Gamer001}{github.com/Hack-Gamer001}}\\[2pt]
+  {\small \href{https://personal-page-cv.vercel.app}{personal-page-cv.vercel.app} $|$
+  \href{https://behance.net/djmixwtffa20cb}{behance.net/djmixwtffa20cb}}
+\end{center}
+
+%========== PROFILE ==========
+\section{Professional Profile}
+Bachelor's in Systems Engineering who began creating technology projects at age 15,
+with over 6 years developing projects and services. Experience in web and mobile applications,
+management systems, virtualized infrastructure, process automation, and applied artificial intelligence.
+Complements technical work with graphic design and 3D modeling. Available for full-time positions
+and freelance projects.
+
+%========== SKILLS ==========
+\section{Technical Skills}
+\skill{Languages}{Python, Java, JavaScript, TypeScript, C, C++, C\#, PHP, Kotlin, Go, Rust, Ruby, Lua, Dart, Swift, Bash, SQL, HTML5, CSS3}
+\skill{Web and Backend}{React, Next.js, Angular, Vue.js, Tailwind CSS, Bootstrap, Node.js, Express, Spring Boot, Laravel, Django, Flask, FastAPI, REST APIs}
+\skill{Mobile}{Android, Android Studio, Kotlin, Flutter, GPS and maps integration}
+\skill{Databases}{MySQL, MariaDB, PostgreSQL, MongoDB, SQLite, Redis, Firebase}
+\skill{Infrastructure and DevOps}{Proxmox VE, Docker, Kubernetes, Nginx, TrueNAS/ZFS, BIND9, Tailscale, Cloudflare, Vercel, n8n}
+\skill{Operating Systems}{Arch Linux (Omarchy), Debian, Ubuntu, Parrot OS, Kali Linux, Windows, Android}
+\skill{Artificial Intelligence}{PyTorch, TensorFlow, OpenCV, YOLO, Qwen2.5-VL, LM Studio, Ollama, Stable Diffusion, ComfyUI, PaddleOCR, LangChain, Hugging Face}
+\skill{Cybersecurity and Networks}{Nmap, Wireshark, Burp Suite, Metasploit, OWASP ZAP, John the Ripper, Hashcat, Hydra, sqlmap, Aircrack-ng, Cisco Packet Tracer, VLANs, Subnetting, SSH, Firewalls}
+\skill{Security Practice Platforms}{Hack The Box, TryHackMe}
+\skill{Design, AudioVisual and 3D}{Photoshop, Illustrator, Premiere Pro, After Effects, Figma, Canva, GIMP, Inkscape, Blender, Unity, Unreal Engine}
+\skill{Tools}{Git, GitHub, VS Code, Neovim, IntelliJ IDEA, Postman, DBeaver, Jupyter}
+
+%========== EXPERIENCE ==========
+\section{Professional Experience}
+
+\cventry{IT Infrastructure and Automation Intern}{Oct. 2025 -- Jan. 2026}
+{IT Department -- Universidad Andina del Cusco}{Cusco, Perú}
+\begin{itemize}
+  \item Automated 8 recurring administrative processes with n8n and Google Apps Script, reducing manual workload by \textbf{40\%}
+  \item Managed over 5 services with Docker, using Nginx as reverse proxy
+  \item Integrated 4 institutional systems with MySQL via REST APIs and Node.js
+  \item Wrote a technical report with 8 improvement proposals, schedules, and feasibility analysis
+\end{itemize}
+
+\cventry{Freelance Software Developer and Creative Consultant}{2022 -- 2025}
+{Self-employed}{Cusco, Perú}
+\begin{itemize}
+  \item Designed over 10 enterprise management systems and e-commerce platforms with Java, Laravel, React and PostgreSQL for local clients
+  \item Developed over 3 native Android applications with Kotlin, REST APIs and SQLite
+  \item Applied MVC architecture in projects with Java, PHP, Python, C\# and JavaScript
+  \item Produced commercial audiovisual content with After Effects, Premiere Pro and Photoshop
+\end{itemize}
+
+%========== PROJECTS ==========
+\section{Notable Projects}
+
+\cvproject{Enterprise Virtualized Network Infrastructure}{2024 -- 2025}
+{Proxmox VE, Docker, BIND9, Postfix, Tailscale, TrueNAS/ZFS, Zabbix, FreePBX}
+\begin{itemize}
+  \item Deployed 7 virtual machines with DNS, email, web (Apache SNI), VoIP, monitoring and VPN
+  \item Configured TrueNAS Scale storage with ZFS RAIDZ1 on a home server
+  \item Implemented dynamic GPU passthrough of an RTX 5080 to a Windows 11 VM using libvirt hooks on Arch Linux
+\end{itemize}
+
+\cvproject{Vehicle Detection System for Urban Traffic (Thesis Project)}{2025 -- 2026}
+{Python, YOLO, Qwen2.5-VL, OpenCV, Flask}
+\begin{itemize}
+  \item Developed a detection and classification pipeline for vehicles with automated traffic flow reports
+\end{itemize}
+
+\cvproject{Visual Classification Pipeline with Multimodal LLM}{2024 -- 2025}
+{Python, Flask, Qwen2.5-VL-7B, pysmb, TrueNAS}
+\begin{itemize}
+  \item Classified over 27,000 images with a local model, using prompt engineering by category and quality control
+\end{itemize}
+
+\cvproject{Generative AI and Conversational Agents}{2024 -- 2025}
+{LM Studio, Ollama, Stable Diffusion, ComfyUI, YOLO, Python}
+\begin{itemize}
+  \item Built chatbots and agents with local LLMs, as well as image and video generation pipelines
+  \item Trained a custom YOLO model to identify fruit varieties
+\end{itemize}
+
+\cvproject{Professional Portfolio Website}{2025 -- 2026}
+{Next.js, TypeScript, Tailwind CSS, Vercel, GitHub API, Google Drive API}
+\begin{itemize}
+  \item Developed and deployed a portfolio with automated CI/CD and certificates loaded from Google Drive
+\end{itemize}
+
+\cvproject{Immersive VR/AR Environments}{2023 -- 2025}
+{Blender, Unity, Unreal Engine, Meta Quest 3, C\#}
+\begin{itemize}
+  \item Modeled optimized 3D environments and developed VR experiences with interactive controls
+\end{itemize}
+
+\vspace{4pt}\textbf{Other Work}\par
+\begin{itemize}
+  \item \textbf{Web:} websites for businesses, admin panels, and interactive digital business cards
+  \item \textbf{Applications:} mobile apps, GPS and map-based apps, and data registration systems
+  \item \textbf{3D:} modeling, texturing and object rendering
+\end{itemize}
+
+%========== EDUCATION ==========
+\section{Education}
+\cventry{Bachelor's in Systems Engineering}{2021 -- 2026}
+{Universidad Andina del Cusco}{Cusco, Perú}
+
+%========== CERTIFICATIONS ==========
+\section{Certifications}
+\begin{itemize}
+  \item Google Cybersecurity Professional, Coursera, 9 courses (2025 -- 2026)
+  \item Systems Analyst and Programmer, Universidad Andina del Cusco (2025)
+  \item Network Administrator, Universidad Andina del Cusco (2025)
+  \item Cybersecurity and Methodology, Universidad Andina del Cusco (2025)
+  \item Generative AI Fundamentals, Microsoft Learn (2025)
+  \item Introduction to Ethical Hacking, Cisco Networking Academy (2024)
+  \item NDG Linux Essentials and Unhatched, Cisco Networking Academy (2023 -- 2024)
+  \item JavaScript and Applied AI (ONE G7), Alura Latam (2024)
+  \item UI/UX Design Fundamentals, Great Learning (2024)
+  \item Programming Beginner (ONE G4), Alura Latam (2023)
+\end{itemize}
+
+%========== LANGUAGES ==========
+\section{Languages}
+Spanish (Native), Portuguese (Advanced), English (Intermediate),
+German (Basic-intermediate), Japanese (Basic)
+
+\end{document}

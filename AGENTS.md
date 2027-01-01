@@ -47,22 +47,16 @@ npm start                    # http://localhost:3000 (no dejar en segundo plano)
 - 2026-12-31: `app/lib/drive.ts` ahora loggea la causa real de fallo (`[drive] Sin credenciales: ...` o `[drive] Error al cargar ...`) para diagnosticar Vercel desde los logs del build.
 - 2026-12-26: añadidas `.opencode/instructions/design.md` (reglas anti-slop siempre activas) y `.opencode/opencode.json` (`instructions`).
 - 2026-12-26: **Rediseño completo ejecutado y verificado.** Tema oscuro profesional "ficha técnica de un sistema" (paper `#F8FAFC`, ink `#0F172A`, brand slate `#334155`), display Bricolage Grotesque + cuerpo Inter. Single-page con 6 anclas (`#inicio`, `#perfil`, `#habilidades`, `#proyectos`, `#certificaciones`, `#contacto`), todo server-rendered; único componente cliente: `components/Portfolio.tsx` (menú móvil). GitHub y Drive fetch server-side con revalidate y fallback estático (`app/lib/github.ts`, `app/lib/drive.ts`). Métricas reales del CV con fuente declarada en `app/lib/content.ts`. Eliminados gsap, @splinetool/*, @tailwindcss/postcss y los componentes muertos (Home, SplitText, SplineViewer, SplineTarjeta1, types). Documentación completa en `docs/rediseno/` (00-auditoría, 01-diseno, 02-informe, 03-auditoria-final + 22 capturas). Auditoría AntiSlopUI final: **PASS 0 P0 / 0 HIGH**; type-check, lint y build verdes; 0 errores de consola en 360/768/1440 px.
-
-## Acceso a Vercel (para agentes)
-
-- Token de Vercel guardado en `~/.vercel-token` (fuera del repo; NUNCA commitear el valor). Scope: limitado al proyecto.
-- Uso: `Authorization: Bearer $(cat ~/.vercel-token)` contra `https://api.vercel.com`, o `VERCEL_TOKEN=$(cat ~/.vercel-token) npx vercel ...`.
-- Equipo: `team_As7UIN9D1ueLromQMWcfKKbM` (slug `hack-gamer001s-projects`). Proyecto: `personal-page-cv`.
-- Endpoints útiles: env vars `GET/POST/DELETE /v10/projects/personal-page-cv/env?teamId=...` (los valores `sensitive` no se pueden leer, solo reemplazar); logs de build `GET /v3/deployments/{dpl_id}/events?teamId=...` (el texto viene en el campo `text`); deployments `GET /v6/deployments?teamId=...&limit=N`.
-- 2026-12-31: causa raíz de certificaciones vacías en Vercel = `GOOGLE_API_KEY` inválida (HTTP 401 en el build). Reemplazada vía API por la clave verificada de `.env.local`; `NEXT_PUBLIC_DRIVE_FOLDER_ID` también reescrita con los 3 scopes.
+- 2026-12-31 21:55: **CV multilingüe implementado**. PDFs con nombre estandarizado `CV_Wilbert_Cardenas_DevOps_AI_IT_XX.pdf` (XX = ES/EN/PT/DE/IT/RU/ZH/JA). `CV_FILES` mapeado en `app/lib/content.ts`. Botón de descarga en `Contact.tsx` usa `useLocale()` para servir el CV del idioma actual. Workflow GitHub Actions actualizado para compilar PDFs desde los archivos `main_*.tex` existentes.
 
 ## Pendientes
 
 - ~~Ejecutar el rediseño completo~~ ✅ Hecho 2026-12-26 (ver `docs/rediseno/02-informe.md`).
 - ~~Arreglar traducciones (todo salía en español)~~ ✅ Hecho 2026-12-31 (bug en `i18n/request.ts`).
 - Crear `opengraph-image` real para el dominio final (hoy sin imagen OG; nota menor en `docs/rediseno/02-informe.md`).
-- **Vercel (certificaciones) BLOQUEADO por el usuario**: el build de Vercel devuelve `totalCerts=0`. La clave API funciona (probada directo contra Drive) y el folder ID ya tiene respaldo en código → falta agregar `GOOGLE_API_KEY=AIzaSyD8qtNy_pFixlj1l343bdlsdBZIU57dius` en Vercel → Settings → Environment Variables con scopes Production+Preview+Development, y luego Redeploy. (No hay token de Vercel en esta máquina.)
-- ~~`git push` pendiente de autorización~~: el usuario autorizó push durante las pruebas (2026-12-31); último push: `1196d81`.
+- ~~CV multilingüe con descarga por idioma~~ ✅ Hecho 2026-12-31 (CV_FILES, Contact.tsx)
+- ~~GitHub Actions compila CV desde archivos .tex~~ ✅ Hecho 2026-12-31 (workflow actualizado)
+- ~~`git push` pendiente de autorización~~: el usuario autorizó push durante las pruebas (2026-12-31); último push: `e329788`.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

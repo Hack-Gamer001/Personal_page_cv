@@ -1,0 +1,168 @@
+%-------------------------
+% CV ATS - Wilbert Junior Cárdenas Alejo (JA)
+%-------------------------
+\documentclass[letterpaper,10pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{indentfirst}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{geometry}
+\usepackage{setspace}
+\input{glyphtounicode}
+\pdfgentounicode=1
+
+\definecolor{accentblue}{RGB}{25,95,185}
+\definecolor{graytext}{RGB}{80,80,80}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlist[itemize]{leftmargin=0.18in,itemsep=0pt,topsep=0pt,parsep=0pt}
+
+\titleformat{\section}{\color{accentblue}\bfseries\normalsize\uppercase}{}{0em}{}[\titlerule]
+\titlespacing*{\section}{0pt}{8pt}{5pt}
+
+\newcommand{\cventry}[4]{%
+  \vspace{4pt}\textbf{#1}\hfill\textbf{#2}\par
+  {\small\color{graytext}\textit{#3}\hfill\textit{#4}}\par
+}
+\newcommand{\cvproject}[3]{%
+  \vspace{4pt}\textbf{#1}\hfill\textbf{#2}\par
+  {\small\color{accentblue}\textit{#3}}\par
+}
+\newcommand{\skill}[2]{\textbf{#1:} #2\par\vspace{2pt}}
+
+\begin{document}
+
+%========== HEADER ==========
+\begin{center}
+  {\LARGE\bfseries WILBERT JUNIOR C\'ARDENAS ALEJO}\\[3pt]
+  {\color{accentblue}フルスタック開発者 $\cdot$ DevOps $\cdot$ 応用AI $\cdot$ ITインフラ}\\[4pt]
+  {\small +51 975 604 394 $|$ \href{mailto:WJ918xd@hotmail.com}{WJ918xd@hotmail.com} $|$ Cusco, Perú}\\[2pt]
+  {\small \href{https://linkedin.com/in/wilbert-j001}{linkedin.com/in/wilbert-j001} $|$
+  \href{https://github.com/Hack-Gamer001}{github.com/Hack-Gamer001}}\\[2pt]
+  {\small \href{https://personal-page-cv.vercel.app}{personal-page-cv.vercel.app} $|$
+  \href{https://behance.net/djmixwtffa20cb}{behance.net/djmixwtffa20cb}}
+\end{center}
+
+%========== PROFILE ==========
+\section{プロフェッショナルプロフィール}
+システムエンジニアの学位を取得し、15歳からテクノロジープロジェクトを作成し始めました、
+6年以上のプロジェクトとサービスの開発経験があります。ウェブとモバイルアプリケーション、
+マネジメントシステム、バーチャルインフラストラクチャ、プロセス自動化、適用人工知能での経験があります。
+技術的な仕事にグラフィックデザインと3Dモデリングを補います。フルタイムポジションとフリーランスプロジェクトで利用可能です。
+
+%========== SKILLS ==========
+\section{テクニカルスキル}
+\skill{言語}{Python, Java, JavaScript, TypeScript, C, C++, C\#, PHP, Kotlin, Go, Rust, Ruby, Lua, Dart, Swift, Bash, SQL, HTML5, CSS3}
+\skill{Webとバックエンド}{React, Next.js, Angular, Vue.js, Tailwind CSS, Bootstrap, Node.js, Express, Spring Boot, Laravel, Django, Flask, FastAPI, REST API}
+\skill{モバイル}{Android, Android Studio, Kotlin, Flutter, GPSとマップの統合}
+\skill{データベース}{MySQL, MariaDB, PostgreSQL, MongoDB, SQLite, Redis, Firebase}
+\skill{インフラストラクチャとDevOps}{Proxmox VE, Docker, Kubernetes, Nginx, TrueNAS/ZFS, BIND9, Tailscale, Cloudflare, Vercel, n8n}
+\skill{オペレーティングシステム}{Arch Linux (Omarchy), Debian, Ubuntu, Parrot OS, Kali Linux, Windows, Android}
+\skill{人工知能}{PyTorch, TensorFlow, OpenCV, YOLO, Qwen2.5-VL, LM Studio, Ollama, Stable Diffusion, ComfyUI, PaddleOCR, LangChain, Hugging Face}
+\skill{サイバーセキュリティとネットワーク}{Nmap, Wireshark, Burp Suite, Metasploit, OWASP ZAP, John the Ripper, Hashcat, Hydra, sqlmap, Aircrack-ng, Cisco Packet Tracer, VLAN, Subnetting, SSH, ファイアウォール}
+\skill{セキュリティ練習プラットフォーム}{Hack The Box, TryHackMe}
+\skill{デザイン、オーディオビジュアルと3D}{Photoshop, Illustrator, Premiere Pro, After Effects, Figma, Canva, GIMP, Inkscape, Blender, Unity, Unreal Engine}
+\skill{ツール}{Git, GitHub, VS Code, Neovim, IntelliJ IDEA, Postman, DBeaver, Jupyter}
+
+%========== EXPERIENCE ==========
+\section{プロフェッショナルな経験}
+
+\cventry{ITインフラストラクチャと自動化インターン}{Oct. 2025 -- Jan. 2026}
+{IT部 -- Universidad Andina del Cusco}{Cusco, Perú}
+\begin{itemize}
+  \item n8nとGoogle Apps Scriptを使用して8つの行政プロセスを自動化し、手動作業負荷を \textbf{40\%} 削減しました
+  \item Dockerを使用して5つ以上のサービスを管理し、Nginxをリバースプロキシとして使用しました
+  \item REST APIとNode.jsを使用してMySQLを介して4つの制度システムを統合しました
+  \item 8つの改善提案、スケジュール、実現可能性分析を含む技術レポートを作成しました
+\end{itemize}
+
+\cventry{フリーランスソフトウェア開発者とクリエイティブコンサルタント}{2022 -- 2025}
+{自営業}{Cusco, Perú}
+\begin{itemize}
+  \item ローカルクライアントのためにJava、Laravel、React、PostgreSQLを使用して10つ以上のエンタープライズ管理システムとeコマースプラットフォームを設計しました
+  \item Kotlin、REST API、SQLiteを使用して3つ以上のネイティブAndroidアプリケーションを開発しました
+  \item Java、PHP、Python、C\#、JavaScriptのプロジェクトでMVCアーキテクチャを適用しました
+  \item After Effects、Premiere Pro、Photoshopを使用して商用オーディオビジュアルコンテンツを生産しました
+\end{itemize}
+
+%========== PROJECTS ==========
+\section{注目すべきプロジェクト}
+
+\cvproject{企業仮想ネットワークインフラストラクチャ}{2024 -- 2025}
+{Proxmox VE, Docker, BIND9, Postfix, Tailscale, TrueNAS/ZFS, Zabbix, FreePBX}
+\begin{itemize}
+  \item DNS、メール、Web（Apache SNI）、VoIP、モニタリング、VPNで7つの仮想マシンを展開しました
+  \item ホームサーバーでZFS RAIDZ1を使用したTrueNAS Scaleストレージを構成しました
+  \item Arch Linuxでlibvirtフックを使用してRTX 5080 GPUをWindows 11仮想マシンに動的パススルーしました
+\end{itemize}
+
+\cvproject{都市交通の車両検出システム（卒業プロジェクト）}{2025 -- 2026}
+{Python, YOLO, Qwen2.5-VL, OpenCV, Flask}
+\begin{itemize}
+  \item 自動化されたトラフィックフロー報告書を備えた車両検出と分類パイプラインを開発しました
+\end{itemize}
+
+\cvproject{多モーダルLLMを使用したビジュアル分類パイプライン}{2024 -- 2025}
+{Python, Flask, Qwen2.5-VL-7B, pysmb, TrueNAS}
+\begin{itemize}
+  \item カテゴリごとのプロンプトエンジニアリングと品質管理を使用して、27,000枚を超える画像をローカルモデルで分類しました
+\end{itemize}
+
+\cvproject{生成型AIと会話エージェント}{2024 -- 2025}
+{LM Studio, Ollama, Stable Diffusion, ComfyUI, YOLO, Python}
+\begin{itemize}
+  \item ローカルLLMを使用したチャットボットとエージェントを構築し、画像と動画の生成パイプラインを作成しました
+  \item 水果の品種を識別するためのカスタムYOLOモデルをトレーニングしました
+\end{itemize}
+
+\cvproject{プロフェッショナルポートフォリオウェブサイト}{2025 -- 2026}
+{Next.js, TypeScript, Tailwind CSS, Vercel, GitHub API, Google Drive API}
+\begin{itemize}
+  \item 自動化されたCI/CDとGoogle Driveからの証明書をロードしたポートフォリオを開発・展開しました
+\end{itemize}
+
+\cvproject{Immersive VR/AR環境}{2023 -- 2025}
+{Blender, Unity, Unreal Engine, Meta Quest 3, C\#}
+\begin{itemize}
+  \item 最適化された3D環境をモデル化し、インタラクティブコントロールを備えたVR体験を開発しました
+\end{itemize}
+
+\vspace{4pt}\textbf{その他の仕事}\par
+\begin{itemize}
+  \item \textbf{Web:} ビジネス向けウェブサイト、管理パネル、インタラクティブデジタル名刺
+  \item \textbf{アプリケーション：} モバイルアプリ、GPSとマップベースのアプリ、データ登録システム
+  \item \textbf{3D:} モデリング、テクスチャ、オブジェクトレンダリング
+\end{itemize}
+
+%========== EDUCATION ==========
+\section{教育}
+\cventry{システムエンジニア学位}{2021 -- 2026}
+{Universidad Andina del Cusco}{Cusco, Perú}
+
+%========== CERTIFICATIONS ==========
+\section{資格}
+\begin{itemize}
+  \item Google Cybersecurity Professional, Coursera, 9講座 (2025 -- 2026)
+  \item システムアナリストおよびプログラマー, Universidad Andina del Cusco (2025)
+  \item ネットワーク管理者, Universidad Andina del Cusco (2025)
+  \item サイバーセキュリティと手法, Universidad Andina del Cusco (2025)
+  \item 生成型AIの基礎, Microsoft Learn (2025)
+  \item 人間的ハッキング入門, Cisco Networking Academy (2024)
+  \item NDG Linux EssentialsとUnhatched, Cisco Networking Academy (2023 -- 2024)
+  \item JavaScriptと適用AI (ONE G7), Alura Latam (2024)
+  \item UI/UXデザインの基礎, Great Learning (2024)
+  \item プログラミング初心者 (ONE G4), Alura Latam (2023)
+\end{itemize}
+
+%========== LANGUAGES ==========
+\section{言語}
+スペイン語（ネイティブ）、ポルトガル語（上級）、英語（中級）、
+ドイツ語（基礎-中級）、日本語（基礎）
+
+\end{document}

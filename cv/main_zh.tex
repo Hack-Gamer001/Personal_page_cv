@@ -1,0 +1,169 @@
+%-------------------------
+% CV ATS - Wilbert Junior Cárdenas Alejo (ZH)
+%-------------------------
+\documentclass[letterpaper,10pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{indentfirst}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{geometry}
+\usepackage{setspace}
+\input{glyphtounicode}
+\pdfgentounicode=1
+
+\definecolor{accentblue}{RGB}{25,95,185}
+\definecolor{graytext}{RGB}{80,80,80}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlist[itemize]{leftmargin=0.18in,itemsep=0pt,topsep=0pt,parsep=0pt}
+
+\titleformat{\section}{\color{accentblue}\bfseries\normalsize\uppercase}{}{0em}{}[\titlerule]
+\titlespacing*{\section}{0pt}{8pt}{5pt}
+
+\newcommand{\cventry}[4]{%
+  \vspace{4pt}\textbf{#1}\hfill\textbf{#2}\par
+  {\small\color{graytext}\textit{#3}\hfill\textit{#4}}\par
+}
+\newcommand{\cvproject}[3]{%
+  \vspace{4pt}\textbf{#1}\hfill\textbf{#2}\par
+  {\small\color{accentblue}\textit{#3}}\par
+}
+\newcommand{\skill}[2]{\textbf{#1:} #2\par\vspace{2pt}}
+
+\begin{document}
+
+%========== HEADER ==========
+\begin{center}
+  {\LARGE\bfseries WILBERT JUNIOR C\'ARDENAS ALEJO}\\[3pt]
+  {\color{accentblue}全栈开发者 $\cdot$ DevOps $\cdot$ 应用人工智能 $\cdot$ IT基础设施}\\[4pt]
+  {\small +51 975 604 394 $|$ \href{mailto:WJ918xd@hotmail.com}{WJ918xd@hotmail.com} $|$ Cusco, Perú}\\[2pt]
+  {\small \href{https://linkedin.com/in/wilbert-j001}{linkedin.com/in/wilbert-j001} $|$
+  \href{https://github.com/Hack-Gamer001}{github.com/Hack-Gamer001}}\\[2pt]
+  {\small \href{https://personal-page-cv.vercel.app}{personal-page-cv.vercel.app} $|$
+  \href{https://behance.net/djmixwtffa20cb}{behance.net/djmixwtffa20cb}}
+\end{center}
+
+%========== PROFILE ==========
+\section{专业简介}
+系统工程学士，15岁开始创建技术项目，
+拥有超过6年的项目和服务开发经验。擅长 web 和移动应用、
+管理系统、虚拟化基础设施、流程自动化和应用人工智能。
+补充技术工作以包括图形设计和3D建模。可为全职职位提供服务
+以及自由项目。
+
+%========== SKILLS ==========
+\section{技术技能}
+\skill{编程语言}{Python, Java, JavaScript, TypeScript, C, C++, C\#, PHP, Kotlin, Go, Rust, Ruby, Lua, Dart, Swift, Bash, SQL, HTML5, CSS3}
+\skill{Web 和 后端}{React, Next.js, Angular, Vue.js, Tailwind CSS, Bootstrap, Node.js, Express, Spring Boot, Laravel, Django, Flask, FastAPI, REST API}
+\skill{移动开发}{Android, Android Studio, Kotlin, Flutter, GPS 和地图集成}
+\skill{数据库}{MySQL, MariaDB, PostgreSQL, MongoDB, SQLite, Redis, Firebase}
+\skill{基础设施 和 DevOps}{Proxmox VE, Docker, Kubernetes, Nginx, TrueNAS/ZFS, BIND9, Tailscale, Cloudflare, Vercel, n8n}
+\skill{操作系统}{Arch Linux (Omarchy), Debian, Ubuntu, Parrot OS, Kali Linux, Windows, Android}
+\skill{人工智能}{PyTorch, TensorFlow, OpenCV, YOLO, Qwen2.5-VL, LM Studio, Ollama, Stable Diffusion, ComfyUI, PaddleOCR, LangChain, Hugging Face}
+\skill{网络安全 和 网络}{Nmap, Wireshark, Burp Suite, Metasploit, OWASP ZAP, John the Ripper, Hashcat, Hydra, sqlmap, Aircrack-ng, Cisco Packet Tracer, VLAN, Subnetting, SSH, 防火墙}
+\skill{网络安全实践平台}{Hack The Box, TryHackMe}
+\skill{设计、音视频 和 3D}{Photoshop, Illustrator, Premiere Pro, After Effects, Figma, Canva, GIMP, Inkscape, Blender, Unity, Unreal Engine}
+\skill{工具}{Git, GitHub, VS Code, Neovim, IntelliJ IDEA, Postman, DBeaver, Jupyter}
+
+%========== EXPERIENCE ==========
+\section{职业经历}
+
+\cventry{IT基础设施和自动化实习生}{Oct. 2025 -- Jan. 2026}
+{IT部门 -- Universidad Andina del Cusco}{Cusco, Perú}
+\begin{itemize}
+  \item 使用 n8n 和 Google Apps Script 自动化了8个常规行政流程，减少了 \textbf{40\%} 的手动工作量
+  \item 使用 Docker 管理超过5个服务，Nginx 作为反向代理
+  \item 通过 REST API 和 Node.js 将4个制度系统集成到 MySQL
+  \item 撰写了包含8个改进提案、时间表和可行性分析的技术报告
+\end{itemize}
+
+\cventry{软件开发人员和创意顾问自由职业者}{2022 -- 2025}
+{自由职业}{Cusco, Perú}
+\begin{itemize}
+  \item 为本地客户设计了超过10个企业管理系统和电子商务平台，使用 Java、Laravel、React 和 PostgreSQL
+  \item 使用 Kotlin、REST API 和 SQLite 开发了3个以上本机 Android 应用程序
+  \item 在 Java、PHP、Python、C\# 和 JavaScript 项目中应用 MVC 架构
+  \item 使用 After Effects、Premiere Pro 和 Photoshop 制作商业音视频内容
+\end{itemize}
+
+%========== PROJECTS ==========
+\section{主要项目}
+
+\cvproject{虚拟化企业网络基础设施}{2024 -- 2025}
+{Proxmox VE, Docker, BIND9, Postfix, Tailscale, TrueNAS/ZFS, Zabbix, FreePBX}
+\begin{itemize}
+  \item 在 Arch Linux 上使用 libvirt 钩子实现了对 Windows 11 虚拟机的 RTX 5080 GPU 动态直通
+  \item 在家用服务器上配置了 TrueNAS Scale 的 ZFS RAIDZ1 存储
+  \item 在 DNS、邮件、Web（Apache SNI）、VoIP、监控和 VPN 上部署了7台虚拟机
+\end{itemize}
+
+\cvproject{城市交通车辆检测系统（论文项目）}{2025 -- 2026}
+{Python, YOLO, Qwen2.5-VL, OpenCV, Flask}
+\begin{itemize}
+  \item 开发了车辆检测和分类管道，提供自动化交通流量报告
+\end{itemize}
+
+\cvproject{多模态 LLM 视觉分类管道}{2024 -- 2025}
+{Python, Flask, Qwen2.5-VL-7B, pysmb, TrueNAS}
+\begin{itemize}
+  \item 使用本地模型对超过27,000 张图片进行分类，按类别使用提示工程和质量控制
+\end{itemize}
+
+\cvproject{生成式 AI 和对话代理}{2024 -- 2025}
+{LM Studio, Ollama, Stable Diffusion, ComfyUI, YOLO, Python}
+\begin{itemize}
+  \item 使用本地 LLM 构建聊天机器人和代理，还有图像和视频生成管道
+  \item训练自定义 YOLO 模型用于识别水果种类
+\end{itemize}
+
+\cvproject{专业作品展示网站}{2025 -- 2026}
+{Next.js, TypeScript, Tailwind CSS, Vercel, GitHub API, Google Drive API}
+\begin{itemize}
+  \item 开发并部署了带有自动化 CI/CD 和从 Google Drive 加载证书的作品展示
+\end{itemize}
+
+\cvproject沉浸式 VR/AR 环境}{2023 -- 2025}
+{Blender, Unity, Unreal Engine, Meta Quest 3, C\#}
+\begin{itemize}
+  \item 优化了3D环境模型，开发了带有交互控制的 VR 体验
+\end{itemize}
+
+\vspace{4pt}\textbf{其他作品}\par
+\begin{itemize}
+  \item \textbf{网页：} 为企业开发网站、管理面板和互动数字名片
+  \item \textbf{应用程序：} 移动应用、基于 GPS 和地图的应用，数据录入系统
+  \item \textbf{3D：} 模型制作、纹理和物体渲染
+\end{itemize}
+
+%========== EDUCATION ==========
+\section{教育背景}
+\cventry{系统工程学士学位}{2021 -- 2026}
+{Universidad Andina del Cusco}{Cusco, Perú}
+
+%========== CERTIFICATIONS ==========
+\section{认证}
+\begin{itemize}
+  \item Google Cybersecurity Professional, Coursera, 9 门课程 (2025 -- 2026)
+  \item 系统分析师和程序员, Universidad Andina del Cusco (2025)
+  \item 网络管理员, Universidad Andina del Cusco (2025)
+  \item 网络安全和方法论, Universidad Andina del Cusco (2025)
+  \item 生成式 AI 基础, Microsoft Learn (2025)
+  \item 伦理渗透测试入门, Cisco Networking Academy (2024)
+  \item NDG Linux Essentials 和 Unhatched, Cisco Networking Academy (2023 -- 2024)
+  \item JavaScript 和应用 AI (ONE G7), Alura Latam (2024)
+  \item UI/UX 设计基础, Great Learning (2024)
+  \item 编程初学者 (ONE G4), Alura Latam (2023)
+\end{itemize}
+
+%========== LANGUAGES ==========
+\section{语言能力}
+西班牙语（母语）、葡萄牙语（高级）、英语（中级）、
+德语（初级-中级）、日语（基础）
+
+\end{document}
