@@ -1,46 +1,68 @@
-/* LanguageSelector - selector de idioma con banderas y tooltips
-   Muestra el idioma actual y permite cambiarlo haciendo click */
+// LanguageSelector - selector de idioma con banderas y tooltips
+// - Muestra la bandera y nombre del idioma actual
+// - Al hacer click, dispata evento 'localeChange' que el padre (layout) escucha
+// - Usa localStorage para persistir la elección
 "use client";
 
-import { useTranslations } from "next-intl";
-
-type Locale = "es" | "en" | "pt" | "de" | "it" | "ru" | "zh" | "ja";
-
-const localeNames: Record<Locale, string> = {
-  es: "Español",
-  en: "English",
-  pt: "Português",
-  de: "Deutsch",
-  it: "Italiano",
-  ru: "Русский",
-  zh: "中文",
-  ja: "日本語",
-};
-
-const localeFlags: Record<Locale, string> = {
-  es: "ES",
-  en: "EN",
-  pt: "PT",
-  de: "DE",
-  it: "IT",
-  ru: "RU",
-  zh: "ZH",
-  ja: "JA",
-};
+import { useState, useEffect } from "react";
 
 export default function LanguageSelector() {
-  const t = useTranslations("nav");
-  const locale = (t("idioma") as Locale) || "es";
+  // Estado: leer locale de localStorage o default a 'es'
+  const [locale, setLocale] = useState<string>("es");
 
-  const localesList: Locale[] = ["es", "en", "pt", "de", "it", "ru", "zh", "ja"];
+  // Al montar en el cliente, leer localStorage
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      const stored = localStorage.getItem("locale") || "es";
+      setLocale(stored);
+    }
+  }, []);
+
+  // Guardar en localStorage cuando cambie
+  useEffect(() => {
+    if (typeof window !== "undefined" && locale) {
+      localStorage.setItem("locale", locale);
+    }
+  }, [locale]);
+
+  // Definiciones de idiomas
+  const locales: string[] = ["es", "en", "pt", "de", "it", "ru", "zh", "ja"];
+  const localeNames: Record<string, string> = {
+    es: "Español",
+    en: "English",
+    pt: "Português",
+    de: "Deutsch",
+    it: "Italiano",
+    ru: "Русский",
+    zh: "中文",
+    ja: "日本語",
+  };
+  const localeFlags: Record<string, string> = {
+    es: "🇪🇸",
+    en: "🇬🇧",
+    pt: "🇧🇷",
+    de: "🇩🇪",
+    it: "🇮🇹",
+    ru: "🇷🇺",
+    zh: "🇨🇳",
+    ja: "🇯🇵",
+  };
+
+  const current = locale;
+  const flag = localeFlags[current] || "🇪🇸";
+  const name = localeNames[current] || "Español";
 
   const handleClick = () => {
-    const currentIndex = localesList.indexOf(locale);
-    const nextIndex = (currentIndex + 1) % localesList.length;
-    const nextLocale = localesList[nextIndex];
-    // Dispatch event para que el padre o layout lo maneje
-    const event = new CustomEvent("localeChange", { detail: nextLocale });
-    window.dispatchEvent(event);
+    const i = locales.indexOf(current);
+    const n = locales[(i + 1) % locales.length];
+    if (n) {
+      setLocale(n);
+      // Dispatch event para que el padre se entere
+      if (typeof window !== "undefined") {
+        const ev = new Event("localeChange", { bubbles: true });
+        window.dispatchEvent(ev);
+      }
+    }
   };
 
   return (
@@ -63,9 +85,9 @@ export default function LanguageSelector() {
           textAlign: "center",
           fontSize: "13px",
         }}
-        title={localeNames[locale as keyof typeof localeNames]}
+        title={name}
       >
-        {localeFlags[locale as keyof typeof localeFlags]}
+        {flag}
       </span>
       <span
         style={{
@@ -77,7 +99,7 @@ export default function LanguageSelector() {
         }}
         onClick={handleClick}
       >
-        {localeNames[locale as keyof typeof localeNames]}
+        {name}
       </span>
     </div>
   );
